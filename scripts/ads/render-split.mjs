@@ -240,6 +240,10 @@ const ADS = [
       { ...base, id: `family-${t.lang}`, ar: t.family[0], en: t.family[1], badge, badge2,
         // Owner 2026-11-21 (review): two empty rooms read as "not ready"; keep the sea living room, add the lawn and pool.
         photos: [{ src: img("marmara-haven-villa/living-sea.jpg"), pos: "12% 80%", size: "auto 122%", story: { pos: "8% center" } }, { src: img("marmara-haven-villa/private-pool.jpg"), pos: "center 70%", story: { pos: "70% center" } }] },
+      // Owner 2026-11-29 (review, lesson 21): a second family version with other villa photos, kept paused
+      // in the same ad set and switched on only if the first one tires.
+      { ...base, id: `family2-${t.lang}`, ar: t.family[0], en: t.family[1], badge, badge2,
+        photos: [{ src: img("marmara-haven-villa/kitchen-island.jpg"), pos: "center 60%", story: { pos: "center center" } }, { src: img("marmara-haven-villa/drone.jpg"), pos: "45% center", story: { pos: "42% center" } }] },
       { ...base, id: `citizen-${t.lang}`, ar: t.citizen[0], en: t.citizen[1], passport: t.passport, passportImg: "plan48-2026-11/passport.jpg",
         // Owner 2026-11-21: two photos like the old ad, the villa and the sea. garden-wide has a power line across
         // the villa and the owner prefers the sea by day to the sunset: the whole villa from the front drone shot,
