@@ -198,6 +198,39 @@
           "#TurkeyPropertyLaw"
         ]
       }
+    },
+    {
+      "date": "2026-11-29",
+      "at": "21:00",
+      "id": "news-secure-payment",
+      "spec": "secure-payment.json",
+      "topic": "تصميم الأخبار (عاجل): نظام الدفع الآمن إلزامي من 1 ديسمبر",
+      "caption": {
+        "ar": {
+          "title": "نظام الدفع الآمن إلزامي من 1 ديسمبر",
+          "intro": "ابتداءً من 1 ديسمبر 2026، إذا دُفع ثمن العقار في تركيا كله أو جزء منه نقداً أو بحوالة بنكية، فإنه يمر عبر نظام الدفع الآمن الذي يربط الطابو بالبنوك، فيُسلَّم الثمن وتنتقل الملكية في الوقت نفسه.",
+          "closing": [
+            "الجزء الممول بقرض بنكي لا يمر عبر النظام، وتُقتطع رسوم استخدامه من المبلغ المحوَّل إلى البائع.",
+            "معلومات عامة وليست استشارة قانونية."
+          ],
+          "cta": "تفاصيل القرار ومصدره الرسمي",
+          "path": "/property-laws/secure-payment-system"
+        },
+        "en": {
+          "title": "Secure payment becomes mandatory on 1 December",
+          "intro": "From 1 December 2026, when all or part of a property price in Turkey is paid in cash or by bank transfer, it goes through the secure payment system, which links the land registry with banks so the payment and the title transfer happen at the same time.",
+          "closing": [
+            "The part financed by a bank loan does not go through it, and a usage fee is deducted from the amount paid to the seller.",
+            "General information, not legal advice."
+          ],
+          "cta": "The decision and its official source",
+          "path": "/property-laws/secure-payment-system"
+        },
+        "hashtags": [
+          "#عقارات_تركيا",
+          "#TurkeyRealEstate"
+        ]
+      }
     }
   ]
 }

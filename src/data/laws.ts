@@ -212,7 +212,7 @@ export const lawUpdates: LawUpdate[] = [
         url: "https://ticaret.gov.tr/haberler/tasinmaz-satislarinda-guvenli-odeme-sistemi-ile-ilgili-yonetmelik-degisikligi-hakkinda-basin-aciklamasi"
       }
     ],
-    checked: "2026-10-26",
+    checked: "2026-11-29",
     approved: true
   },
   {

@@ -2581,7 +2581,7 @@
       "secure-payment-system": {
         "title": "Secure payment system mandatory in property sales from December 2026",
         "summary": "On 29 April 2026 the Ministry of Trade amended the Real Estate Trade Regulation and introduced the secure payment system in property sales, not to be mandatory before 1 July 2026. An amendment of 1 October 2026 moved that date to 1 December 2026 and left the sales excluded from the system, the pilot phase and the usage fee to a protocol between the ministries and the system's operator.",
-        "after": "From 1 December 2026, the secure payment system becomes mandatory in property sales, except for the sales the protocol excludes. It connects the Land Registry's systems with banks so that the payment and the title transfer are completed together.",
+        "after": "From 1 December 2026, the secure payment system becomes mandatory in property sales, except for the sales the protocol excludes. It connects the Land Registry's systems with banks so that the payment and the title transfer are completed together. It applies when all or part of the price is paid in cash, by bank transfer or EFT; the part financed by a bank loan is not paid through it, and a usage fee is deducted from the amount transferred to the seller.",
         "affects": "Buyers and sellers of property in Turkey.",
         "help": "We will walk you through the payment and title transfer steps under the new system when you buy."
       },
