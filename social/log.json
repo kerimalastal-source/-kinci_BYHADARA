@@ -1246,5 +1246,13 @@
     "headlineAr": "التمويل الادخاري ممنوع للأجانب",
     "headlineEn": "Savings finance loans: not for foreigners",
     "photo": "news/heroes/savings-finance.jpg"
+  },
+  {
+    "date": "2026-11-29",
+    "id": "news-secure-payment",
+    "topic": "تصميم الأخبار (عاجل): نظام الدفع الآمن إلزامي من 1 ديسمبر",
+    "headlineAr": "الدفع الآمن إلزامي من 1 ديسمبر",
+    "headlineEn": "Secure payment becomes mandatory on 1 December",
+    "photo": "news/heroes/secure-payment.jpg"
   }
 ]
