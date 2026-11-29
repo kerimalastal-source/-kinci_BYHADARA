@@ -1238,5 +1238,13 @@
     "headlineAr": "لوتس شيشلي: شقق ومكاتب منزلية في قلب إسطنبول",
     "headlineEn": "Lotus Şişli: apartments and home offices in central Istanbul",
     "photo": "/images/projects/lotus-sisli/penthouse-terrace.jpg"
+  },
+  {
+    "date": "2026-11-29",
+    "id": "news-savings-finance",
+    "topic": "تصميم الأخبار: التمويل الادخاري ممنوع للأجانب",
+    "headlineAr": "التمويل الادخاري ممنوع للأجانب",
+    "headlineEn": "Savings finance loans: not for foreigners",
+    "photo": "news/heroes/savings-finance.jpg"
   }
 ]
