@@ -5,6 +5,7 @@
 const AD_CAMPAIGNS: Record<string, string> = {
   // Villa at the new price $1.45M (campaign 52513850360879, from 2026-11)
   "52513850404679": "villa145-ar",
+  "52515343328479": "villa145-ar", // family v2, paused backup (2026-11-29)
   "52513850414879": "villa145-ar",
   "52513850416079": "villa145-ar",
   "52513850425679": "villa145-en",
