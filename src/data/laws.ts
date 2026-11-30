@@ -210,9 +210,14 @@ export const lawUpdates: LawUpdate[] = [
       {
         key: "ticaret",
         url: "https://ticaret.gov.tr/haberler/tasinmaz-satislarinda-guvenli-odeme-sistemi-ile-ilgili-yonetmelik-degisikligi-hakkinda-basin-aciklamasi"
+      },
+      {
+        key: "ticaret",
+        url: "https://ticaret.gov.tr/duyurular/tasinmaz-satislarinda-guvenli-odeme-sistemi-rehberi",
+        date: "2026-11-30"
       }
     ],
-    checked: "2026-11-29",
+    checked: "2026-11-30",
     approved: true
   },
   {
