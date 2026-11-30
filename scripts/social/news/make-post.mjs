@@ -1,7 +1,7 @@
 // Adds a scheduled news-design post (schedule.json) to a day already pushed by the daily
 // session: renders it and writes post-<n>.jpg/.json (+ posts.json with this post only, for
 // the log) into scripts/social/out/<date>/. Then run push-day.sh <date>. See README.md.
-//   node scripts/social/news/make-post.mjs <YYYY-MM-DD>
+//   node scripts/social/news/make-post.mjs <YYYY-MM-DD> [post id, when the day has more than one]
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
 const date = process.argv[2];
-const entry = JSON.parse(fs.readFileSync(path.join(here, "schedule.json"), "utf8")).posts.find((p) => p.date === date);
+const entry = JSON.parse(fs.readFileSync(path.join(here, "schedule.json"), "utf8")).posts.find((p) => p.date === date && (!process.argv[3] || p.id === process.argv[3]));
 if (!entry) { console.error(`no news post scheduled for ${date}`); process.exit(1); }
 
 // The caption builder is render.mjs's own (one source for the caption format and links).

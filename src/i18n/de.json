@@ -2739,7 +2739,7 @@
       "secure-payment-system": {
         "title": "Sicheres Zahlungssystem bei Immobilienverkäufen ab Dezember 2026 Pflicht",
         "summary": "Am 29. April 2026 hat das Handelsministerium die Verordnung über den Immobilienhandel geändert und das sichere Zahlungssystem bei Immobilienverkäufen eingeführt, das nicht vor dem 1. Juli 2026 verpflichtend werden sollte. Eine Änderung vom 1. Oktober 2026 hat dieses Datum auf den 1. Dezember 2026 verschoben und die vom System ausgenommenen Verkäufe, die Pilotphase und die Nutzungsgebühr einem Protokoll zwischen den Ministerien und dem Betreiber des Systems überlassen.",
-        "after": "Ab dem 1. Dezember 2026 ist das sichere Zahlungssystem bei Immobilienverkäufen verpflichtend, mit Ausnahme der Verkäufe, die das Protokoll ausnimmt. Es verbindet die Systeme des Grundbuchamts mit den Banken, sodass Zahlung und Eigentumsübertragung gemeinsam abgeschlossen werden.",
+        "after": "Ab dem 1. Dezember 2026 ist das sichere Zahlungssystem bei Immobilienverkäufen verpflichtend, mit Ausnahme der Verkäufe, die das Protokoll ausnimmt. Es verbindet die Systeme des Grundbuchamts mit den Banken, sodass Zahlung und Eigentumsübertragung gemeinsam abgeschlossen werden. Es gilt, wenn der Kaufpreis ganz oder teilweise bar, per Banküberweisung oder EFT gezahlt wird; der durch einen Bankkredit finanzierte Teil läuft nicht darüber, und eine Nutzungsgebühr wird von dem an den Verkäufer überwiesenen Betrag abgezogen.",
         "affects": "Käufer und Verkäufer von Immobilien in der Türkei.",
         "help": "Beim Kauf führen wir Sie durch die Schritte der Zahlung und Eigentumsübertragung im neuen System."
       },
