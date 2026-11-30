@@ -1262,5 +1262,13 @@
     "headlineAr": "فيلا مرمرة هيفن: فيلا بمسبح خاص وإطلالة بحرية في إسطنبول",
     "headlineEn": "Marmara Haven Villa: a sea-view villa with a private pool in Istanbul",
     "photo": "/images/projects/marmara-haven-villa/terrace.jpg"
+  },
+  {
+    "date": "2026-11-30",
+    "id": "news-secure-payment-optional",
+    "topic": "تصميم الأخبار (تصحيح): الدفع الآمن يبدأ 1 ديسمبر واختياري في المرحلة الأولى",
+    "headlineAr": "الدفع الآمن يبدأ غداً اختياري في البداية",
+    "headlineEn": "Secure payment starts tomorrow, optional at first",
+    "photo": "news/heroes/secure-payment.jpg"
   }
 ]
