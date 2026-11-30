@@ -22,6 +22,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "short-term-rental-permit-turkey",
+    priority: -34,
+    published: "2026-11-30",
+    relatedProjects: ["sea-pearl-atakoy", "buyukyali", "tual-comfort"],
+    coverImage: { src: "/images/blog/short-term-rental-permit-turkey.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "ispartakule-avcilar-district-guide",
     priority: -33,
     published: "2026-11-27",
