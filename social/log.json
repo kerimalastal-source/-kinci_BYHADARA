@@ -1254,5 +1254,13 @@
     "headlineAr": "الدفع الآمن إلزامي من 1 ديسمبر",
     "headlineEn": "Secure payment becomes mandatory on 1 December",
     "photo": "news/heroes/secure-payment.jpg"
+  },
+  {
+    "date": "2026-11-30",
+    "id": "villa-rooftop-sea",
+    "topic": "فيلا مرمرة هيفن · من السطح إلى المسبح",
+    "headlineAr": "فيلا مرمرة هيفن: فيلا بمسبح خاص وإطلالة بحرية في إسطنبول",
+    "headlineEn": "Marmara Haven Villa: a sea-view villa with a private pool in Istanbul",
+    "photo": "/images/projects/marmara-haven-villa/terrace.jpg"
   }
 ]
