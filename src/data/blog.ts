@@ -47,6 +47,7 @@ export const blogPosts: BlogPost[] = [
     slug: "secure-payment-system-turkey",
     priority: -31,
     published: "2026-11-25",
+    updated: "2026-11-30",
     relatedProjects: ["tual-comfort", "sea-pearl-atakoy", "lotus-yali"],
     coverImage: { src: "/images/blog/secure-payment-system-turkey.jpg", width: 1418, height: 945 }
   },
