@@ -22,6 +22,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "earthquake-regulation-2018",
+    priority: -35,
+    published: "2026-12-01",
+    relatedProjects: ["hayat-flora", "buyukyali", "marmara-haven-villa"],
+    coverImage: { src: "/images/blog/earthquake-regulation-2018.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "short-term-rental-permit-turkey",
     priority: -34,
     published: "2026-11-30",
