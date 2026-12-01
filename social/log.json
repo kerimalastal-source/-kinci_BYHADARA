@@ -1270,5 +1270,13 @@
     "headlineAr": "الدفع الآمن يبدأ غداً اختياري في البداية",
     "headlineEn": "Secure payment starts tomorrow, optional at first",
     "photo": "news/heroes/secure-payment.jpg"
+  },
+  {
+    "date": "2026-12-01",
+    "id": "news-revaluation-2026",
+    "topic": "تصميم الأخبار: معدل إعادة التقييم 2026 وضريبة العقار",
+    "headlineAr": "معدل إعادة التقييم لعام 2026",
+    "headlineEn": "Turkey's 2026 revaluation rate: 27.83%",
+    "photo": "news/heroes/valuable-housing-tax.jpg"
   }
 ]
