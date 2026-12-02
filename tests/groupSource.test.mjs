@@ -41,6 +41,19 @@ test("the Google Business Profile link is named in the alert, not shown as an ad
   assert.doesNotMatch(msg, /📣 الإعلان/);
 });
 
+test("the Yandex Maps listing link is named in the alert, not shown as an ad", async () => {
+  const { fromYandexMaps, YANDEX_MAPS_NAME } = await import("../.test-build/_lib/groupSource.js");
+  const link = "utm_source=yandex · utm_medium=organic · utm_campaign=yandex-maps";
+  assert.equal(YANDEX_MAPS_NAME, "ياندكس مابس (Yandex Maps)");
+  assert.equal(fromYandexMaps(link), true);
+  assert.equal(fromYandexMaps("utm_source=yandex · utm_medium=paid · utm_campaign=yandex-maps"), false);
+  assert.equal(fromYandexMaps("utm_source=yandex · utm_medium=cpc · utm_campaign=direct-ads"), false);
+  assert.equal(fromYandexMaps("utm_source=google_business · utm_medium=organic · utm_campaign=gbp"), false);
+  const msg = newVisitorMessage(view(link), PLACE, ORIGIN);
+  assert.match(msg, /📍 جاء من: ياندكس مابس \(Yandex Maps\)/);
+  assert.doesNotMatch(msg, /📣 الإعلان/);
+});
+
 test("the Instagram bio link is named in the alert, not shown as an ad", async () => {
   const { bioLink } = await import("../.test-build/_lib/groupSource.js");
   const bio = "utm_source=ig · utm_medium=social · utm_content=link_in_bio · fbclid=PAZXh0bg";

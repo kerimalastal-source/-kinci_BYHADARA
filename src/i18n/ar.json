@@ -5026,6 +5026,7 @@
       "whatsapp": "واتساب",
       "byhadara": "موقع حضارة الأم (BYHADARA Group)",
       "googleBusiness": "ملف جوجل التجاري (خرائط جوجل)",
+      "yandexMaps": "ياندكس مابس (Yandex Maps)",
       "ownerPersonal": "حساب المالك الشخصي على إنستغرام",
       "companyInstagram": "حساب الشركة على إنستغرام",
       "catalog": "كتالوج PDF (رابط داخل الكتالوج)",
@@ -5165,6 +5166,7 @@
         "website": "الموقع أو البحث في جوجل",
         "byhadara": "موقع حضارة الأم (BYHADARA)",
         "googleBusiness": "ملف جوجل التجاري (الخريطة)",
+        "yandexMaps": "ياندكس مابس (Yandex Maps)",
         "referral": "توصية من شخص",
         "none": "أخرى / غير معروف"
       },

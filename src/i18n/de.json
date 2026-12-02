@@ -5184,6 +5184,7 @@
       "whatsapp": "WhatsApp",
       "byhadara": "Website der Gruppe (BYHADARA Group)",
       "googleBusiness": "Google-Unternehmensprofil (Maps)",
+      "yandexMaps": "Yandex Maps",
       "ownerPersonal": "Persönliches Instagram des Inhabers",
       "companyInstagram": "Instagram des Unternehmens (Bio-Link)",
       "catalog": "PDF-Katalog (Link im Katalog)",
@@ -5323,6 +5324,7 @@
         "website": "Website oder Google-Suche",
         "byhadara": "Website der BYHADARA Group",
         "googleBusiness": "Google-Profil (Maps)",
+        "yandexMaps": "Yandex Maps",
         "referral": "Von jemandem empfohlen",
         "none": "Sonstiges / unbekannt"
       },

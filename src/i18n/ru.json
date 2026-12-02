@@ -5022,6 +5022,7 @@
       "whatsapp": "WhatsApp",
       "byhadara": "Сайт группы (BYHADARA Group)",
       "googleBusiness": "Профиль компании в Google (Карты)",
+      "yandexMaps": "Яндекс Карты (Yandex Maps)",
       "ownerPersonal": "Личный Instagram владельца",
       "companyInstagram": "Instagram компании (ссылка в профиле)",
       "catalog": "PDF-каталог (ссылка из каталога)",
@@ -5161,6 +5162,7 @@
         "website": "Сайт или поиск Google",
         "byhadara": "Сайт группы BYHADARA",
         "googleBusiness": "Профиль в Google (Карты)",
+        "yandexMaps": "Яндекс Карты (Yandex Maps)",
         "referral": "По рекомендации",
         "none": "Другое / неизвестно"
       },

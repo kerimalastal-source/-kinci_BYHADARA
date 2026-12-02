@@ -46,6 +46,7 @@ export const SOURCES: Record<string, string> = {
   website: "utm_source=website",
   byhadara: "utm_source=byhadara · utm_medium=referral",
   googleBusiness: "utm_source=google_business · utm_medium=organic · utm_campaign=gbp",
+  yandexMaps: "utm_source=yandex · utm_medium=organic · utm_campaign=yandex-maps",
   referral: "utm_source=referral",
   none: ""
 };

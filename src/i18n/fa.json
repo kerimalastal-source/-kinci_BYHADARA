@@ -5108,6 +5108,7 @@
       "whatsapp": "WhatsApp",
       "byhadara": "وب‌سایت گروه مادر (BYHADARA Group)",
       "googleBusiness": "پروفایل کسب‌وکار گوگل (نقشه)",
+      "yandexMaps": "یاندکس مپس (Yandex Maps)",
       "ownerPersonal": "حساب شخصی مالک در اینستاگرام",
       "companyInstagram": "اینستاگرام شرکت (لینک بیو)",
       "catalog": "کاتالوگ PDF (لینک داخل کاتالوگ)",
@@ -5247,6 +5248,7 @@
         "website": "سایت یا جست‌وجو در گوگل",
         "byhadara": "وب‌سایت گروه (BYHADARA)",
         "googleBusiness": "پروفایل گوگل (نقشه)",
+        "yandexMaps": "یاندکس مپس (Yandex Maps)",
         "referral": "معرفی از طرف کسی",
         "none": "سایر / نامشخص"
       },
