@@ -61,7 +61,7 @@ for the sake of posting". Therefore:
 > to it in posts.json (render.mjs draws the 1080×1920 design and the 8-second video `post-<n>.mp4`;
 > it needs ffmpeg: `pip install imageio-ffmpeg` and `FFMPEG=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")`).
 > Use the topic's `design`: `A` for projects, `"list"` for guides, laws and contact posts. The plan
-> (plan.json, 2026-10-29 → 2026-11-30) alternates a project day and an awareness day (buying steps,
+> (plan.json; November 2026-10-29 → 2026-11-30, then December 2026-12-03 → 2026-12-31) alternates a project day and an awareness day (buying steps,
 > real-estate concepts, laws, about one contact post a week). **Laws**: only approved items of
 > `src/data/laws.ts` with their `lawsData` text, nothing beyond what the item states, and the line
 > «معلومات عامة وليست استشارة قانونية · General information, not legal advice». Read the cover
