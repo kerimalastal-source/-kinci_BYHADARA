@@ -147,6 +147,7 @@ export function renderProjects(el: HTMLElement): void {
             )
             .join("")}
         </div>
+        <h2 class="visually-hidden">${t("nav.allProjects")}</h2>
         <div class="project-grid" id="project-grid">
           ${allProjects.map((p) => renderProjectCard(p)).join("")}
         </div>

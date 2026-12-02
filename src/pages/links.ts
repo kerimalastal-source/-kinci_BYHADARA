@@ -30,7 +30,7 @@ export function renderLinks(el: HTMLElement): void {
     <section class="links-page">
       <div class="links">
         <header class="links__head">
-          <img class="links__logo" src="/logo-dark.png" alt="" width="64" height="78" />
+          <img class="links__logo" src="/logo-dark-280.webp" alt="" width="64" height="78" />
           <h1>${t("links.title")}</h1>
           <p>${t("links.subtitle")}</p>
         </header>

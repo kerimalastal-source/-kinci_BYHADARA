@@ -9,7 +9,7 @@ export const BRAND_TAGLINE = "Real Estate";
 export const BRAND_FULL = `${BRAND_NAME} ${BRAND_TAGLINE}`;
 
 export function renderBrand(variant: "header" | "footer"): string {
-  const logo = variant === "footer" ? "/logo-light.png" : "/logo-dark.png";
+  const logo = variant === "footer" ? "/logo-light-280.webp" : "/logo-dark-280.webp";
   const logoClass = variant === "footer" ? "brand__logo brand__logo--footer" : "brand__logo";
   return `
     <a class="brand" href="${link("/")}" aria-label="${BRAND_FULL}" lang="en" dir="ltr" translate="no">

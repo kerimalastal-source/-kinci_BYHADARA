@@ -2,7 +2,9 @@
 
 For every JPG under public/images/{projects,blog,pages} (and the home hero),
 writes <name>-<width>.webp for each width in WIDTHS that is smaller than the
-photo. The originals stay as they are (link previews, large screens), and
+photo. A photo 901-1280px wide also gets a <name>-1280.webp at its own width:
+the lighter copy phones use for full-width hero backgrounds (photoForPhones).
+The originals stay as they are (link previews, large screens), and
 src/utils/responsiveImage.ts builds the matching srcset: keep WIDTHS in sync.
 
 Run from the repo root after adding or replacing photos:
@@ -26,10 +28,15 @@ def main() -> None:
         with Image.open(jpg) as original:
             image = ImageOps.exif_transpose(original).convert("RGB")
         for width in WIDTHS:
-            if width >= image.width:
+            if width >= image.width and not (width == 1280 and 900 < image.width <= 1280):
                 continue
             out = jpg.with_name(f"{jpg.stem}-{width}.webp")
             if out.exists() and out.stat().st_mtime >= jpg.stat().st_mtime:
+                continue
+            if width >= image.width:
+                image.save(out, "WEBP", quality=QUALITY[width], method=6)
+                made += 1
+                saved += out.stat().st_size
                 continue
             height = round(image.height * width / image.width)
             image.resize((width, height), Image.LANCZOS).save(out, "WEBP", quality=QUALITY[width], method=6)
