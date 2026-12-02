@@ -22,6 +22,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "yasam-vadisi-beylikduzu",
+    priority: -36,
+    published: "2026-12-02",
+    relatedProjects: ["casablu-vadi", "beylikduzu-living", "diamond-marin"],
+    coverImage: { src: "/images/blog/yasam-vadisi-beylikduzu.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "earthquake-regulation-2018",
     priority: -35,
     published: "2026-12-01",
