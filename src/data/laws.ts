@@ -15,7 +15,7 @@ export const LAW_TOPICS = ["citizenship", "residence", "ownership", "taxes", "re
 export type LawTopic = (typeof LAW_TOPICS)[number];
 
 /** Official publishers; their names are translated under `laws.sources.<key>`. */
-export type LawSourceKey = "resmiGazete" | "mevzuat" | "tkgm" | "gib" | "goc" | "ticaret" | "tbmm" | "nvi";
+export type LawSourceKey = "resmiGazete" | "mevzuat" | "tkgm" | "gib" | "goc" | "ticaret" | "tbmm" | "nvi" | "tuik";
 
 export interface LawSource {
   key: LawSourceKey;
@@ -134,6 +134,33 @@ export const lawRules: LawRule[] = [
 ];
 
 export const lawUpdates: LawUpdate[] = [
+  {
+    id: "rent-increase-cap-december-2026",
+    article: "rent-increase-limit-turkey",
+    topic: "rent",
+    decided: "2026-12-03",
+    effective: "2026-12-01",
+    reference: "6098 sayılı Türk Borçlar Kanunu md. 344 · TÜİK Tüketici Fiyat Endeksi, Kasım 2026 (on iki aylık ortalamalara göre değişim %31,13)",
+    sources: [
+      { key: "tuik", url: "https://veriportali.tuik.gov.tr/tr/press/58299" },
+      { key: "mevzuat", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf" }
+    ],
+    checked: "2026-12-03",
+    approved: true
+  },
+  {
+    id: "rent-payment-by-bank",
+    article: "rent-increase-limit-turkey",
+    topic: "rent",
+    decided: "2024-10-17",
+    effective: "2024-10-17",
+    reference: "Gelir Vergisi Genel Tebliği (Seri No: 328) · Resmî Gazete 32695 (17/10/2024)",
+    sources: [
+      { key: "resmiGazete", url: "https://www.resmigazete.gov.tr/eskiler/2024/10/20241017-5.htm" }
+    ],
+    checked: "2026-12-03",
+    approved: true
+  },
   {
     id: "revaluation-rate-2026-property-tax",
     article: "emlak-vergisi-property-tax",

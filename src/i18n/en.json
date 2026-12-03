@@ -2472,7 +2472,8 @@
       "goc": "Presidency of Migration Management (Göç İdaresi)",
       "ticaret": "Ministry of Trade (Ticaret Bakanlığı)",
       "tbmm": "Grand National Assembly (TBMM)",
-      "nvi": "Population and Citizenship Affairs (NVİ)"
+      "nvi": "Population and Citizenship Affairs (NVİ)",
+      "tuik": "Turkish Statistical Institute (TÜİK)"
     }
   },
   "lawsData": {
@@ -2511,6 +2512,21 @@
       }
     },
     "updates": {
+      "rent-increase-cap-december-2026": {
+        "title": "Rent increase cap for December 2026 renewals: 31.13%",
+        "summary": "Under Article 344 of the Turkish Code of Obligations, the yearly rent increase at the renewal of residential and roofed commercial leases cannot exceed the change in the consumer price index over the 12-month averages of the previous lease year. TÜİK's November 2026 inflation bulletin, published on 3 December 2026, puts this change at 31.13%.",
+        "after": "For leases whose lease year ends in December 2026, the rent may rise by at most 31.13%, for homes and workplaces alike. For example, a monthly rent of 50,000 TL can rise by at most 15,565 TL, to 65,565 TL. This is a ceiling: landlord and tenant may agree on a smaller increase.",
+        "affects": "Tenants and landlords of homes and workplaces, including foreign owners who rent out their home.",
+        "help": "We can explain a home's expected yearly costs and rental conditions before you buy."
+      },
+      "rent-payment-by-bank": {
+        "title": "Rent must be paid through a bank or PTT, whatever the amount",
+        "summary": "A General Communiqué on Income Tax (Serial No. 328), published in the Official Gazette on 17 October 2024, requires landlords and tenants of homes and workplaces to collect and pay rent through banks or PTT and to document the payment. The old 500 TL monthly threshold for homes no longer applies, and short-term daily or weekly home rentals are included.",
+        "before": "Under the 2008 communiqué (Serial No. 268), rent for homes below 500 TL a month did not have to be paid through a bank.",
+        "after": "Every rent payment must go through a bank or PTT, with no minimum amount. Internet and mobile banking count, as does a deposit at a bank branch into the landlord's account that shows the payer's ID number, name and the description \"kira ödemesi\". Payments made through a court or enforcement office, or in kind, are outside the rule. If rent is paid in cash, the landlord and the tenant are each fined, for every payment, 10% of the amount, but not less than a minimum set each year (Tax Procedure Law, Article 355 bis).",
+        "affects": "Tenants and landlords of homes and workplaces in Turkey, including foreigners.",
+        "help": "When you buy a home to rent it out, we explain the payment rules that apply to you as a landlord."
+      },
       "revaluation-rate-2026-property-tax": {
         "title": "Revaluation rate for 2026 set at 27.83%: what it means for property tax",
         "summary": "The Ministry of Treasury and Finance announced in the Official Gazette of 24 November 2026 that the revaluation rate for 2026 is 27.83%. Under the Property Tax Law, this rate is used each year to raise the tax value of buildings and land and, at half the rate, the thresholds of the valuable housing tax.",
@@ -2595,6 +2611,27 @@
     }
   },
   "blogData": {
+    "rent-increase-limit-turkey": {
+      "category": "Real Estate",
+      "title": "Rent Increase in Turkey: The Legal Limit and How to Pay",
+      "excerpt": "Rent increase in Turkey: the legal cap under Article 344, the current limit of 31.13% and why rent must be paid through a bank or PTT.",
+      "body": [
+        "Whether you rent a flat in Istanbul while you look for a home to buy, or you own a home and let it to a tenant, two rules shape every lease in Turkey: how much the rent may rise each year, and how it must be paid. Both come from official texts, and foreign tenants and owners ask about them often. This guide explains what the two rules say, how to calculate the current limit and what happens when they are not followed.",
+        "## The legal limit: Article 344",
+        "Article 344 of the Turkish Code of Obligations (Law No. 6098) sets the limit. When a residential lease or a lease of a roofed workplace is renewed, the yearly rent increase may not exceed the change in the consumer price index (TÜFE) over the twelve-month averages of the previous lease year. The official text is published in the Turkish government's official legislation system (Mevzuat Bilgi Sistemi).",
+        "This figure is a ceiling, not a fixed raise. The landlord and the tenant may agree on a smaller increase, but not on a larger one. The rule applies in the same way to residential leases and to commercial leases.",
+        "## The current cap: 31.13%",
+        "The Turkish Statistical Institute (TÜİK) publishes the index every month. In its consumer price bulletin for November 2026, published on 3 December 2026, the change by twelve-month averages is 31.13%. So for a lease whose year ends in December 2026, the rent may rise by at most 31.13% at renewal, for residential and commercial leases alike. Because TÜİK publishes a new figure each month, the cap is different for a lease that renews in another month, so always check the figure that applies to the date of your own lease.",
+        "Two examples show the arithmetic. If a home is rented for 50,000 TL a month, the increase may be at most 15,565 TL, so the new rent may be at most 65,565 TL. For a shop or an office rented for 60,000 TL a month, the increase may be at most 18,678 TL, which brings the rent to at most 78,678 TL. In both cases these are maximums: any lower amount that the two sides agree on is allowed.",
+        "## Rent must be paid through a bank or PTT",
+        "The second rule concerns payment. The General Communiqué on Income Tax, Serial No. 328, published in the Official Gazette (Resmî Gazete) No. 32695 on 17 October 2024, requires landlords and tenants of homes and workplaces to collect and pay rent through banks or PTT, the Turkish post, and to keep the document that proves the payment. There is no minimum amount: the rule covers every residential and commercial rent, and it also includes homes rented by the day, by the week or for other short periods. The communiqué replaced the earlier one from 2008 (Serial No. 268).",
+        "Some payments fall outside the rule: rent paid through a court or an enforcement office, and rent paid in kind. For a property with several owners, paying the whole rent to one of the co-owners through a bank counts as payment through a bank. Depositing the rent at a bank branch into the landlord's account, with the payer's ID number, name and the description “kira ödemesi” (rent payment), also fulfils the duty, and so do transfers made through internet and mobile banking.",
+        "## What happens if rent is paid in cash?",
+        "Paying in cash is costly for both sides. Under the same communiqué and Article 355 bis of the Tax Procedure Law (Vergi Usul Kanunu), if rent is paid in cash, the landlord and the tenant are each fined a special irregularity fine for every such payment. The fine is 10% of the amount paid, but it cannot be lower than a minimum amount that is set each year. Those who are fined can use the settlement (uzlaşma) provisions.",
+        "In practice, this means a tenant should pay by bank transfer or at PTT every month and keep the receipts, and a landlord should ask to be paid that way, even when the other side suggests cash. Before a renewal, both sides can check the latest TÜİK figure for the month in which the lease year ends, and agree on the new rent in writing.",
+        "This article is general information, not legal advice, and the rules and figures may change; the cap in particular changes every month. If you are planning to live in Istanbul, the team at HADARA, your real estate partner in Istanbul, can explain the yearly costs you can expect with a home of your own, and help you compare homes if you would rather buy than rent."
+      ]
+    },
     "urban-transformation-kentsel-donusum": {
       "category": "Real Estate",
       "title": "Kentsel Dönüşüm: Urban Transformation in Turkey for Buyers",

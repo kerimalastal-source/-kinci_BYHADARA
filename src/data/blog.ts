@@ -22,6 +22,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "rent-increase-limit-turkey",
+    priority: -38,
+    published: "2026-12-03",
+    relatedProjects: ["sea-pearl-atakoy", "tual-comfort", "referans-beylikduzu"],
+    coverImage: { src: "/images/blog/rent-increase-limit-turkey.jpg", width: 1096, height: 731 }
+  },
+  {
     slug: "urban-transformation-kentsel-donusum",
     priority: -37,
     published: "2026-12-03",
