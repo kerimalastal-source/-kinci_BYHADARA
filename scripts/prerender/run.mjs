@@ -20,6 +20,15 @@ const dist = resolve(root, "dist");
 const tmp = resolve(root, ".prerender");
 const HIDE = "<style>[data-prerendered]{visibility:hidden}</style>";
 
+/** The page's hero photo (heroBackground in utils/responsiveImage) is a CSS background the browser only
+ *  finds after the stylesheet: preload it, the phone copy and the full photo on the same 900px split as layout.css. */
+function heroPreload(markup) {
+  const m = markup.match(/--hero-photo: url\('([^']+)'\); --hero-photo-sm: url\('([^']+)'\)/);
+  if (!m) return "";
+  const link = (href, media) => `<link rel="preload" as="image" href="${href}" media="${media}" fetchpriority="high">`;
+  return `  ${link(m[2], "(max-width: 900px)")}\n    ${link(m[1], "(min-width: 901px)")}\n  `;
+}
+
 await build({
   root,
   configFile: false,
@@ -86,7 +95,7 @@ for (const route of app.indexableRoutes()) {
     if (!html.includes('<div id="app"></div>')) throw new Error(`prerender: no empty #app in ${file}`);
     writeFileSync(
       file,
-      html.replace("</head>", `  ${HIDE}\n  </head>`).replace('<div id="app"></div>', () => `<div id="app">${markup}</div>`)
+      html.replace("</head>", `${heroPreload(markup)}  ${HIDE}\n  </head>`).replace('<div id="app"></div>', () => `<div id="app">${markup}</div>`)
     );
     count++;
   }

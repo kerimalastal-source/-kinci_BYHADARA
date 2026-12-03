@@ -81,6 +81,8 @@ const SOURCE_KEYS: Record<string, string> = {
   // The website link on the Google Business Profile (Google Maps), owner 2026-11-22.
   google_business: "googleBusiness",
   gbp: "googleBusiness",
+  // The website link on the Yandex Maps listing (utm_source=yandex · utm_campaign=yandex-maps), owner 2026-12-02.
+  yandex: "yandexMaps",
   // Customers added by hand on the pipeline page (migration 0019).
   social: "social",
   website: "website",

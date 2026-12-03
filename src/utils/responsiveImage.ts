@@ -27,9 +27,10 @@ export function photoAttrs(photo: Photo, sizes: string): string {
   return `src="${photo.src}"${srcset ? ` srcset="${srcset}" sizes="${sizes}"` : ""}`;
 }
 
-/** The 1280px copy for full-width backgrounds on phones and tablets (the original on large screens). */
+/** The "-1280" WebP copy for full-width backgrounds on phones and tablets (the original on large screens).
+ *  A photo 901-1280px wide has one at its own width (build-webp.py), lighter than the JPG. */
 export function photoForPhones(photo: Photo): string {
-  return hasCopies(photo) && photo.width > 1280 ? copyUrl(photo, 1280) : photo.src;
+  return hasCopies(photo) && photo.width > 900 ? copyUrl(photo, 1280) : photo.src;
 }
 
 /** Inline style for a full-width hero background: the shade on top of the photo, lighter on small screens. */

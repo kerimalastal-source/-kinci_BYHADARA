@@ -46,6 +46,18 @@ export function fromGoogleBusiness(campaign: string | null | undefined): boolean
   return source === "google_business" || source === "gbp";
 }
 
+// Visits from the company's Yandex Maps listing ("HADARA Real Estate", the same business on
+// yandex.com.tr, .ru, .kz, .uz and .by). Its website link carries "utm_source=yandex ·
+// utm_medium=organic · utm_campaign=yandex-maps" (owner 2026-12-02). Free, not an ad.
+
+export const YANDEX_MAPS_NAME = "ياندكس مابس (Yandex Maps)";
+
+/** True when the visit came from the Yandex Maps listing link. */
+export function fromYandexMaps(campaign: string | null | undefined): boolean {
+  if (!campaign || param(campaign, "utm_medium").toLowerCase() === "paid") return false;
+  return param(campaign, "utm_source").toLowerCase() === "yandex" && param(campaign, "utm_campaign").toLowerCase() === "yandex-maps";
+}
+
 // Visits from the link in our social profiles' bio. Instagram tags that link by itself with
 // "utm_source=ig · utm_medium=social · utm_content=link_in_bio" (owner saw it 2026-11-22 as
 // "📣 الإعلان"). Free, not an ad.

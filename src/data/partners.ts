@@ -7,13 +7,13 @@ export interface Partner {
 }
 
 export const partners: Partner[] = [
-  { name: "DTC", logo: "/partners/dtc.png", width: 771, height: 784 },
-  { name: "Faisal Holding", logo: "/partners/faisal-holding.png", width: 510, height: 144 },
-  { name: "DAG Holding", logo: "/partners/dag-holding.png", width: 304, height: 124 },
-  { name: "WUJHA Development", logo: "/partners/wujha.png", width: 226, height: 94 },
-  { name: "Lotus", logo: "/partners/lotus.png", width: 1417, height: 401 },
-  { name: "Özak GYO", logo: "/partners/ozak-gyo.png", width: 1400, height: 315 },
-  { name: "Studio Vertebra", logo: "/partners/studio-vertebra.png", width: 756, height: 157 }
+  { name: "DTC", logo: "/partners/dtc.webp", width: 189, height: 192 },
+  { name: "Faisal Holding", logo: "/partners/faisal-holding.webp", width: 504, height: 142 },
+  { name: "DAG Holding", logo: "/partners/dag-holding.webp", width: 304, height: 124 },
+  { name: "WUJHA Development", logo: "/partners/wujha.webp", width: 226, height: 94 },
+  { name: "Lotus", logo: "/partners/lotus.webp", width: 504, height: 143 },
+  { name: "Özak GYO", logo: "/partners/ozak-gyo.webp", width: 504, height: 113 },
+  { name: "Studio Vertebra", logo: "/partners/studio-vertebra.webp", width: 504, height: 105 }
 ];
 
 const LOGO_AREA = 7200; // px² each logo covers on a wide screen

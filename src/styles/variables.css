@@ -5,7 +5,8 @@
   --color-surface-alt: #f3f0e8;
   --color-ink: #14201b;
   --color-ink-soft: #3c463f;
-  --color-muted: #6f776f;
+  /* Muted text and gold text are dark enough to read on every light background (contrast 4.5:1, WCAG AA). */
+  --color-muted: #5c635c;
   --color-border: #e6e1d3;
 
   --color-primary: #0f2b21;
@@ -14,7 +15,7 @@
 
   --color-accent: #c9a24b;
   --color-accent-light: #e4c574;
-  --color-accent-dark: #a67f2e;
+  --color-accent-dark: #876520;
 
   --color-danger: #b3261e;
   --color-success: #2f6b3f;
