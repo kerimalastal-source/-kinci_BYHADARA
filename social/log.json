@@ -1294,5 +1294,13 @@
     "headlineAr": "وثيقة مبلغ الجنسية صالحة 6 أشهر",
     "headlineEn": "The citizenship amount certificate: valid 6 months",
     "photo": "news/heroes/citizenship-certificate.jpg"
+  },
+  {
+    "date": "2026-12-03",
+    "id": "news-rent-increase",
+    "topic": "تصميم الأخبار: حد زيادة الإيجار لعقود ديسمبر 2026 والدفع عبر البنك",
+    "headlineAr": "زيادة الإيجار في تركيا لعقود ديسمبر 2026",
+    "headlineEn": "Rent increase in Turkey for December 2026 renewals: at most 31.13%",
+    "photo": "news/heroes/rent-increase.jpg"
   }
 ]
