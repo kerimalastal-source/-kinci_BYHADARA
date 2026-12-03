@@ -16,7 +16,7 @@ Draft shape (one file per item):
   "effective": "YYYY-MM-DD",          # optional, updates only
   "reference": "7566 sayili Kanun ...",  # updates only, Turkish official reference
   "stage": "proposal",                # optional: a bill not yet law
-  "sources": [{"key": "resmiGazete|mevzuat|tkgm|gib|goc|ticaret|tbmm|nvi", "url": "https://....gov.tr/..."}],
+  "sources": [{"key": "resmiGazete|mevzuat|tkgm|gib|goc|ticaret|tbmm|nvi|tuik", "url": "https://....gov.tr/..."}],
   "checked": "YYYY-MM-DD",
   "verify": "Arabic note for the owner: what to check on the official page",
   "text": {
@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LAWS_TS = ROOT / "src/data/laws.ts"
 LOCALES = ["en", "ar", "fa", "fr", "ru", "de"]
 TOPICS = {"citizenship", "residence", "ownership", "taxes", "rent"}
-SOURCES = {"resmiGazete", "mevzuat", "tkgm", "gib", "goc", "ticaret", "tbmm", "nvi"}
+SOURCES = {"resmiGazete", "mevzuat", "tkgm", "gib", "goc", "ticaret", "tbmm", "nvi", "tuik"}
 UPDATE_KEYS = {"title", "summary", "after", "affects", "help"}
 RULE_KEYS = {"title", "text"}
 
