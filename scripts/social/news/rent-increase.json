@@ -1,0 +1,3 @@
+{ "id": "rent-increase", "hero": "heroes/rent-increase.jpg",
+  "line1": "زيادة الإيجار في تركيا", "line2": "لعقود {ديسمبر} 2026",
+  "stat": { "value": "31.13%", "label": "الحد الأقصى لزيادة الإيجار" } }
