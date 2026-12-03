@@ -22,6 +22,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "urban-transformation-kentsel-donusum",
+    priority: -37,
+    published: "2026-12-03",
+    relatedProjects: ["hayat-flora", "sea-pearl-atakoy", "marmara-haven-villa"],
+    coverImage: { src: "/images/blog/urban-transformation-kentsel-donusum.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "yasam-vadisi-beylikduzu",
     priority: -36,
     published: "2026-12-02",
