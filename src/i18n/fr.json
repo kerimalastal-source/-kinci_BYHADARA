@@ -2474,7 +2474,8 @@
       "goc": "Présidence de la gestion des migrations (Göç İdaresi)",
       "ticaret": "Ministère du Commerce (Ticaret Bakanlığı)",
       "tbmm": "Grande Assemblée nationale (TBMM)",
-      "nvi": "Direction de la population et de la citoyenneté (NVİ)"
+      "nvi": "Direction de la population et de la citoyenneté (NVİ)",
+      "tuik": "Institut turc de la statistique (TÜİK)"
     }
   },
   "lawsData": {
@@ -2513,6 +2514,21 @@
       }
     },
     "updates": {
+      "rent-increase-cap-december-2026": {
+        "title": "Loyers renouvelés en décembre 2026 : hausse de 31,13 % au plus",
+        "summary": "Selon l'article 344 du Code turc des obligations, la hausse annuelle au renouvellement d'un bail d'habitation ou de local commercial couvert ne peut dépasser la variation de l'indice des prix à la consommation sur la base des moyennes sur douze mois de l'année de bail précédente. Le bulletin d'inflation de novembre 2026 de TÜİK, publié le 3 décembre 2026, fixe cette variation à 31,13 %.",
+        "after": "Pour les baux dont l'année de location se termine en décembre 2026, le loyer peut augmenter de 31,13 % au plus, pour les logements comme pour les locaux commerciaux. Par exemple, un loyer mensuel de 50 000 TL peut augmenter de 15 565 TL au plus, soit 65 565 TL. Il s'agit d'un plafond : bailleur et locataire peuvent convenir d'une hausse moindre.",
+        "affects": "Les locataires et les bailleurs de logements et de locaux professionnels, y compris les propriétaires étrangers qui louent leur logement.",
+        "help": "Notre équipe peut vous expliquer les coûts annuels attendus d'un logement et ses conditions de location avant l'achat."
+      },
+      "rent-payment-by-bank": {
+        "title": "Loyer payé par banque ou PTT, quel que soit le montant",
+        "summary": "Le communiqué général relatif à l'impôt sur le revenu (n° de série 328), publié au Journal officiel le 17 octobre 2024, oblige les bailleurs et les locataires de logements et de locaux professionnels à percevoir et à payer le loyer par l'intermédiaire des banques ou de la PTT et à documenter le paiement. L'ancien seuil mensuel de 500 TL pour les logements ne s'applique plus, et les locations de logements de courte durée, à la journée ou à la semaine, sont incluses.",
+        "before": "Selon le communiqué de 2008 (n° de série 268), les loyers de logements inférieurs à 500 TL par mois n'avaient pas à passer par une banque.",
+        "after": "Chaque paiement de loyer doit passer par une banque ou la PTT, sans montant minimum. Les paiements par internet ou application mobile sont acceptés, de même qu'un versement au guichet d'une banque sur le compte du bailleur indiquant le numéro d'identité et le nom du payeur ainsi que la mention « kira ödemesi ». Les paiements effectués par voie judiciaire ou d'exécution forcée, ou en nature, ne sont pas concernés. Si le loyer est payé en espèces, le bailleur et le locataire reçoivent chacun, pour chaque paiement, une amende de 10 % du montant, qui ne peut être inférieure à un minimum fixé chaque année (article 355 bis de la loi sur la procédure fiscale).",
+        "affects": "Les locataires et les bailleurs de logements et de locaux professionnels en Turquie, y compris les étrangers.",
+        "help": "Si vous achetez un logement pour le louer, notre équipe vous explique les règles de paiement qui s'appliquent à vous en tant que bailleur."
+      },
       "revaluation-rate-2026-property-tax": {
         "title": "Taux de réévaluation 2026 fixé à 27,83 % : ce que cela signifie pour la taxe foncière",
         "summary": "Le ministère du Trésor et des Finances a annoncé au Journal officiel du 24 novembre 2026 que le taux de réévaluation pour 2026 est de 27,83 %. Selon la loi sur la taxe foncière, ce taux sert chaque année à augmenter la valeur fiscale des bâtiments et des terrains et, pour moitié, les seuils de la taxe sur les logements de grande valeur.",
@@ -2597,6 +2613,27 @@
     }
   },
   "blogData": {
+    "rent-increase-limit-turkey": {
+      "category": "Immobilier",
+      "title": "Augmentation du loyer en Turquie : plafond et paiement",
+      "excerpt": "Augmentation du loyer en Turquie : le plafond de l'article 344, la limite actuelle de 31,13 % et pourquoi payer le loyer par banque ou par la PTT.",
+      "body": [
+        "Que vous louiez un appartement à Istanbul le temps de trouver un logement à acheter, ou que vous possédiez un logement loué à un locataire, deux règles encadrent chaque bail en Turquie : de combien le loyer peut augmenter chaque année, et comment il doit être payé. Toutes deux reposent sur des textes officiels, et les locataires et propriétaires étrangers posent souvent la question. Ce guide explique ce que prévoient ces deux règles, comment calculer la limite actuelle et ce qui se passe lorsqu'elles ne sont pas respectées.",
+        "## Le plafond légal : l'article 344",
+        "L'article 344 du Code turc des obligations (loi n° 6098) fixe ce plafond. Lors du renouvellement d'un bail d'habitation ou d'un bail portant sur un local professionnel couvert, l'augmentation annuelle du loyer ne peut pas dépasser la variation de l'indice des prix à la consommation (TÜFE) selon les moyennes sur douze mois de l'année de bail précédente. Le texte officiel est publié dans le système officiel de législation du gouvernement turc (Mevzuat Bilgi Sistemi).",
+        "Ce taux est un plafond, pas une hausse fixe. Le bailleur et le locataire peuvent convenir d'une augmentation plus faible, mais pas d'une augmentation plus forte. La règle s'applique de la même manière aux baux d'habitation et aux baux commerciaux.",
+        "## Le plafond actuel : 31,13 %",
+        "L'Institut turc de la statistique (TÜİK) publie l'indice chaque mois. Dans son bulletin des prix à la consommation de novembre 2026, publié le 3 décembre 2026, la variation selon les moyennes sur douze mois est de 31,13 %. Ainsi, pour un bail dont l'année se termine en décembre 2026, le loyer peut augmenter au maximum de 31,13 % au renouvellement, qu'il s'agisse d'un bail d'habitation ou d'un bail commercial. Comme le TÜİK publie un nouveau chiffre chaque mois, le plafond est différent pour un bail renouvelé un autre mois : vérifiez toujours le chiffre qui correspond à la date de votre propre bail.",
+        "Deux exemples montrent le calcul. Pour un logement loué 50 000 TL par mois, l'augmentation est d'au plus 15 565 TL, et le nouveau loyer d'au plus 65 565 TL. Pour une boutique ou un bureau loué 60 000 TL par mois, l'augmentation est d'au plus 18 678 TL, ce qui porte le loyer à 78 678 TL au maximum. Dans les deux cas, il s'agit de maximums : tout montant inférieur convenu entre les deux parties est permis.",
+        "## Le loyer doit être payé par banque ou par la PTT",
+        "La seconde règle concerne le paiement. La circulaire générale sur l'impôt sur le revenu n° 328, publiée au Journal officiel (Resmî Gazete) n° 32695 le 17 octobre 2024, impose aux bailleurs et aux locataires de logements et de locaux professionnels d'encaisser et de payer le loyer par l'intermédiaire des banques ou de la PTT, la poste turque, et de conserver le document qui prouve le paiement. Il n'existe aucun montant minimum : la règle couvre tous les loyers d'habitation et commerciaux, y compris les logements loués à la journée, à la semaine ou pour d'autres courtes durées. Cette circulaire a remplacé la précédente, datant de 2008 (n° 268).",
+        "Certains paiements échappent à la règle : le loyer versé par l'intermédiaire d'un tribunal ou d'un office d'exécution, et le loyer payé en nature. Pour un bien appartenant à plusieurs propriétaires, le versement de la totalité du loyer à l'un des copropriétaires par la banque compte comme un paiement par banque. Le dépôt du loyer dans une agence bancaire sur le compte du bailleur, avec le numéro d'identité et le nom du payeur et la mention « kira ödemesi » (paiement du loyer), remplit également l'obligation, tout comme les virements effectués par banque en ligne ou mobile.",
+        "## Que se passe-t-il si le loyer est payé en espèces ?",
+        "Payer en espèces coûte cher aux deux parties. En vertu de la même circulaire et de l'article 355 bis de la loi sur la procédure fiscale (Vergi Usul Kanunu), si le loyer est payé en espèces, le bailleur et le locataire se voient chacun infliger une amende spéciale pour irrégularité, pour chaque paiement. L'amende est de 10 % du montant payé, sans pouvoir être inférieure à un montant minimum fixé chaque année. Les personnes sanctionnées peuvent recourir aux dispositions relatives à la conciliation (uzlaşma).",
+        "En pratique, le locataire a donc intérêt à payer chaque mois par virement ou à la PTT et à conserver les reçus, et le bailleur à demander ce mode de paiement, même lorsque l'autre partie propose des espèces. Avant un renouvellement, les deux parties peuvent vérifier le dernier chiffre du TÜİK pour le mois où se termine l'année de bail, et convenir du nouveau loyer par écrit.",
+        "Cet article est une information générale et non un conseil juridique ; les règles et les chiffres peuvent changer, en particulier le plafond, qui évolue chaque mois. Si vous envisagez de vivre à Istanbul, l'équipe de HADARA, votre partenaire immobilier à Istanbul, peut vous expliquer les frais annuels à prévoir pour un logement à vous, et vous aider à comparer des logements si vous préférez acheter plutôt que louer."
+      ]
+    },
     "urban-transformation-kentsel-donusum": {
       "category": "Immobilier",
       "title": "Kentsel Dönüşüm : la rénovation urbaine en Turquie",

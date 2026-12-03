@@ -2630,7 +2630,8 @@
       "goc": "Präsidentschaft für Migrationsmanagement (Göç İdaresi)",
       "ticaret": "Handelsministerium (Ticaret Bakanlığı)",
       "tbmm": "Große Nationalversammlung (TBMM)",
-      "nvi": "Generaldirektion für Bevölkerungs- und Staatsangehörigkeitsangelegenheiten (NVİ)"
+      "nvi": "Generaldirektion für Bevölkerungs- und Staatsangehörigkeitsangelegenheiten (NVİ)",
+      "tuik": "Türkisches Statistikamt (TÜİK)"
     }
   },
   "lawsData": {
@@ -2669,6 +2670,21 @@
       }
     },
     "updates": {
+      "rent-increase-cap-december-2026": {
+        "title": "Mieterhöhung bei Verlängerung im Dezember 2026: höchstens 31,13 %",
+        "summary": "Nach Artikel 344 des türkischen Obligationengesetzes darf die jährliche Erhöhung bei der Verlängerung von Mietverträgen für Wohnungen und überdachte Gewerberäume die Veränderung des Verbraucherpreisindex nach den Zwölfmonatsdurchschnitten des vorangegangenen Mietjahres nicht übersteigen. Laut dem Inflationsbulletin von TÜİK für November 2026, veröffentlicht am 3. Dezember 2026, beträgt diese Veränderung 31,13 %.",
+        "after": "Bei Mietverträgen, deren Mietjahr im Dezember 2026 endet, darf die Miete um höchstens 31,13 % steigen, für Wohnungen ebenso wie für Gewerberäume. Beispiel: Eine Monatsmiete von 50.000 TL darf um höchstens 15.565 TL auf 65.565 TL steigen. Es handelt sich um eine Obergrenze; Vermieter und Mieter können eine geringere Erhöhung vereinbaren.",
+        "affects": "Mieter und Vermieter von Wohnungen und Gewerberäumen, auch ausländische Eigentümer, die ihre Wohnung vermieten.",
+        "help": "Wir erklären Ihnen vor dem Kauf die zu erwartenden jährlichen Kosten einer Wohnung und ihre Vermietungsbedingungen."
+      },
+      "rent-payment-by-bank": {
+        "title": "Miete nur noch über Bank oder PTT – unabhängig vom Betrag",
+        "summary": "Ein am 17. Oktober 2024 im Amtsblatt veröffentlichter Allgemeiner Erlass zur Einkommensteuer (Serie Nr. 328) verpflichtet Vermieter und Mieter von Wohnungen und Geschäftsräumen, die Miete über Banken oder die PTT zu vereinnahmen und zu zahlen und die Zahlung zu belegen. Die frühere Schwelle von 500 TL im Monat für Wohnungen gilt nicht mehr, und auch die kurzfristige Vermietung von Wohnungen nach Tagen oder Wochen ist erfasst.",
+        "before": "Nach dem Erlass von 2008 (Serie Nr. 268) mussten Wohnungsmieten unter 500 TL im Monat nicht über eine Bank gezahlt werden.",
+        "after": "Jede Mietzahlung muss über eine Bank oder die PTT laufen, ohne Mindestbetrag. Online- und Mobile-Banking zählen ebenso wie eine Einzahlung am Bankschalter auf das Konto des Vermieters mit Identifikationsnummer und Namen des Zahlers und dem Vermerk \"kira ödemesi\". Zahlungen über ein Gericht oder Vollstreckungsamt sowie Sachleistungen sind ausgenommen. Wird die Miete bar gezahlt, erhalten Vermieter und Mieter für jede Zahlung jeweils eine Geldbuße von 10 % des Betrags, mindestens jedoch einen jährlich festgelegten Mindestbetrag (Artikel 355 bis des Steuerverfahrensgesetzes).",
+        "affects": "Mieter und Vermieter von Wohnungen und Geschäftsräumen in der Türkei, auch Ausländer.",
+        "help": "Wenn Sie eine Wohnung zur Vermietung kaufen, erklären wir Ihnen die Zahlungsregeln, die für Sie als Vermieter gelten."
+      },
       "revaluation-rate-2026-property-tax": {
         "title": "Neubewertungssatz 2026 auf 27,83 % festgelegt: Bedeutung für die Grundsteuer",
         "summary": "Das Ministerium für Finanzen und Schatz hat im Amtsblatt vom 24. November 2026 bekanntgegeben, dass der Neubewertungssatz für 2026 27,83 % beträgt. Nach dem Grundsteuergesetz dient dieser Satz jedes Jahr dazu, den Steuerwert von Gebäuden und Grundstücken zu erhöhen, und zur Hälfte dazu, die Grenzwerte der Steuer auf hochwertige Wohnungen anzuheben.",
@@ -2753,6 +2769,27 @@
     }
   },
   "blogData": {
+    "rent-increase-limit-turkey": {
+      "category": "Immobilien",
+      "title": "Mieterhöhung in der Türkei: gesetzliche Grenze und Zahlung",
+      "excerpt": "Mieterhöhung in der Türkei: die Obergrenze nach Artikel 344, die aktuelle Grenze von 31,13 % und warum die Miete über Bank oder PTT laufen muss.",
+      "body": [
+        "Ob Sie in Istanbul eine Wohnung mieten, während Sie eine Immobilie zum Kauf suchen, oder ob Sie eine Wohnung besitzen und an einen Mieter vermieten: Zwei Regeln bestimmen jeden Mietvertrag in der Türkei, nämlich wie stark die Miete jedes Jahr steigen darf und wie sie zu zahlen ist. Beide beruhen auf amtlichen Texten, und ausländische Mieter und Eigentümer fragen häufig danach. Dieser Leitfaden erklärt, was die beiden Regeln vorsehen, wie Sie die aktuelle Grenze berechnen und was passiert, wenn sie nicht eingehalten werden.",
+        "## Die gesetzliche Grenze: Artikel 344",
+        "Artikel 344 des türkischen Obligationengesetzbuchs (Gesetz Nr. 6098) legt die Grenze fest. Wird ein Mietvertrag über Wohnraum oder über überdachte Geschäftsräume verlängert, darf die jährliche Mieterhöhung die Veränderung des Verbraucherpreisindex (TÜFE) nach den Zwölfmonatsdurchschnitten des vorangegangenen Mietjahres nicht übersteigen. Der amtliche Text ist im offiziellen Gesetzesinformationssystem der türkischen Regierung (Mevzuat Bilgi Sistemi) veröffentlicht.",
+        "Dieser Wert ist eine Obergrenze, keine feste Erhöhung. Vermieter und Mieter können eine geringere Erhöhung vereinbaren, aber keine höhere. Die Regel gilt für Wohnraummieten und Geschäftsraummieten gleichermaßen.",
+        "## Die aktuelle Grenze: 31,13 %",
+        "Das Türkische Statistikinstitut (TÜİK) veröffentlicht den Index jeden Monat. In seinem Bulletin zu den Verbraucherpreisen für November 2026, veröffentlicht am 3. Dezember 2026, beträgt die Veränderung nach Zwölfmonatsdurchschnitten 31,13 %. Für einen Mietvertrag, dessen Mietjahr im Dezember 2026 endet, darf die Miete bei der Verlängerung also um höchstens 31,13 % steigen, bei Wohn- und Geschäftsraummieten gleichermaßen. Da TÜİK jeden Monat einen neuen Wert veröffentlicht, gilt für Verträge, die in einem anderen Monat verlängert werden, eine andere Grenze. Prüfen Sie daher stets den Wert, der für das Datum Ihres eigenen Vertrags gilt.",
+        "Zwei Beispiele zeigen die Rechnung. Kostet eine Wohnung 50.000 TL im Monat, beträgt die Erhöhung höchstens 15.565 TL, die neue Miete also höchstens 65.565 TL. Bei einem Laden oder Büro für 60.000 TL im Monat beträgt die Erhöhung höchstens 18.678 TL, sodass die Miete auf höchstens 78.678 TL steigt. In beiden Fällen sind das Höchstbeträge: Jeder niedrigere Betrag, auf den sich beide Seiten einigen, ist zulässig.",
+        "## Die Miete muss über Bank oder PTT gezahlt werden",
+        "Die zweite Regel betrifft die Zahlung. Das Allgemeine Kommuniqué zur Einkommensteuer Nr. 328, veröffentlicht im Amtsblatt (Resmî Gazete) Nr. 32695 vom 17. Oktober 2024, verpflichtet Vermieter und Mieter von Wohnungen und Geschäftsräumen, die Miete über Banken oder die PTT, die türkische Post, einzuziehen und zu zahlen und den Beleg über die Zahlung aufzubewahren. Einen Mindestbetrag gibt es nicht: Die Regel erfasst alle Wohn- und Geschäftsraummieten und auch Wohnungen, die tageweise, wochenweise oder für andere kurze Zeiträume vermietet werden. Das Kommuniqué hat das frühere aus dem Jahr 2008 (Nr. 268) ersetzt.",
+        "Ausgenommen sind Mietzahlungen über ein Gericht oder ein Vollstreckungsamt sowie Mieten, die in Sachleistungen erbracht werden. Bei einer Immobilie mit mehreren Eigentümern gilt die Zahlung der gesamten Miete über die Bank an einen der Miteigentümer als Zahlung über die Bank. Die Pflicht ist auch erfüllt, wenn die Miete in einer Bankfiliale auf das Konto des Vermieters eingezahlt wird, mit der Identifikationsnummer und dem Namen des Zahlenden und dem Vermerk „kira ödemesi“ (Mietzahlung), ebenso bei Überweisungen per Online- und Mobile-Banking.",
+        "## Was passiert, wenn die Miete bar gezahlt wird?",
+        "Barzahlung wird für beide Seiten teuer. Nach demselben Kommuniqué und Artikel 355 bis der Abgabenordnung (Vergi Usul Kanunu) erhalten bei Barzahlung der Miete sowohl der Vermieter als auch der Mieter für jede solche Zahlung jeweils eine besondere Ordnungswidrigkeitsstrafe. Sie beträgt 10 % des gezahlten Betrags, darf aber einen jährlich festgelegten Mindestbetrag nicht unterschreiten. Wer eine solche Strafe erhält, kann die Vorschriften über die Verständigung (uzlaşma) in Anspruch nehmen.",
+        "In der Praxis sollten Mieter daher jeden Monat per Überweisung oder über die PTT zahlen und die Belege aufbewahren, und Vermieter sollten genau diese Zahlungsweise verlangen, auch wenn die andere Seite Barzahlung vorschlägt. Vor einer Verlängerung können beide Seiten den neuesten TÜİK-Wert für den Monat prüfen, in dem das Mietjahr endet, und die neue Miete schriftlich vereinbaren.",
+        "Dieser Artikel ist eine allgemeine Information und keine Rechtsberatung; Regeln und Zahlen können sich ändern, insbesondere die Obergrenze, die sich jeden Monat ändert. Wenn Sie in Istanbul leben möchten, kann Ihnen das Team von HADARA, Ihrem Immobilienpartner in Istanbul, erklären, mit welchen jährlichen Kosten Sie bei einer eigenen Wohnung rechnen können, und Ihnen beim Vergleich von Wohnungen helfen, wenn Sie lieber kaufen als mieten möchten."
+      ]
+    },
     "urban-transformation-kentsel-donusum": {
       "category": "Immobilien",
       "title": "Kentsel Dönüşüm: Stadterneuerung in der Türkei für Käufer",
