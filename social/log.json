@@ -1286,5 +1286,13 @@
     "headlineAr": "أوزاك دراغوس: شقق بإطلالة على جزر الأميرات في مالتبه",
     "headlineEn": "Özak Dragos: apartments facing the Princes' Islands in Maltepe",
     "photo": "/images/projects/dragos/aerial-islands-dusk.jpg"
+  },
+  {
+    "date": "2026-12-03",
+    "id": "news-citizenship-certificate",
+    "topic": "تصميم الأخبار: وثيقة مبلغ الجنسية صالحة 6 أشهر",
+    "headlineAr": "وثيقة مبلغ الجنسية صالحة 6 أشهر",
+    "headlineEn": "The citizenship amount certificate: valid 6 months",
+    "photo": "news/heroes/citizenship-certificate.jpg"
   }
 ]
