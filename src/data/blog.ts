@@ -22,6 +22,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "turkish-property-terms-glossary",
+    priority: -39,
+    published: "2026-12-04",
+    relatedProjects: ["referans-beylikduzu", "lotus-yali", "lotus-sisli"],
+    coverImage: { src: "/images/blog/turkish-property-terms-glossary.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "rent-increase-limit-turkey",
     priority: -38,
     published: "2026-12-03",
