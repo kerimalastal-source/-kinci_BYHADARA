@@ -264,6 +264,39 @@
           "#TurkeyRealEstate"
         ]
       }
+    },
+    {
+      "date": "2026-12-03",
+      "at": "22:00",
+      "id": "news-rent-increase",
+      "spec": "rent-increase.json",
+      "topic": "تصميم الأخبار: حد زيادة الإيجار لعقود ديسمبر 2026 والدفع عبر البنك",
+      "caption": {
+        "ar": {
+          "title": "زيادة الإيجار في تركيا لعقود ديسمبر 2026: 31.13% كحد أقصى",
+          "intro": "بحسب نشرة هيئة الإحصاء التركية (TÜİK) الصادرة في 3 ديسمبر 2026، لا يجوز أن تتجاوز زيادة الإيجار في العقود التي تتجدّد في ديسمبر 2026 نسبة 31.13%، للمساكن وأماكن العمل، وفق المادة 344 من قانون الالتزامات.",
+          "closing": [
+            "ويجب دفع الإيجار عبر البنك أو البريد PTT مهما كان مبلغه، والدفع نقداً يعرّض المؤجر والمستأجر كليهما للغرامة.",
+            "معلومات عامة وليست استشارة قانونية."
+          ],
+          "cta": "الحد القانوني وطريقة الدفع بالتفصيل",
+          "path": "/blog/rent-increase-limit-turkey"
+        },
+        "en": {
+          "title": "Rent increase in Turkey for December 2026 renewals: at most 31.13%",
+          "intro": "According to TÜİK's bulletin of 3 December 2026, leases renewed in December 2026 may rise by at most 31.13%, for homes and workplaces alike, under Article 344 of the Turkish Code of Obligations.",
+          "closing": [
+            "Rent must be paid through a bank or PTT whatever the amount; paying in cash exposes both landlord and tenant to a fine.",
+            "General information, not legal advice."
+          ],
+          "cta": "The legal limit and how to pay, in full",
+          "path": "/blog/rent-increase-limit-turkey"
+        },
+        "hashtags": [
+          "#الإيجار_في_تركيا",
+          "#TurkeyRent"
+        ]
+      }
     }
   ]
 }
