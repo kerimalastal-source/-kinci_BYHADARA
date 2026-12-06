@@ -241,6 +241,30 @@
    "brief": "Inheritance of property in Turkey for foreign owners (miras/veraset): a general explanation only — that a title deed passes to heirs through a legal process, why families should keep documents in order and plan ahead, and that the rules depend on current law and each family's case; NO percentages, shares, taxes, fees, deadlines or article numbers; strongly advise confirming with a lawyer or notary. Keep it short and careful.",
    "photo": "/images/projects/lotus-manzara-guzelce/completed-villas.jpg",
    "category": "Life in Turkey"
+  },
+  {
+   "slug": "video-tour-before-you-travel",
+   "brief": "Choosing your Istanbul home before you travel: how a private video tour works (videoTour.* texts), what to ask, then the visit to Istanbul to buy (videoTour.visitText). No remote purchase promises.",
+   "photo": "/images/projects/diamond-marin/living-room.jpg",
+   "category": "Buying Property"
+  },
+  {
+   "slug": "choosing-floor-and-view",
+   "brief": "Choosing the floor, orientation and view: sea view, garden floors with terraces, top floors and penthouses; examples from our projects (Diamond Marin garden terraces, Lotus Şişli penthouses, Marmara Haven Villa rooftop).",
+   "photo": "/images/projects/marmara-haven-villa/sea-view.jpg",
+   "category": "Buying Property"
+  },
+  {
+   "slug": "residential-compound-amenities",
+   "brief": "What life in a residential compound offers: separate pools for men and women, gym, covered parking, 24/7 security, cameras, gardens, backup generator (the site's COMMUNITY amenities) and why families choose them.",
+   "photo": "/images/projects/lotus-yali/aerial-sea-view.jpg",
+   "category": "Life in Turkey"
+  },
+  {
+   "slug": "buying-trip-checklist",
+   "brief": "Checklist for your buying trip to Istanbul: passport, Turkish tax number, bank account for the payment, translator at the title deed office, valuation report — general, well-known steps only, and the site's own steps (blogData.buying-property-and-tapu, citizenship.steps).",
+   "photo": "/images/projects/lotus-yali/view-from-sea.jpg",
+   "category": "Buying Property"
   }
  ]
 }
