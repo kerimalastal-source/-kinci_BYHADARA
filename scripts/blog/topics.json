@@ -194,6 +194,43 @@
    "category": "Buying Property"
   },
   {
+   "slug": "valuable-housing-tax-turkey",
+   "brief": "Değerli Konut Vergisi (the valuable housing tax) explained for foreign owners — searched as 'property taxes in Turkey 2026' / 'الضرائب العقارية في تركيا 2026'. Base every fact ONLY on the approved law item lawUpdates 'valuable-housing-tax-2026' (src/data/laws.ts + lawsData.updates.valuable-housing-tax-2026: the 2026 threshold TRY 17,711,000, 2025 TRY 15,709,000, source GİB 2026 Değerli Konut Vergisi Rehberi) and the site's emlak-vergisi-property-tax article for how it differs from the ordinary annual property tax (link the idea, do not repeat that article). Who it concerns in general (homes whose tax value is above the threshold), that the tax value is not the sale price, and that the threshold changes every year. NO rates, brackets, exemptions or deadlines that are not in that law item. Add 'general information, not tax advice' and that our team tells the buyer whether a chosen home may be concerned. Pick projects with higher-value homes (e.g. buyukyali, marmara-haven-villa, sea-pearl-atakoy).",
+   "photo": "/images/projects/buyukyali/living-sea.jpg",
+   "category": "Taxes & Fees"
+  },
+  {
+   "slug": "title-deed-types-turkey",
+   "brief": "Types of title deed (tapu) in Turkey — searched as 'turkish tapu explained', 'arsa tapusu', 'тапу', 'الطابو في تركيا': a short plain guide to arsa tapusu (land title), hisseli tapu (shared title), kat irtifakı and kat mülkiyeti (give one sentence each for these two and send the reader to the kat-irtifaki-vs-kat-mulkiyeti article — do not repeat it), and what each means for a foreign buyer of a flat; why a flat in a finished, licensed project is the simple case; what to check before signing (send to the title-deed-check-before-buying article). General, well-known concepts only: NO fees, percentages, article numbers or procedures that are not on the site; add 'general information, not legal advice'. Projects: ready homes with title deeds (e.g. tual-comfort, referans-beylikduzu, lotus-koru-2).",
+   "photo": "/images/projects/referans-beylikduzu/towers-central-garden.jpg",
+   "category": "Buying Property"
+  },
+  {
+   "slug": "residence-closed-neighbourhoods",
+   "brief": "Neighbourhoods closed to new residence permits in Istanbul (kapalı mahalleler) — for buyers whose goal is a residence permit (searched as 'turkey residency through property', 'الإقامة العقارية في تركيا'). Base it ONLY on the approved law rule 'residence-closed-areas' (lawsData.rules.residence-closed-areas; source goc.gov.tr mahalle kapatma duyurusu): the Presidency of Migration Management closes some neighbourhoods to new residence permit applications by foreigners based on population density and updates the list from time to time, so check the exact address before buying. Do NOT list any neighbourhood or district names and do NOT say any of our projects is in or out of a closed area. Link the idea to the residence-permit-by-property article (property residence permit) and say the investor-residence-permit-turkey article covers a different route. Add 'general information, rules can change'; our team checks an address against the current official list. Projects: 3 available projects from different districts.",
+   "photo": "/images/projects/lotus-koru-1/modern-green-community.jpg",
+   "category": "Citizenship by Investment"
+  },
+  {
+   "slug": "beylikduzu-neighbourhoods",
+   "district": "Beylikdüzü",
+   "brief": "Which neighbourhood of Beylikdüzü to live in — searched as 'بهترین محله بیلیک دوزو برای زندگی' and 'бейликдюзю плюсы и минусы'. Different from beylikduzu-district-guide (do not repeat its overview; link to it): walk through the parts of Beylikdüzü where our projects are, using ONLY facts already on the site — the private-schools area (Kolejler Bölgesi) near Yaşam Vadisi (projectsData.beylikduzu-living), Yaşam Vadisi itself (yasam-vadisi-beylikduzu article, casablu-vadi nearby), Kavaklı/Yakuplu on Kocatepe avenue (referans-beylikduzu address), Dereağzı by the sea (lotus-manzara-beylikduzu address), and the coast/marina side (projectsData nearby: West Istanbul Marina etc.); for each: what kind of life it suits (families and schools, green and walking, sea, villas) and honest trade-offs in general words. NO crime claims, prices, rents or rankings ('the best'); no neighbourhood facts that are not in projectsData or published articles.",
+   "photo": "/images/projects/casablu-vadi/aerial-valley-sea.jpg",
+   "category": "About Istanbul"
+  },
+  {
+   "slug": "european-or-asian-side-istanbul",
+   "brief": "European side or Asian side of Istanbul for home buyers: how the two sides differ in general (the Bosphorus between them, the bridges, Marmaray and the Eurasia Tunnel connecting them), and what each offers; HADARA's projects are on both sides now (Pendik on the Asian side, the rest on the European side — districts from projects.ts); nearby facts only from projectsData; no price comparisons.",
+   "photo": "/hero-istanbul.jpg",
+   "category": "About Istanbul"
+  },
+  {
+   "slug": "renting-out-your-property",
+   "brief": "Renting out your Istanbul property: tenant types, furnished vs unfurnished, working with a manager, what makes a unit easy to rent (location, amenities) — no yield percentages.",
+   "photo": "/images/projects/cadde-ispartakule/terrace-view.jpg",
+   "category": "Real Estate"
+  },
+  {
    "slug": "utility-subscriptions-after-buying",
    "brief": "Abonelik: opening electricity, water, gas and internet subscriptions after you receive your keys in Turkey; use guide.stages[2] (after the keys) and the monthly-fees-aidat article; what to prepare in general (title deed, tax number, ID), that the building management or our team can guide you; no fees, deposits or provider names.",
    "photo": "/images/projects/beylikduzu-living/living-room-new.jpg",
@@ -204,42 +241,6 @@
    "brief": "Inheritance of property in Turkey for foreign owners (miras/veraset): a general explanation only — that a title deed passes to heirs through a legal process, why families should keep documents in order and plan ahead, and that the rules depend on current law and each family's case; NO percentages, shares, taxes, fees, deadlines or article numbers; strongly advise confirming with a lawyer or notary. Keep it short and careful.",
    "photo": "/images/projects/lotus-manzara-guzelce/completed-villas.jpg",
    "category": "Life in Turkey"
-  },
-  {
-   "slug": "european-or-asian-side-istanbul",
-   "brief": "European side or Asian side of Istanbul for home buyers: how the two sides differ in general (the Bosphorus between them, the bridges, Marmaray and the Eurasia Tunnel connecting them), and what each offers; HADARA's projects are on both sides now (Pendik on the Asian side, the rest on the European side — districts from projects.ts); nearby facts only from projectsData; no price comparisons.",
-   "photo": "/hero-istanbul.jpg",
-   "category": "About Istanbul"
-  },
-  {
-   "slug": "video-tour-before-you-travel",
-   "brief": "Choosing your Istanbul home before you travel: how a private video tour works (videoTour.* texts), what to ask, then the visit to Istanbul to buy (videoTour.visitText). No remote purchase promises.",
-   "photo": "/images/projects/diamond-marin/living-room.jpg",
-   "category": "Buying Property"
-  },
-  {
-   "slug": "choosing-floor-and-view",
-   "brief": "Choosing the floor, orientation and view: sea view, garden floors with terraces, top floors and penthouses; examples from our projects (Diamond Marin garden terraces, Lotus Şişli penthouses, Marmara Haven Villa rooftop).",
-   "photo": "/images/projects/marmara-haven-villa/sea-view.jpg",
-   "category": "Buying Property"
-  },
-  {
-   "slug": "residential-compound-amenities",
-   "brief": "What life in a residential compound offers: separate pools for men and women, gym, covered parking, 24/7 security, cameras, gardens, backup generator (the site's COMMUNITY amenities) and why families choose them.",
-   "photo": "/images/projects/lotus-yali/aerial-sea-view.jpg",
-   "category": "Life in Turkey"
-  },
-  {
-   "slug": "buying-trip-checklist",
-   "brief": "Checklist for your buying trip to Istanbul: passport, Turkish tax number, bank account for the payment, translator at the title deed office, valuation report — general, well-known steps only, and the site's own steps (blogData.buying-property-and-tapu, citizenship.steps).",
-   "photo": "/images/projects/lotus-yali/view-from-sea.jpg",
-   "category": "Buying Property"
-  },
-  {
-   "slug": "renting-out-your-property",
-   "brief": "Renting out your Istanbul property: tenant types, furnished vs unfurnished, working with a manager, what makes a unit easy to rent (location, amenities) — no yield percentages.",
-   "photo": "/images/projects/cadde-ispartakule/terrace-view.jpg",
-   "category": "Real Estate"
   }
  ]
 }
