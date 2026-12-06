@@ -102,6 +102,26 @@ export function isAdmin(): boolean {
   return state.profile?.role === "admin";
 }
 
+/**
+ * Tells the owner on Telegram about a sign-in (api/telegram-setup.ts). Never blocks or
+ * breaks the sign-in: a failure here is only logged.
+ */
+export async function reportAuthEvent(event: "signin"): Promise<void> {
+  try {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token || location.hostname === "localhost") return;
+    await fetch("/api/telegram-setup", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "auth-event", event }),
+      keepalive: true
+    });
+  } catch (error) {
+    console.error(error);
+  }
+}
+
 export interface SignUpParams {
   email: string;
   password: string;
@@ -127,6 +147,7 @@ export async function signIn(email: string, password: string): Promise<{ error: 
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return { error: error.message };
   await refreshState();
+  void reportAuthEvent("signin");
   return { error: null };
 }
 

@@ -1,6 +1,7 @@
 import { t, link } from "../i18n";
 import { isAuthenticated, signIn } from "../auth/session";
 import { navigate } from "../router";
+import { RESALE_LIVE } from "../data/resale";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -73,7 +74,7 @@ export function renderLogin(el: HTMLElement): void {
 
           <button type="submit" class="btn btn--primary btn--block" id="lf-submit">${t("auth.loginButton")}</button>
 
-          <p class="auth-form__switch">${t("auth.noAccountText")} <a href="${link("/register")}">${t("auth.registerLink")}</a></p>
+          ${RESALE_LIVE ? `<p class="auth-form__switch">${t("auth.noAccountText")} <a href="${link("/register")}">${t("auth.registerLink")}</a></p>` : ""}
         </form>
       </div>
     </section>

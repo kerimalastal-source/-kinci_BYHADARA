@@ -2,9 +2,12 @@
 // from the admin chats page). Signed-in admin's own Supabase token in Authorization.
 //   GET   → {active, pending, lastError}   whether Telegram sends replies to /api/telegram-webhook
 //   POST  → {active: true}                 points the bot's webhook at it (setWebhook)
+//   POST {action: "auth-event", event}     a sign-in step on the site → Telegram alert to the
+//                                          owner (any signed-in token; see _lib/authAlerts.ts)
 import { botApi } from "./_lib/telegram.js";
 import { hasSupabase, restAs } from "./_lib/supabase.js";
 import { webhookSecret } from "./_lib/liveChat.js";
+import { handleAuthEvent } from "./_lib/authAlerts.js";
 
 const SITE = (process.env.VITE_SITE_URL || "https://www.hadararealestate.com").replace(/\/$/, "");
 const HOOK = `${SITE}/api/telegram-webhook`;
@@ -35,6 +38,10 @@ export async function GET(request: Request): Promise<Response> {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  // Sign-in alerts live here because the free plan allows 12 functions (all taken).
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  if (body?.action === "auth-event") return handleAuthEvent(request, body);
+
   if (!(await isAdmin(request))) return json({ error: "forbidden" }, 403);
   const gap = missing();
   if (gap) return json({ active: false, missing: gap }, 503);
