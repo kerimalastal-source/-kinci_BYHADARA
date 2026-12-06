@@ -253,6 +253,19 @@ const ADS = [
         photos: [{ src: img("marmara-haven-villa/dusk-pool.jpg"), pos: "34% 66%", size: "auto 128%", story: { pos: "40% center" } }, { src: img("marmara-haven-villa/terrace.jpg"), pos: "45% 64%", size: "auto 160%", story: { pos: "45% 85%", size: "auto 140%" } }] },
     ];
   }),
+  // Owner 2026-12-06 (new villa campaign, lesson 28): two fresh family angles kept ready to swap in when the
+  // proven family ad tires (~day 7). Arabic only, same layout, price and area badges.
+  ...(() => {
+    const base = { dir: "villa-2026-12", storyBleed: true, lang: "ar", label: "MARMARA HAVEN VILLA", cta: ["", "احجز معاينة خاصة"],
+      price: { was: "1,550,000 دولار", ar: "السعر الجديد 1,450,000 دولار" },
+      badge: { num: "576", unit: "m²", ar: "المساحة الإجمالية" }, badge2: { num: "637", unit: "m²", ar: "مساحة الأرض" } };
+    return [
+      { ...base, id: "ready-ar", ar: "فيلا عائلية جاهزة للسكن<br>في إسطنبول", en: "4 طوابق · مصعد · 5 غرف نوم · مسبح خاص",
+        photos: [{ src: img("marmara-haven-villa/entrance.jpg"), pos: "center 60%", story: { pos: "center center" } }, { src: img("marmara-haven-villa/pool-deck.jpg"), pos: "30% center", story: { pos: "35% center" } }] },
+      { ...base, id: "space-ar", ar: "مساحة لكل العائلة<br>على أربعة طوابق", en: "5 غرف نوم · صالونان · 7 حمّامات · تراس على السطح",
+        photos: [{ src: img("marmara-haven-villa/bedroom-sea.jpg"), pos: "70% 60%", story: { pos: "70% center" } }, { src: img("marmara-haven-villa/roof-terrace.jpg"), pos: "40% center", story: { pos: "40% center" } }] },
+    ];
+  })(),
 ];
 
 const css = (w, h, story) => `
