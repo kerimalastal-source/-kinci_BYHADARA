@@ -926,6 +926,16 @@
     "mapTitle": "Nous trouver"
   },
   "auth": {
+    "mfa": {
+      "title": "Vérification en deux étapes",
+      "text": "Saisissez le code à 6 chiffres affiché dans l'application d'authentification de votre téléphone.",
+      "codeLabel": "Code de vérification",
+      "button": "Confirmer",
+      "checking": "Vérification…",
+      "codeInvalid": "Saisissez le code à 6 chiffres.",
+      "codeWrong": "Le code est incorrect ou a expiré. Essayez le code actuel.",
+      "cancel": "Annuler et se déconnecter"
+    },
     "loginHeroEyebrow": "Portail vendeurs",
     "loginHeroTitle": "Connectez-vous à votre compte",
     "loginHeroSubtitle": "Gérez vos annonces immobilières et suivez leur statut de validation.",
@@ -4721,6 +4731,21 @@
     "listings": "Annonces de revente"
   },
   "adminHome": {
+    "mfa": {
+      "title": "Vérification en deux étapes",
+      "on": "La vérification en deux étapes est activée : chaque connexion demande le code de votre téléphone.",
+      "off": "La vérification en deux étapes est désactivée : le mot de passe seul ouvre ce tableau de bord.",
+      "hint": "Activez-la pour que personne ne puisse entrer dans le tableau de bord sans le code de votre téléphone, même en connaissant le mot de passe. Il vous faut une application d'authentification comme Google Authenticator ou Microsoft Authenticator.",
+      "start": "Activer la vérification en deux étapes",
+      "step1": "Ouvrez l'application d'authentification sur votre téléphone et ajoutez un compte.",
+      "step2": "Scannez ce code, ou saisissez à la main la clé affichée à côté.",
+      "step3": "Saisissez le code à 6 chiffres affiché par l'application :",
+      "qrAlt": "Code QR pour l'application d'authentification",
+      "secretLabel": "Clé (saisie manuelle)",
+      "confirm": "Confirmer",
+      "done": "La vérification en deux étapes est activée. Désormais, chaque connexion demande le code de votre téléphone.",
+      "error": "Impossible de lancer la configuration. Veuillez réessayer."
+    },
     "social": {
       "title": "Publications quotidiennes sur les réseaux sociaux",
       "hint": "Publiées automatiquement sur Facebook et Instagram, chaque publication à son heure prévue (heure d’Istanbul), avec le résultat sur Telegram. Si une publication est en retard, publiez-la d’ici — le bouton ne publie que celles dont l’heure est venue, et rien n’est publié deux fois.",

@@ -1,6 +1,8 @@
 import { t, link } from "../i18n";
-import { isAuthenticated, signIn } from "../auth/session";
+import { isAuthenticated, needsMfaCode, signIn, signOut, verifyMfaCode } from "../auth/session";
 import { navigate } from "../router";
+import { RESALE_LIVE } from "../data/resale";
+import { toWesternDigits } from "../utils/numbers";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -35,6 +37,53 @@ function validate(form: HTMLFormElement): boolean {
   }
 
   return valid;
+}
+
+/** The second step for an account with two-step verification: the app's 6-digit code. */
+function renderCodeStep(el: HTMLElement): void {
+  // The router may have shown this step already (sign-in re-renders the page).
+  const form = el.querySelector<HTMLFormElement>("#login-form");
+  if (!form) return;
+  form.outerHTML = `
+    <form class="auth-form" id="mfa-form" novalidate>
+      <h2>${t("auth.mfa.title")}</h2>
+      <p class="auth-form__intro">${t("auth.mfa.text")}</p>
+      <p class="form-field__error auth-form__general-error" data-error-for="general"></p>
+      <div class="form-field">
+        <label for="lf-code">${t("auth.mfa.codeLabel")}</label>
+        <input dir="ltr" type="text" id="lf-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
+        <p class="form-field__error" data-error-for="code"></p>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block" id="lf-verify">${t("auth.mfa.button")}</button>
+      <p class="auth-form__switch"><button type="button" class="link-button" data-mfa-cancel>${t("auth.mfa.cancel")}</button></p>
+    </form>`;
+
+  const mfaForm = el.querySelector<HTMLFormElement>("#mfa-form")!;
+  const input = mfaForm.querySelector<HTMLInputElement>("#lf-code")!;
+  const button = mfaForm.querySelector<HTMLButtonElement>("#lf-verify")!;
+  input.focus();
+  mfaForm.querySelector("[data-mfa-cancel]")!.addEventListener("click", () => void signOut());
+  mfaForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const code = toWesternDigits(input.value).replace(/\D/g, "");
+    if (code.length !== 6) {
+      setError(mfaForm, "code", t("auth.mfa.codeInvalid"));
+      return;
+    }
+    setError(mfaForm, "code", "");
+    button.disabled = true;
+    button.textContent = t("auth.mfa.checking");
+    verifyMfaCode(code).then(({ error }) => {
+      if (error) {
+        setError(mfaForm, "code", t("auth.mfa.codeWrong"));
+        button.disabled = false;
+        button.textContent = t("auth.mfa.button");
+        input.select();
+        return;
+      }
+      navigate("/account");
+    });
+  });
 }
 
 export function renderLogin(el: HTMLElement): void {
@@ -73,11 +122,16 @@ export function renderLogin(el: HTMLElement): void {
 
           <button type="submit" class="btn btn--primary btn--block" id="lf-submit">${t("auth.loginButton")}</button>
 
-          <p class="auth-form__switch">${t("auth.noAccountText")} <a href="${link("/register")}">${t("auth.registerLink")}</a></p>
+          ${RESALE_LIVE ? `<p class="auth-form__switch">${t("auth.noAccountText")} <a href="${link("/register")}">${t("auth.registerLink")}</a></p>` : ""}
         </form>
       </div>
     </section>
   `;
+
+  if (needsMfaCode()) {
+    renderCodeStep(el);
+    return;
+  }
 
   const form = el.querySelector<HTMLFormElement>("#login-form")!;
   const submitBtn = el.querySelector<HTMLButtonElement>("#lf-submit")!;
@@ -101,7 +155,8 @@ export function renderLogin(el: HTMLElement): void {
         submitBtn.textContent = t("auth.loginButton");
         return;
       }
-      navigate("/account");
+      if (needsMfaCode()) renderCodeStep(el);
+      else navigate("/account");
     });
   });
 }

@@ -1055,6 +1055,16 @@
     "mapTitle": "So finden Sie uns"
   },
   "auth": {
+    "mfa": {
+      "title": "Zwei-Schritt-Verifizierung",
+      "text": "Geben Sie den 6-stelligen Code aus der Authenticator-App auf Ihrem Telefon ein.",
+      "codeLabel": "Bestätigungscode",
+      "button": "Bestätigen",
+      "checking": "Wird geprüft…",
+      "codeInvalid": "Geben Sie den 6-stelligen Code ein.",
+      "codeWrong": "Der Code ist falsch oder abgelaufen. Versuchen Sie den aktuellen Code.",
+      "cancel": "Abbrechen und abmelden"
+    },
     "loginHeroEyebrow": "Verkäuferportal",
     "loginHeroTitle": "In Ihr Konto einloggen",
     "loginHeroSubtitle": "Verwalten Sie Ihre Immobilienangebote und verfolgen Sie ihren Prüfstatus.",
@@ -4885,6 +4895,21 @@
     "listings": "Weiterverkaufsinserate"
   },
   "adminHome": {
+    "mfa": {
+      "title": "Zwei-Schritt-Verifizierung",
+      "on": "Die Zwei-Schritt-Verifizierung ist aktiv: Jede Anmeldung verlangt den Code von Ihrem Telefon.",
+      "off": "Die Zwei-Schritt-Verifizierung ist nicht aktiv: Das Passwort allein öffnet dieses Dashboard.",
+      "hint": "Aktivieren Sie sie, damit niemand ohne den Code von Ihrem Telefon in das Dashboard gelangt, selbst wenn er das Passwort kennt. Sie benötigen eine Authenticator-App wie Google Authenticator oder Microsoft Authenticator.",
+      "start": "Zwei-Schritt-Verifizierung aktivieren",
+      "step1": "Öffnen Sie die Authenticator-App auf Ihrem Telefon und fügen Sie ein neues Konto hinzu.",
+      "step2": "Scannen Sie diesen Code oder geben Sie den Schlüssel daneben von Hand ein.",
+      "step3": "Geben Sie den 6-stelligen Code aus der App ein:",
+      "qrAlt": "QR-Code für die Authenticator-App",
+      "secretLabel": "Schlüssel (zur manuellen Eingabe)",
+      "confirm": "Bestätigen",
+      "done": "Die Zwei-Schritt-Verifizierung ist jetzt aktiv. Ab sofort verlangt jede Anmeldung den Code von Ihrem Telefon.",
+      "error": "Die Einrichtung konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+    },
     "social": {
       "title": "Tägliche Social-Media-Beiträge",
       "hint": "Werden automatisch auf Facebook und Instagram veröffentlicht, jeder Beitrag zu seiner festgelegten Zeit (Istanbuler Zeit); das Ergebnis geht an Telegram. Ist ein Beitrag verspätet, veröffentlichen Sie ihn hier – die Schaltfläche veröffentlicht nur Beiträge, deren Zeit gekommen ist, und nichts wird doppelt veröffentlicht.",

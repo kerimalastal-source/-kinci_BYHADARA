@@ -924,6 +924,16 @@
     "mapTitle": "Find Us"
   },
   "auth": {
+    "mfa": {
+      "title": "Two-step verification",
+      "text": "Enter the 6-digit code shown in the authenticator app on your phone.",
+      "codeLabel": "Verification code",
+      "button": "Confirm",
+      "checking": "Checking…",
+      "codeInvalid": "Enter the 6-digit code.",
+      "codeWrong": "The code is not correct or has expired. Try the current code.",
+      "cancel": "Cancel and sign out"
+    },
     "loginHeroEyebrow": "Seller Portal",
     "loginHeroTitle": "Log In to Your Account",
     "loginHeroSubtitle": "Manage your property listings and track their review status.",
@@ -4719,6 +4729,21 @@
     "listings": "Resale listings"
   },
   "adminHome": {
+    "mfa": {
+      "title": "Two-step verification",
+      "on": "Two-step verification is on: every sign-in asks for the code from your phone.",
+      "off": "Two-step verification is off: the password alone opens this dashboard.",
+      "hint": "Switch it on so that nobody can enter the dashboard without the code from your phone, even if they learn the password. You need an authenticator app such as Google Authenticator or Microsoft Authenticator.",
+      "start": "Switch on two-step verification",
+      "step1": "Open the authenticator app on your phone and add a new account.",
+      "step2": "Scan this code, or type the key next to it by hand.",
+      "step3": "Enter the 6-digit code the app shows:",
+      "qrAlt": "QR code for the authenticator app",
+      "secretLabel": "Key (to type by hand)",
+      "confirm": "Confirm",
+      "done": "Two-step verification is now on. From now on every sign-in asks for the code from your phone.",
+      "error": "Could not start the setup. Please try again."
+    },
     "social": {
       "title": "Daily social posts",
       "hint": "Published automatically on Facebook and Instagram, each post at its set time (Istanbul time), with the result sent to Telegram. If a post is late, publish it from here — the button only publishes posts whose time has come, and nothing is published twice.",

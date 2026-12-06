@@ -3,6 +3,7 @@ import { isAuthenticated, signUp } from "../auth/session";
 import { navigate } from "../router";
 import { renderPhoneInput, getPhoneValue, isPhoneFilled, isPhoneValid, setPhoneInvalid } from "../components/phoneInput";
 import { countries } from "../data/countries";
+import { RESALE_LIVE } from "../data/resale";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_ID = "rf-phone";
@@ -84,6 +85,12 @@ function validate(form: HTMLFormElement): boolean {
 }
 
 export function renderRegister(el: HTMLElement): void {
+  // Sign-ups are for resale sellers; while the resale service is paused there is nothing
+  // to sign up for, and the only account is the team's (closed in Supabase too).
+  if (!RESALE_LIVE) {
+    navigate("/login");
+    return;
+  }
   if (isAuthenticated()) {
     navigate("/account");
     return;

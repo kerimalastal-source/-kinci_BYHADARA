@@ -1,5 +1,6 @@
 import { t, link, getProjectContent, intlTag, listSep } from "../../i18n";
-import { requireAdmin } from "../../auth/session";
+import { mfaEnabled, requireAdmin } from "../../auth/session";
+import { initMfaCard, renderMfaCard } from "./mfaCard";
 import { escapeHtml } from "../../utils/html";
 import { getProjectBySlug } from "../../data/projects";
 import { fetchTourBookings, type TourBooking } from "../../data/tourBookings";
@@ -148,6 +149,7 @@ export function renderAdminOverview(main: HTMLElement): void {
     <section class="section admin-home">
       <div class="container">
         ${adminNav("home")}
+        ${mfaEnabled() ? "" : renderMfaCard()}
         <div class="admin-kpis" data-home-kpis><p>${t("common.loading")}</p></div>
         <div class="admin-panels admin-panels--two">
           <section class="admin-panel">
@@ -170,6 +172,7 @@ export function renderAdminOverview(main: HTMLElement): void {
           <div data-home-visits><p>${t("common.loading")}</p></div>
           <a class="admin-panel__more" href="${link("/admin/stats")}">${t("adminHome.allStats")}</a>
         </section>
+        ${mfaEnabled() ? renderMfaCard() : ""}
         <section class="admin-panel admin-panel--wide admin-social">
           <h2 class="admin-panel__title">${t("adminHome.social.title")}</h2>
           <p class="admin-panel__hint">${t("adminHome.social.hint")}</p>
@@ -194,6 +197,8 @@ export function renderAdminOverview(main: HTMLElement): void {
         </section>
       </div>
     </section>`;
+
+  initMfaCard(main);
 
   main.querySelector<HTMLButtonElement>("[data-social-publish]")!.addEventListener("click", async (event) => {
     const button = event.currentTarget as HTMLButtonElement;

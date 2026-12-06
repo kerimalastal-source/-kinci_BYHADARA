@@ -16389,3 +16389,95 @@ body.map-open .cookie-consent {
   font-size: 0.95rem;
   direction: ltr;
 }
+
+/* Sign-in: the second step (authenticator-app code). */
+.auth-form__intro {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Admin home: two-step verification card. */
+.admin-mfa--off {
+  border-color: var(--color-danger);
+}
+
+.admin-mfa__state {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.admin-mfa__state--on {
+  color: var(--color-primary);
+}
+
+.admin-mfa__state--off {
+  color: var(--color-danger);
+}
+
+.admin-mfa__setup:empty {
+  display: none;
+}
+
+.admin-mfa__setup {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.admin-mfa__steps {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-mfa__qr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.admin-mfa__qr {
+  width: 180px;
+  height: 180px;
+  background: #fff;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.admin-mfa__secret {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+
+.admin-mfa__secret code {
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.admin-mfa__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}
+
+.admin-mfa__error:empty {
+  display: none;
+}
