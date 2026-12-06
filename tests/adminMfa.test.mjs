@@ -70,7 +70,7 @@ test("authAlertMessage: says which step happened, where and on what", () => {
   assert.match(pending, /Windows/);
   assert.match(pending, /17:28/);
   assert.match(authAlertMessage({ ...base, aal: "aal2", mfaOn: true, event: "mfa" }), /دخول مكتمل/);
-  assert.match(authAlertMessage({ ...base, aal: "aal1", mfaOn: false, event: "signin" }), /بكلمة السر فقط/);
+  assert.match(authAlertMessage({ ...base, aal: "aal1", mfaOn: false, event: "signin" }), /تسجيل دخول بكلمة السر/);
   const on = authAlertMessage({ ...base, aal: "aal2", mfaOn: true, event: "enrolled" });
   assert.match(on, /تم تفعيل التحقق بخطوتين/);
   assert.doesNotMatch(on, /غيّر كلمة السر/);

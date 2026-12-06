@@ -43,7 +43,7 @@ function statusLine(f: AuthFacts): string {
   if (f.event === "enrolled") return "🛡️ تم تفعيل التحقق بخطوتين على الحساب";
   if (f.aal === "aal2") return "✅ دخول مكتمل: كلمة السر + رمز التحقق";
   if (f.mfaOn) return "⏳ كلمة السر صحيحة، وبانتظار رمز التحقق";
-  return "⚠️ دخول بكلمة السر فقط (التحقق بخطوتين غير مفعّل)";
+  return "🔑 تسجيل دخول بكلمة السر";
 }
 
 export function authAlertMessage(f: AuthFacts): string {
