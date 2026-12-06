@@ -1326,5 +1326,13 @@
     "headlineAr": "تأجير سياحي؟ مهلة 30 يوماً",
     "headlineEn": "Holiday let? 30 days to fix your documents",
     "photo": "news/heroes/holiday-let.jpg"
+  },
+  {
+    "date": "2026-12-06",
+    "id": "contact-catalog",
+    "topic": "كتالوج مشاريعنا بلغتك في ثوانٍ",
+    "headlineAr": "كتالوج مشاريعنا بلغتك في ثلاث خطوات",
+    "headlineEn": "Our project catalogue in your language, in 3 steps",
+    "photo": "/images/projects/marmara-haven-villa/drone-front.jpg"
   }
 ]
