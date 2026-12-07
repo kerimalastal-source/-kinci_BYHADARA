@@ -93,7 +93,7 @@ function countryName(code: string | null): string | null {
   }
 }
 
-function placeOf(city: string | null, country: string | null): string {
+export function placeOf(city: string | null, country: string | null): string {
   return [city, countryName(country)].filter(Boolean).join("، ") || "غير معروف";
 }
 
