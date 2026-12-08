@@ -22,6 +22,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "title-deed-types-turkey",
+    priority: -40,
+    published: "2026-12-07",
+    relatedProjects: ["tual-comfort", "referans-beylikduzu", "marmara-haven-villa"],
+    coverImage: { src: "/images/blog/title-deed-types-turkey.jpg", width: 1400, height: 933 }
+  },
+  {
     slug: "turkish-property-terms-glossary",
     priority: -39,
     published: "2026-12-04",
