@@ -87,3 +87,24 @@ m.article_sources({"sources": json.loads(sys.argv[1])})`, JSON.stringify(sources
   assert.notEqual(check([{ title: "<b>x</b>", url: "https://www.mevzuat.gov.tr/x" }]).status, 0);
   assert.notEqual(check([]).status, 0);
 });
+
+// Phase 2 (2026-12-09): "In brief" summaries, the editor, and the editorial policy page.
+test("articles with a summary carry it as abstract, and every article names its editor", () => {
+  const post = buildMeta({ name: "blog-post", slug: "monthly-fees-aidat" }, "ar").jsonLd.find((d) => d["@type"] === "BlogPosting");
+  assert.ok(post.abstract && post.abstract.length > 50);
+  assert.equal(post.editor["@type"], "Person");
+  assert.equal(post.editor.name, "Kerim Emir");
+  assert.ok(post.editor.url.endsWith("/ar/editorial-policy"));
+  assert.ok(post.citation.some((c) => c.url.includes("1.5.634")));
+  const law = buildMeta({ name: "law", id: "investor-residence-3-5-years" }, "en").jsonLd.find((d) => d["@type"] === "NewsArticle");
+  assert.equal(law.editor.name, "Kerim Emir");
+});
+
+test("the editorial policy page is indexable with the editor as a Person", () => {
+  const meta = buildMeta({ name: "editorial-policy" }, "en");
+  assert.equal(meta.noindex, false);
+  assert.ok(meta.canonical.endsWith("/editorial-policy"));
+  const person = meta.jsonLd.find((d) => d["@type"] === "Person");
+  assert.equal(person.jobTitle, "Real Estate Consultant");
+  assert.ok(person.alternateName.includes("كريم الأمير"));
+});

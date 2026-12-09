@@ -112,6 +112,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/faq": "الأسئلة الشائعة",
   "/resale": "إعادة البيع",
   "/privacy": "سياسة الخصوصية",
+  "/editorial-policy": "السياسة التحريرية",
   "/property-laws": "قوانين العقار",
   "/buyers-guide": "دليل المشتري",
   "/links": "صفحة روابط إنستغرام",

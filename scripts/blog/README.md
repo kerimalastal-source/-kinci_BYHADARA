@@ -61,6 +61,12 @@ Work from the repository root (clone kerimalastal-source/-kinci_BYHADARA if need
      shows **all** our available projects in that district ("Our Projects in Başakşehir");
      when there are fewer than 3, `projects` fills it up with projects in nearby districts
      ("… and Around"), so list the nearest ones there.
+   - `summary` (every language, owner's approval 2026-12-09, GEO audit phase 2): 3 points
+     (2–4 allowed), each **one complete sentence of at most 170 characters** that directly
+     answers what a reader searching this topic wants to know, so it can be quoted on its own
+     (by Google or an AI assistant). Only facts from the article itself, numbers written exactly
+     as in that language's article; same points in the same order in every language; not a
+     teaser and not a copy of the title. Shown first, in an "In brief" box, before the article.
    - `sources` (owner's approval 2026-12-09, GEO audit: articles must show where their rules
      come from): **required** when the article states a law, fee, tax, permit, deadline or
      procedure; optional otherwise. 1–6 items `{"title": "...", "url": "https://….gov.tr/…"}`:

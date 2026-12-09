@@ -110,7 +110,8 @@
     "groupLinkedin": "BYHADARA Group on LinkedIn",
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
-    "cookieSettings": "Cookie settings"
+    "cookieSettings": "Cookie settings",
+    "editorial": "Editorial policy"
   },
   "home": {
     "heroEyebrow": "Your Real Estate Partner in Istanbul",
@@ -2432,7 +2433,9 @@
     "publishedOn": "Published {date}",
     "updatedOn": "Updated {date}",
     "sourcesTitle": "Official sources",
-    "sourcesNote": "The rules in this article are based on these official texts. Rules can change, so check the version in force before you decide."
+    "sourcesNote": "The rules in this article are based on these official texts. Rules can change, so check the version in force before you decide.",
+    "supervisedBy": "Editorial supervision: {editor}, {role}",
+    "summaryTitle": "In brief"
   },
   "links": {"title": "HADARA Real Estate", "subtitle": "Your real estate partner in Istanbul. Everything we post, in one place.", "whatsapp": "Message us on WhatsApp", "whatsappMessage": "Hello, I found you on Instagram and would like to ask about a property.", "projects": "All our projects in Istanbul", "villa": "Marmara Haven, a sea-view villa", "citizenship": "Turkish citizenship through property", "videoTour": "Book a private video tour", "latestLaws": "Latest legal updates", "allLaws": "All legal updates", "latestArticles": "Latest articles", "allArticles": "All articles", "ourProjects": "Our projects"},
   "laws": {
@@ -2490,7 +2493,8 @@
       "tbmm": "Grand National Assembly (TBMM)",
       "nvi": "Population and Citizenship Affairs (NVİ)",
       "tuik": "Turkish Statistical Institute (TÜİK)"
-    }
+    },
+    "reviewedBy": "Reviewed by {editor}, {role}"
   },
   "lawsData": {
     "rules": {
@@ -2991,6 +2995,11 @@
       "category": "About Istanbul",
       "title": "Maltepe Istanbul: District Guide for Foreign Buyers",
       "excerpt": "Maltepe Istanbul guide: the Asian side by the sea and the Princes' Islands, the M4 metro, malls and parks nearby, and the Özak Dragos project.",
+      "summary": [
+        "Maltepe lies on the Asian side of Istanbul between Kadıköy and Kartal, on the Sea of Marmara facing the Princes' Islands, with a long green coastline.",
+        "Özak Dragos is within walking distance of the M4 metro, beside the E-5 highway and across the road from the Maltepe Piazza and Maltepe Park malls.",
+        "Özak Dragos has 458 apartments from 1+1 to 3+1 in 5 blocks on about 16,000 m², with delivery planned for March 2027."
+      ],
       "body": [
         "Maltepe is a name that foreign buyers meet when they look at the Asian side of Istanbul and want a lived-in district by the sea, with a metro line close to home. This guide explains where Maltepe lies, how it is connected, what daily life there looks like, and which project in our portfolio is located there, using only the details published on our site.",
         "## Where Maltepe lies",
@@ -3010,6 +3019,11 @@
       "category": "About Istanbul",
       "title": "Zeytinburnu Istanbul: District Guide for Foreign Buyers",
       "excerpt": "Zeytinburnu Istanbul guide: the coast by the historic city walls, Marmaray, tram and Metrobus links, and three projects in the district.",
+      "summary": [
+        "Zeytinburnu lies on Istanbul's European side on the Sea of Marmara, just outside the Historic Peninsula, where the historic city walls meet the sea.",
+        "Marmaray's Zeytinburnu station is about 500 m from Büyükyalı, and the Eurasia Tunnel and the TEM and E-5 motorways have direct road links from the coast.",
+        "Its projects include Büyükyalı with 1,540 homes in 15 blocks, Alya City with 778 apartments in Veliefendi, and Alya Konutları with 467 homes in Merkezefendi."
+      ],
       "body": [
         "Zeytinburnu is a name that comes up when buyers want to live close to the historic heart of Istanbul and to the sea, with the city's main rail and road links within reach. This guide explains where Zeytinburnu lies, how it is connected, what gives the district its character, and which projects in our portfolio are located there, using only the details and distances published on our site.",
         "## Where Zeytinburnu lies",
@@ -3029,6 +3043,11 @@
       "category": "About Istanbul",
       "title": "Halkalı Istanbul: District Guide for Foreign Buyers",
       "excerpt": "Halkalı Istanbul guide: Marmaray and the M11 airport metro, parks and shopping nearby, and the Hayat Flora project with the Emlak Konut guarantee.",
+      "summary": [
+        "Halkalı is part of Küçükçekmece on Istanbul's European side, and Halkalı station is where Marmaray meets the M11 metro line to Istanbul Airport.",
+        "By Marmaray, Florya is 10 minutes from Halkalı, Ataköy 19 minutes and Üsküdar on the Asian side 35 minutes, while the E-5 and TEM are 10 minutes by car.",
+        "Hayat Flora, built under the Emlak Konut GYO guarantee, will have 1,382 homes in 21 blocks on about 92,440 m², with keys planned for February 2029."
+      ],
       "body": [
         "Halkalı is a name that foreign buyers often meet on maps of Istanbul's rail network, because it is where several lines come together. This guide explains where Halkalı lies, how well it is connected, what daily life around it looks like, and which project in our portfolio is located there, using only the details and distances published on our site.",
         "## Where Halkalı lies",
@@ -3048,6 +3067,11 @@
       "category": "About Istanbul",
       "title": "Göktürk Istanbul: District Guide for Foreign Buyers",
       "excerpt": "Göktürk Istanbul guide: a green area by Belgrad Forest near Istanbul Airport, how to get around, and the Göktürk Kemer Evleri project.",
+      "summary": [
+        "Göktürk is a neighbourhood of Eyüpsultan on the northern edge of Istanbul's European side, beside Belgrad Forest, Fatih Forest and Ayvat Dam Nature Park.",
+        "The area is linked to the Northern Marmara Motorway, and Istanbul Airport is about 15 minutes from Göktürk Kemer Evleri.",
+        "Göktürk Kemer Evleri, sold with the Emlak Konut guarantee, has 414 homes and 81 villas with private pools on about 329,321 m², and is under construction."
+      ],
       "body": [
         "Göktürk is a name that comes up when buyers look for a greener, quieter part of Istanbul without moving far from the city and its new airport. This guide explains where Göktürk lies, what daily life around its forests looks like, and which project in our portfolio is located there, using only the details published on our site.",
         "## Where Göktürk lies",
@@ -3122,6 +3146,11 @@
       "category": "About Istanbul",
       "title": "Fişekhane Istanbul: Büyükyalı's Historic Culture Centre",
       "excerpt": "Fişekhane Istanbul: the 19th-century cartridge factory in Büyükyalı, restored as a centre for culture, dining and shopping by the sea.",
+      "summary": [
+        "Fişekhane is a former Ottoman cartridge factory in Zeytinburnu, part of an imperial factory begun in 1843 and closed in 2010, now inside the Büyükyalı project.",
+        "Its restoration began in 2016, kept the original wooden and metal roof trusses, and turned part of the 180-metre factory into 23 two-storey lofts.",
+        "Fişekhane hosts exhibitions, concerts and films in two theatre halls of 417 seats and six cinema halls of 671 seats, with restaurants, shops and an organic market."
+      ],
       "body": [
         "Fişekhane is a name you will hear often once you start looking at Büyükyalı, the seaside project on the Kazlıçeşme coast of Zeytinburnu. In Turkish, fişek means cartridge and hane means house, and the name recalls what the long brick building once was: a cartridge factory. This guide tells its story and explains what Fişekhane offers today, based on the developer's book on the restoration and the project catalogue.",
         "## From an Ottoman factory to Fişekhane",
@@ -3142,6 +3171,11 @@
       "category": "About Istanbul",
       "title": "Pendik Istanbul: District Guide for Foreign Buyers",
       "excerpt": "Pendik Istanbul explained: where the district lies on the Asian side, how it connects to the metro and airport, and Referans Pendik.",
+      "summary": [
+        "Pendik lies on the Asian side of Istanbul on the Sea of Marmara, and Referans Pendik stands in Dolayoba overlooking the sea and the Princes' Islands.",
+        "From Referans Pendik, the M4 metro and the E-5 motorway are 50 m away, Pendik Marmaray station 2 km, and Sabiha Gökçen Airport 10 km.",
+        "Referans Pendik has 686 homes from 2+1 to 4+1, a plan of 40% down with the rest over 24 to 36 months, and delivery planned for August 2027."
+      ],
       "body": [
         "Pendik is a name that foreign buyers meet when they look beyond the European side of Istanbul and ask what the Asian side offers. This guide explains where Pendik lies, what its position by the Sea of Marmara means for daily life, and which project in our portfolio is located there, using only the details and distances published on our site.",
         "## Where Pendik lies",
@@ -3180,6 +3214,11 @@
       "category": "About Istanbul",
       "title": "Başakşehir Istanbul: District Guide for Foreign Buyers",
       "excerpt": "Başakşehir Istanbul explained: where the district lies, its parks, and two projects there, Vadi Panorama and Mesa Yenikent.",
+      "summary": [
+        "Başakşehir is a planned district in the north of Istanbul's European side, with links to the TEM motorway, the North Marmara Motorway and the road to Istanbul Airport.",
+        "The Kayaşehir area lies between Kayaşehir Nation's Garden and Şamlar Nature Park, with the Kayaşehir Merkez metro station (M3) among the nearby places.",
+        "Vadi Panorama has 268 homes and 26 shops with the Emlak Konut guarantee, while Mesa Yenikent is planned as a town of about 4,000 homes in five phases."
+      ],
       "body": [
         "Başakşehir is a name that comes up often when overseas buyers look at the European side of Istanbul, usually together with words such as parks, new neighbourhoods and planned living. This guide explains what kind of district it is, what daily life around its green areas can look like, and which two projects in our portfolio are located there, using only the details and distances published on our site.",
         "## Where Başakşehir lies",
@@ -3198,6 +3237,11 @@
       "category": "About Istanbul",
       "title": "Bakırköy Ataköy Istanbul: District Guide for Buyers",
       "excerpt": "Bakırköy Ataköy explained: where the seafront district lies, what is nearby and which project HADARA offers there.",
+      "summary": [
+        "Ataköy is one of the best-known residential areas of Bakırköy, a seafront district on Istanbul's European side with a marina, large malls and hospitals close together.",
+        "From Sea Pearl Ataköy, A Plus Mall is 1 minute away, the Eurasia Tunnel 5 minutes, and the Marmaray and M9 metro stations a 10-minute walk.",
+        "Sea Pearl Ataköy is a completed seafront community of 631 apartments from 1+1 to 4.5+1 in four 20-storey blocks, with a 1.2 km seafront reserved for residents."
+      ],
       "body": [
         "Bakırköy and Ataköy are among the names buyers meet most often when they look for a home on the Marmara coast of Istanbul. This is a seafront district on the European side, with a marina, large shopping centres and hospitals close to one another. This guide explains where Bakırköy and Ataköy lie, what surrounds them and which project in our portfolio you can find there, using only the distances and details published on our site.",
         "## Where Bakırköy and Ataköy lie",
@@ -3217,6 +3261,11 @@
       "category": "Buying Property",
       "title": "Kat İrtifakı vs Kat Mülkiyeti: Two Types of Turkish Tapu",
       "excerpt": "Kat İrtifakı vs Kat Mülkiyeti: what each type of Turkish title deed means and what to check on your tapu before you buy.",
+      "summary": [
+        "Kat İrtifakı is the title deed usually issued while a building is under construction, giving a share of the land and the right to a specific future apartment.",
+        "Kat Mülkiyeti is the full title deed for an individual apartment in a completed building, together with its share of the land and the common parts.",
+        "Once the municipality issues the occupancy permit (İskan), units can be converted to Kat Mülkiyeti at the Land Registry, without changing who owns the home."
+      ],
       "body": [
         "Anyone who reads the title deed of an apartment in Turkey soon meets two long Turkish terms: Kat İrtifakı and Kat Mülkiyeti. They sound similar, and brochures rarely stop to explain them, yet they describe two different stages in the life of a building and of your ownership. This guide explains what each one means, why a building usually moves from one to the other, and what a buyer should check on the deed.",
         "## What Kat İrtifakı means",
@@ -3254,6 +3303,11 @@
       "category": "Buying Property",
       "title": "What Is the İskan? The Occupancy Permit Explained",
       "excerpt": "A plain explanation of the İskan, the occupancy permit of a completed building, why it matters and how it relates to the title deed.",
+      "summary": [
+        "The İskan is the occupancy permit issued by the municipality after inspection, confirming that a finished building matches its approved plans and may be lived in.",
+        "The building permit allows construction to start, while the İskan comes at the end, so a project still under construction naturally does not have one yet.",
+        "For a completed home, ask for the occupancy permit, title deed information, building permit and earthquake certificates, and check they refer to the same building."
+      ],
       "body": [
         "When you look at a completed home in Istanbul, the first questions are usually about the view, the layout and the price. A quieter question deserves just as much attention: does the building have its İskan? This short guide explains what the İskan is, why it matters and how to ask about it, so that you can read the paperwork of a finished project with confidence.",
         "## What the İskan is",
@@ -3291,6 +3345,11 @@
       "category": "Buying Property",
       "title": "Aidat in Turkey: what the monthly fee covers and how it is set",
       "excerpt": "What the monthly building fee (aidat) in Turkey pays for, how each owner's share is calculated under the Condominium Law, and what changed in 2026.",
+      "summary": [
+        "Aidat is a regular fee owners pay to the building's management for staff, insurance, upkeep of common areas, lifts and shared facilities; it is not a tax.",
+        "Under Condominium Law No. 634, staff costs are shared equally and other costs by each unit's land share (arsa payı), unless the owners agree otherwise.",
+        "Law No. 7579 of 2026 limits a new provisional budget to the official annual revaluation rate, and late payers owe a five percent delay compensation per month."
+      ],
       "body": [
         "When you buy an apartment in Turkey, the price is not the only number to ask about. Every owner in a building or residential complex also pays a regular contribution to run the shared parts of the property. Turks call it aidat. It is not a tax and it does not go to the state: it is collected by the building's management and spent on the building itself. The rules come from the Condominium Law (Kat Mülkiyeti Kanunu, No. 634), which sets who pays, for what, and in what proportion.",
         "## What your monthly fee pays for",
@@ -3312,6 +3371,11 @@
       "category": "Buying Property",
       "title": "Net or Brüt? How Apartment Area Is Measured in Turkey",
       "excerpt": "What net, brüt, total brüt and the saleable area really mean in a Turkish property listing, based on the official zoning rules and real examples.",
+      "summary": [
+        "Net area is the clean floor space between a home's inner walls, excluding walls, columns, balconies, terraces, gardens and the building's common areas.",
+        "Brüt area includes the home's walls, counting half of a wall shared with a neighbour or corridor, while general brüt adds a share of the common areas.",
+        "In Lotus Şişli, a 1+1 home measures 43.41 m² net, 57.56 m² brüt and 75.97 m² saleable, so compare net with net and brüt with brüt."
+      ],
       "body": [
         "A listing says 120 m², the floor plan shows 98 m², and the price list mentions yet another figure. For many buyers in Istanbul this is the most confusing part of comparing homes. The reason is simple: Turkish rules measure an apartment in more than one way, and each number answers a different question. Once you know which is which, you can compare projects fairly and understand exactly what you are paying for. This guide follows the definitions in the Planned Areas Zoning Regulation (Planlı Alanlar İmar Yönetmeliği), the national rulebook published by the Ministry of Environment, Urbanisation and Climate Change.",
         "## Net area: the space you actually live in",
@@ -3331,6 +3395,11 @@
       "category": "Buying Property",
       "title": "Emlak Konut vs TOKİ: The Difference for Foreign Buyers",
       "excerpt": "TOKİ is Turkey's public housing administration; Emlak Konut is a listed property company. What each does, how they link and where foreigners can buy.",
+      "summary": [
+        "TOKİ is Türkiye's Mass Housing Administration, a public body created under Law No. 2985 of 1984, whose social housing is for Turkish families, not foreign buyers.",
+        "Emlak Konut GYO is a real estate investment trust on Borsa Istanbul since 2010, with TOKİ as main shareholder, and it tenders most projects to private developers.",
+        "Projects developed with Emlak Konut are sold on the open market, and foreigners can buy in them under the same rules and citizenship conditions as any other property."
+      ],
       "body": [
         "Anyone who starts looking at property in Istanbul soon meets two names: TOKİ and Emlak Konut. They appear on billboards, in project brochures and in news about new neighbourhoods across Turkey, and they are often mentioned together. Many foreign buyers assume they are the same organisation, or that any project linked to them is open to everyone. In fact they are two very different bodies with different roles, and knowing the difference helps you understand which projects you can actually buy and what the names on a brochure really mean. This guide is based on the information the two institutions publish themselves and on the Mass Housing Law.",
         "## TOKİ: the state's housing administration",
@@ -3372,6 +3441,11 @@
       "category": "About Istanbul",
       "title": "Beylikdüzü District Guide for Overseas Buyers",
       "excerpt": "Where Beylikdüzü lies, what daily life by the Marmara Sea looks like, and which homes HADARA offers in the district.",
+      "summary": [
+        "Beylikdüzü lies on the European side of Istanbul, in the west of the city along the Sea of Marmara, linked to the rest of Istanbul by the E-5 and the Metrobüs.",
+        "West Istanbul Marina, the Gürpınar coastline and the green Beylikdüzü Yaşam Vadisi are close to its projects, and the MarmaraPark and Torium malls serve the area.",
+        "Homes range from new-launch apartments in Diamond Marin and Lotus Yaşam to 16 completed villas with private gardens in Lotus Manzara Beylikdüzü."
+      ],
       "body": [
         "Beylikdüzü is one of the Istanbul districts that overseas buyers hear about most often, and for good reason: it combines a coastline on the Sea of Marmara with a well-organised, modern neighbourhood. This guide explains where the district lies, what daily life looks like there and which projects in our portfolio you can find in it, using only the distances and details published on our site.",
         "## Where Beylikdüzü lies",
@@ -3408,6 +3482,11 @@
       "category": "Buying Property",
       "title": "Gross vs Net Area and What 2+1 Means in Turkish Listings",
       "excerpt": "Learn how to read gross (brüt) and net areas and the 2+1 layout code, with real examples from HADARA's projects.",
+      "summary": [
+        "Gross (brüt) area measures the apartment with its walls and usually a share of the common parts, while net area is the usable floor space inside the home.",
+        "In Turkish listings, 2+1 means two rooms used as bedrooms and one living room (salon), with the kitchen and bathrooms counted separately.",
+        "The layout code says nothing about size, so compare gross with gross and net with net, and ask which area the price is based on."
+      ],
       "body": [
         "Open any property listing in Istanbul and you will quickly meet two words that confuse many first-time buyers: gross and net. Add a code such as 2+1, and a brochure can start to look like a puzzle. This guide explains what these terms mean and how to use them when you compare homes, so that the numbers on the page become clear before you ever step into a sales office.",
         "## Gross and net: what is the difference?",
@@ -4064,6 +4143,10 @@
       "homeOffices": "{name}: Home Offices & Apartments in {district}, {city}",
       "apartmentsShops": "{name}: Apartments & Shops in {district}, {city}",
       "completed": "{name}: Completed Project in {district}, {city}"
+    },
+    "editorial": {
+      "title": "Editorial Policy: How We Write and Review Our Content",
+      "description": "Where HADARA Real Estate's information comes from, who supervises it, and how articles, legal updates and project pages are checked and kept up to date."
     }
   },
   "chat": {
@@ -5203,7 +5286,8 @@
       "property-request": "Request a property",
       "engineering-architecture": "Engineering design",
       "privacy": "Privacy policy",
-      "buyers-guide": "Buyer's guide"
+      "buyers-guide": "Buyer's guide",
+      "editorial-policy": "Editorial policy"
     }
   },
   "adminCustomers": {
@@ -5644,5 +5728,82 @@
       "sentTitle": "Thank you, we have received your request.",
       "sentText": "It will be reviewed by the relevant team, and we will get back to you with a call or the information you need. A confirmation email is on its way to you."
     }
+  },
+  "editorial": {
+    "heroEyebrow": "Editorial policy",
+    "heroTitle": "How We Write and Review Our Content",
+    "heroSubtitle": "Where our information comes from, who supervises it, and how we keep articles, legal updates and project pages accurate and up to date.",
+    "updated": "Last updated: {date}",
+    "tocTitle": "On this page",
+    "editorRole": "Real Estate Consultant",
+    "editorCardLabel": "Editorial supervision",
+    "editorCardText": "Sets the editorial rules on this page and reviews every legal update before it is published.",
+    "sections": [
+      {
+        "title": "Who supervises our content",
+        "paragraphs": [
+          "The articles, guides and legal updates on this website are published under the editorial supervision of {editor}, real estate consultant at HADARA Real Estate.",
+          "He sets the editorial rules described on this page, and every legal update is reviewed by him before it appears on our Property Laws page."
+        ],
+        "items": []
+      },
+      {
+        "title": "Where our information comes from",
+        "paragraphs": [
+          "We rely only on sources that can be checked:"
+        ],
+        "items": [
+          "Laws, fees, taxes, permits and procedures: official government texts, such as the Official Gazette (Resmî Gazete), the legislation portal mevzuat.gov.tr, the Revenue Administration, the Land Registry and Cadastre and the Presidency of Migration Management.",
+          "Project facts: each developer's own published catalogues, price lists and floor plans, and the information the developer confirms to us.",
+          "Our own records for the projects on this website, such as availability and payment plans."
+        ],
+        "after": "We do not publish a number, price, fee or date that we cannot trace to one of these sources."
+      },
+      {
+        "title": "How articles are written and checked",
+        "paragraphs": [
+          "Our articles are drafted with the help of AI writing tools, following written editorial rules. Every draft is checked against the site's data and the official sources before it is published."
+        ],
+        "items": [
+          "Every figure in an article comes from the site's own data or from an official text.",
+          "An article that explains a law, fee, tax, permit or procedure lists its official sources at the end.",
+          "Rules are described as they stand under current law, with a note that they may change.",
+          "An article that repeats or competes with an existing article is not published."
+        ]
+      },
+      {
+        "title": "Dates and updates",
+        "paragraphs": [
+          "Every page shows when its information was published or last checked:"
+        ],
+        "items": [
+          "Articles show their publication date and, when rewritten, their last update.",
+          "Each legal update shows the date of the decision and the date it was last checked against its official source.",
+          "Each project page shows when its information was last updated, and the citizenship page shows when its rules were last reviewed."
+        ],
+        "after": "When a law or a project's facts change, we update the pages concerned."
+      },
+      {
+        "title": "Our relationship with the projects",
+        "paragraphs": [
+          "HADARA Real Estate is a real estate development and marketing partner. We developed Marmara Haven Villa; the other projects on this website are developed by other companies, and HADARA is their marketing partner. Each project page names its developer."
+        ],
+        "items": []
+      },
+      {
+        "title": "General information, not advice",
+        "paragraphs": [
+          "Our content is general information, not legal, tax or financial advice. Before you decide, confirm the conditions that apply to you with the relevant authority or a licensed professional."
+        ],
+        "items": []
+      },
+      {
+        "title": "Corrections",
+        "paragraphs": [
+          "If you find an error, write to info@byhadara.com or message us on WhatsApp at +90 532 139 25 23. We check every report against its source and correct the page."
+        ],
+        "items": []
+      }
+    ]
   }
 }

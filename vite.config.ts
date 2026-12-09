@@ -7,6 +7,7 @@ import { localizePath, routePath, type Route } from "./src/seo/routes";
 import { projects } from "./src/data/projects";
 import { blogPosts } from "./src/data/blog";
 import { CITIZENSHIP_REVIEWED } from "./src/data/siteDates";
+import { EDITORIAL_UPDATED } from "./src/data/editorial";
 import { locales } from "./src/i18n/dictionaries";
 // @ts-expect-error plain .mjs, shared with scripts/prerender/run.mjs
 import { i18nSplit, i18nChunkFiles } from "./scripts/i18n-split-plugin.mjs";
@@ -132,6 +133,8 @@ function lastModified(route: Route): string | undefined {
       return laws();
     case "citizenship":
       return CITIZENSHIP_REVIEWED;
+    case "editorial-policy":
+      return EDITORIAL_UPDATED;
     case "home":
       return newest([projectDates(), articles(), laws()]);
     default:
