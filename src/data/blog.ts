@@ -22,6 +22,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "valuable-housing-tax-turkey",
+    priority: -41,
+    published: "2026-12-08",
+    relatedProjects: ["buyukyali", "sea-pearl-atakoy", "marmara-haven-villa"],
+    coverImage: { src: "/images/blog/valuable-housing-tax-turkey.jpg", width: 1422, height: 948 }
+  },
+  {
     slug: "title-deed-types-turkey",
     priority: -40,
     published: "2026-12-07",
