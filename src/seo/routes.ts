@@ -38,6 +38,7 @@ export type Route =
   | { name: "consultancy"; page: ConsultancyPage }
   | { name: "faq" }
   | { name: "privacy" }
+  | { name: "editorial-policy" }
   | { name: "laws" }
   | { name: "law"; id: string }
   | { name: "buyers-guide" }
@@ -96,6 +97,7 @@ export function parseRoute(path: string): Route {
   }
   if (segment === "faq") return { name: "faq" };
   if (segment === "privacy" && !p1) return { name: "privacy" };
+  if (segment === "editorial-policy" && !p1) return { name: "editorial-policy" };
   if (segment === LAWS_SEGMENT && !p1) return { name: "laws" };
   if (segment === LAWS_SEGMENT && !p2) return { name: "law", id: p1 };
   if (segment === GUIDE_SEGMENT && !p1) return { name: "buyers-guide" };

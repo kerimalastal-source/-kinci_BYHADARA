@@ -9,6 +9,7 @@ import { CONSULTANCY_PAGE_IMAGES } from "../data/consultancy";
 import { SOCIAL_LINKS } from "../data/social";
 import { LAWS_PAGE_LIVE, lawPath, lawUpdates, sortedLawUpdates, visibleLawItems } from "../data/laws";
 import { RESALE_LIVE } from "../data/resale";
+import { EDITOR_NAME, EDITORIAL_PATH } from "../data/editorial";
 
 /** The live address: hadararealestate.com redirects here (308), so canonical/hreflang/sitemap URLs use www. */
 export const DEFAULT_SITE_URL = "https://www.hadararealestate.com";
@@ -51,6 +52,7 @@ const PAGE_KEYS: Partial<Record<Route["name"], string>> = {
   consultancy: "consultancy",
   faq: "faq",
   privacy: "privacy",
+  "editorial-policy": "editorial",
   laws: "laws",
   "buyers-guide": "guide",
   links: "links",
@@ -115,6 +117,7 @@ export function indexableRoutes(): Route[] {
     { name: "contact" },
     ...(RESALE_LIVE ? [{ name: "resale" } as Route] : []),
     { name: "privacy" },
+    { name: "editorial-policy" },
     { name: "buyers-guide" },
     ...(LAWS_PAGE_LIVE ? [{ name: "laws" } as Route, ...liveLawUpdates().map((u) => ({ name: "law", id: u.id }) as Route)] : [])
   ];
@@ -225,6 +228,17 @@ export function buildMeta(route: Route, locale: Locale, siteUrl = DEFAULT_SITE_U
   const url = (path: string, l: Locale = locale) => abs(localizePath(path, l));
   // Images self-hosted under /public are site-relative; crawlers need absolute URLs.
   const img = (src: string) => (src.startsWith("/") ? siteUrl + src : src);
+  // Supervises the articles and reviews the legal updates (editorial policy page).
+  const editorId = `${siteUrl}/#editor`;
+  const editorPerson = (): JsonLd => ({
+    "@type": "Person",
+    "@id": editorId,
+    name: EDITOR_NAME.en,
+    alternateName: [...new Set(Object.values(EDITOR_NAME))].filter((n) => n !== EDITOR_NAME.en),
+    jobTitle: tr("editorial.editorRole"),
+    worksFor: { "@id": `${siteUrl}/#organization` },
+    url: url(EDITORIAL_PATH)
+  });
 
   let pageRoute = route;
   let title = "";
@@ -280,7 +294,7 @@ export function buildMeta(route: Route, locale: Locale, siteUrl = DEFAULT_SITE_U
       ...(offer ? { offers: offer } : {})
     });
   } else if (post) {
-    const content = lookup(locale, `blogData.${post.slug}`) as { category: string; title: string; excerpt: string; body: string[] };
+    const content = lookup(locale, `blogData.${post.slug}`) as { category: string; title: string; excerpt: string; body: string[]; summary?: string[] };
     title = content.title;
     description = clip(content.excerpt);
     image = img(post.coverImage.src);
@@ -303,6 +317,8 @@ export function buildMeta(route: Route, locale: Locale, siteUrl = DEFAULT_SITE_U
       ...(post.sources?.length
         ? { citation: post.sources.map((src) => ({ "@type": "CreativeWork", name: src.title, url: src.url })) }
         : {}),
+      ...(content.summary?.length ? { abstract: content.summary.join(" ") } : {}),
+      editor: editorPerson(),
       author: { "@id": `${siteUrl}/#organization` },
       publisher: { "@id": `${siteUrl}/#organization` }
     });
@@ -326,6 +342,7 @@ export function buildMeta(route: Route, locale: Locale, siteUrl = DEFAULT_SITE_U
       url: url(lawPath(law.id)),
       mainEntityOfPage: url(lawPath(law.id)),
       isBasedOn: law.sources.map((s) => s.url),
+      editor: editorPerson(),
       author: { "@id": `${siteUrl}/#organization` },
       publisher: { "@id": `${siteUrl}/#organization` }
     });
@@ -364,6 +381,10 @@ export function buildMeta(route: Route, locale: Locale, siteUrl = DEFAULT_SITE_U
         name: (lookup(locale, `projectsData.${p.slug}`) as { name: string }).name
       }))
     });
+  }
+
+  if (pageRoute.name === "editorial-policy") {
+    jsonLd.push({ "@context": "https://schema.org", ...editorPerson() });
   }
 
   if (pageRoute.name === "faq") {

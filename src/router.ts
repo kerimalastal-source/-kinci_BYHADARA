@@ -6,6 +6,7 @@ import { renderCitizenship } from "./pages/citizenship";
 import { renderConsultancy } from "./pages/consultancy";
 import { renderFaq } from "./pages/faq";
 import { renderPrivacy } from "./pages/privacy";
+import { renderEditorial } from "./pages/editorial";
 import { renderLaws } from "./pages/laws";
 import { renderLawDetail } from "./pages/lawDetail";
 import { renderBuyersGuide } from "./pages/buyersGuide";
@@ -127,6 +128,9 @@ function renderRoute(route: Route, main: HTMLElement): void {
       break;
     case "privacy":
       renderPrivacy(main);
+      break;
+    case "editorial-policy":
+      renderEditorial(main);
       break;
     case "laws":
       // Hidden until the owner approves the page; ?preview shows it for review.

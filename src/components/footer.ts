@@ -62,7 +62,7 @@ export function renderFooter(el: HTMLElement): void {
     </div>
     <div class="site-footer__bottom container">
       <p class="site-footer__copyright" lang="en" dir="ltr" translate="no"><span>&copy; ${new Date().getFullYear()} ${BRAND_FULL}</span> <span class="site-footer__sep" aria-hidden="true">·</span> <span class="site-footer__company">Part of ${GROUP_NAME}</span><a class="site-footer__linkedin" href="${GROUP_LINKEDIN}" target="_blank" rel="noopener" aria-label="${t("footer.groupLinkedin")}" title="${t("footer.groupLinkedin")}">${SOCIAL_ICONS.linkedin}</a></p>
-      <p>${t("footer.rights")} <span class="site-footer__sep" aria-hidden="true">·</span> <a class="site-footer__legal" href="${link("/privacy")}">${t("footer.privacy")}</a>${cookieSettingsLink("site-footer__legal site-footer__legal--button")}</p>
+      <p>${t("footer.rights")} <span class="site-footer__sep" aria-hidden="true">·</span> <a class="site-footer__legal" href="${link("/privacy")}">${t("footer.privacy")}</a> <span class="site-footer__sep" aria-hidden="true">·</span> <a class="site-footer__legal" href="${link("/editorial-policy")}">${t("footer.editorial")}</a>${cookieSettingsLink("site-footer__legal site-footer__legal--button")}</p>
       <p class="site-footer__operator" lang="en" dir="ltr" translate="no">Operated by <span class="site-footer__company">${LEGAL_NAME}</span></p>
     </div>
   `;

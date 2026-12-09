@@ -9,7 +9,7 @@ The JSON (written by the weekly blog session, see scripts/blog/README.md):
   "slug": "gross-vs-net-area",
   "cover": { "photo": "/images/projects/lotus-sisli/apartment-living.jpg", "focus": 0.5 },
   "projects": ["beylikduzu-living", "lotus-sisli", "cadde-ispartakule"],
-  "en": { "category": "...", "title": "...", "excerpt": "...", "body": ["...", "## Subheading", "..."] },
+  "en": { "category": "...", "title": "...", "excerpt": "...", "summary": ["...", "...", "..."], "body": ["...", "## Subheading", "..."] },
   "ar": {...}, "fa": {...}, "fr": {...}, "ru": {...}, "de": {...}
 }
 
@@ -140,6 +140,18 @@ def main() -> None:
                 fail(f"{loc}: no HTML allowed ({text[:40]}...)")
         if body[0].startswith("## "):
             fail(f"{loc}.body must start with a paragraph, not a subheading")
+    # "summary" (optional, but then in every language): 2-4 one-sentence answers shown first in a box.
+    has = [loc for loc in LOCALES if "summary" in art[loc]]
+    if has:
+        if len(has) != len(LOCALES):
+            fail(f"summary must be in every language (missing in {[l for l in LOCALES if l not in has]})")
+        counts = {len(art[loc]["summary"]) if isinstance(art[loc]["summary"], list) else -1 for loc in LOCALES}
+        if len(counts) != 1 or not 2 <= counts.pop() <= 4:
+            fail("summary needs the same 2 to 4 points in every language")
+        for loc in LOCALES:
+            for point in art[loc]["summary"]:
+                if not isinstance(point, str) or not point.strip() or len(point) > 220 or re.search(r"[<>]", point) or point.startswith("## "):
+                    fail(f"{loc}.summary: each point is one sentence of up to 220 characters, no HTML ({str(point)[:40]}...)")
     heads = [sum(p.startswith("## ") for p in art[loc]["body"]) for loc in LOCALES]
     if len(set(heads)) != 1 or len({len(art[loc]["body"]) for loc in LOCALES}) != 1:
         fail(f"all languages need the same structure (paragraphs/subheadings): {heads}")
