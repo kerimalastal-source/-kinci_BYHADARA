@@ -4,6 +4,38 @@ import { getProjectBySlug, getSortedProjects, type Project } from "../data/proje
 import { renderProjectCard } from "../components/projectCard";
 import { renderNotFound } from "./notFound";
 import { photoAttrs, heroBackground } from "../utils/responsiveImage";
+import { formatDate } from "./laws";
+import { isOfficialUrl } from "../data/laws";
+
+const EXTERNAL = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
+
+// Published date, and the last rewrite when there is one; the same dates as the page data (datePublished/dateModified).
+function articleDates(post: BlogPost): string {
+  const time = (day: string) => `<time datetime="${day}">${formatDate(day)}</time>`;
+  const updated = post.updated && post.updated !== post.published ? post.updated : "";
+  return `<p class="blog-detail__dates">${t("blog.publishedOn", { date: time(post.published) })}${
+    updated ? `<span aria-hidden="true"> · </span>${t("blog.updatedOn", { date: time(updated) })}` : ""
+  }</p>`;
+}
+
+// The official texts behind the article's rules (government pages only).
+function articleSources(post: BlogPost): string {
+  const sources = (post.sources ?? []).filter((s) => isOfficialUrl(s.url));
+  if (!sources.length) return "";
+  return `
+        <aside class="blog-sources" aria-labelledby="blog-sources-title">
+          <h2 id="blog-sources-title" class="blog-sources__title">${t("blog.sourcesTitle")}</h2>
+          <ul class="blog-sources__list">
+            ${sources
+              .map(
+                (s) =>
+                  `<li><a href="${s.url}" target="_blank" rel="noopener"><bdi>${s.title}</bdi>${EXTERNAL}</a><span class="blog-sources__host" dir="ltr">${new URL(s.url).hostname.replace(/^www\./, "")}</span></li>`
+              )
+              .join("")}
+          </ul>
+          <p class="blog-sources__note">${t("blog.sourcesNote")}</p>
+        </aside>`;
+}
 
 interface BlogArticleContent {
   category: string;
@@ -93,6 +125,7 @@ export function renderBlogDetail(el: HTMLElement, slug: string): void {
         <span class="badge badge--ongoing">${content.category}</span>
         <h1>${content.title}</h1>
         <p class="project-hero__tagline">${content.excerpt}</p>
+        ${articleDates(post)}
       </div>
     </section>
 
@@ -101,6 +134,7 @@ export function renderBlogDetail(el: HTMLElement, slug: string): void {
         <div class="blog-detail__article">
           ${content.body.map(articleBlock).join("")}
         </div>
+        ${articleSources(post)}
       </div>
     </section>
 

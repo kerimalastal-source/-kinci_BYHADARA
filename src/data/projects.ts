@@ -135,6 +135,10 @@ export interface ProjectVerified {
 
 export interface Project {
   slug: string;
+  /** Last time the project's facts (prices, plans, dates, sizes, text) changed, YYYY-MM-DD. Shown as
+   *  "Information updated" on the page and used as the sitemap lastmod and the listing's dateModified.
+   *  Change it whenever the project's data or its projectsData text changes. */
+  updated: string;
   district: string;
   /** The Istanbul district drawn on the location map when `district` is a neighbourhood (e.g. Ispartakule in Avcılar). */
   mapDistrict?: string;
@@ -236,6 +240,7 @@ export function hasVillas(p: Project): boolean {
 export const projects: Project[] = [
   {
     slug: "beylikduzu-living",
+    updated: "2026-10-20",
     district: "Beylikdüzü",
     city: "Istanbul",
     status: "new-launch",
@@ -278,6 +283,7 @@ export const projects: Project[] = [
   },
   {
     slug: "diamond-marin",
+    updated: "2026-10-20",
     district: "Beylikdüzü",
     city: "Istanbul",
     status: "new-launch",
@@ -319,6 +325,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sea-pearl-atakoy",
+    updated: "2026-10-13",
     district: "Bakırköy",
     city: "Istanbul",
     status: "delivered",
@@ -378,6 +385,7 @@ export const projects: Project[] = [
   },
   {
     slug: "buyukyali",
+    updated: "2026-11-10",
     district: "Zeytinburnu",
     city: "Istanbul",
     status: "delivered",
@@ -443,6 +451,7 @@ export const projects: Project[] = [
   },
   {
     slug: "casablu-vadi",
+    updated: "2026-11-20",
     district: "Beylikdüzü",
     city: "Istanbul",
     status: "ongoing",
@@ -509,6 +518,7 @@ export const projects: Project[] = [
   },
   {
     slug: "vadi-panorama",
+    updated: "2026-10-22",
     district: "Başakşehir",
     city: "Istanbul",
     status: "ongoing",
@@ -574,6 +584,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mesa-yenikent",
+    updated: "2026-10-22",
     district: "Başakşehir",
     city: "Istanbul",
     status: "ongoing",
@@ -635,6 +646,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tual-comfort",
+    updated: "2026-10-23",
     // Shown as Ispartakule (owner, 2026-10-23); the map draws its district, Avcılar.
     district: "Ispartakule",
     mapDistrict: "Avcılar",
@@ -689,6 +701,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hayat-flora",
+    updated: "2026-11-10",
     district: "Küçükçekmece",
     city: "Istanbul",
     status: "ongoing",
@@ -756,6 +769,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gokturk-kemer-evleri",
+    updated: "2026-10-23",
     district: "Eyüpsultan",
     city: "Istanbul",
     status: "ongoing",
@@ -827,6 +841,7 @@ export const projects: Project[] = [
   },
   {
     slug: "alya-city-veliefendi",
+    updated: "2026-10-25",
     district: "Zeytinburnu",
     city: "Istanbul",
     status: "ongoing",
@@ -880,6 +895,7 @@ export const projects: Project[] = [
   },
   {
     slug: "alya-konutlari-merkezefendi",
+    updated: "2026-10-25",
     district: "Zeytinburnu",
     city: "Istanbul",
     status: "ongoing",
@@ -931,6 +947,7 @@ export const projects: Project[] = [
   },
   {
     slug: "referans-besiktas",
+    updated: "2026-10-25",
     district: "Beşiktaş",
     city: "Istanbul",
     status: "ongoing",
@@ -983,6 +1000,7 @@ export const projects: Project[] = [
   },
   {
     slug: "referans-pendik",
+    updated: "2026-11-10",
     district: "Pendik",
     city: "Istanbul",
     status: "ongoing",
@@ -1048,6 +1066,7 @@ export const projects: Project[] = [
   },
   {
     slug: "referans-beylikduzu",
+    updated: "2026-10-25",
     district: "Beylikdüzü",
     city: "Istanbul",
     status: "delivered",
@@ -1118,6 +1137,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dragos",
+    updated: "2026-11-10",
     district: "Maltepe",
     city: "Istanbul",
     status: "ongoing",
@@ -1185,6 +1205,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bizim-evler-12",
+    updated: "2026-11-14",
     // Shown as Ispartakule like Tual Comfort; the map draws its district, Avcılar (owner, 2026-11-13).
     district: "Ispartakule",
     mapDistrict: "Avcılar",
@@ -1286,6 +1307,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lotus-sisli",
+    updated: "2026-10-20",
     district: "Şişli",
     city: "Istanbul",
     status: "ongoing",
@@ -1344,6 +1366,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lotus-manzara-guzelce",
+    updated: "2026-10-22",
     district: "Büyükçekmece",
     city: "Istanbul",
     status: "delivered",
@@ -1390,6 +1413,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lotus-manzara-beylikduzu",
+    updated: "2026-10-22",
     district: "Beylikdüzü",
     city: "Istanbul",
     status: "delivered",
@@ -1439,6 +1463,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lotus-yali",
+    updated: "2026-10-20",
     district: "Büyükçekmece",
     city: "Istanbul",
     status: "delivered",
@@ -1470,6 +1495,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cadde-ispartakule",
+    updated: "2026-09-27",
     district: "Avcılar",
     city: "Istanbul",
     status: "delivered",
@@ -1503,6 +1529,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lotus-koru-2",
+    updated: "2026-10-10",
     district: "Beylikdüzü",
     city: "Istanbul",
     developer: "Lotus Yapı Proje",
@@ -1527,6 +1554,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lotus-istanbul",
+    updated: "2026-10-20",
     district: "Beylikdüzü",
     city: "Istanbul",
     developer: "Lotus Yapı Proje",
@@ -1556,6 +1584,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lotus-koru-1",
+    updated: "2026-10-20",
     district: "Beylikdüzü",
     city: "Istanbul",
     developer: "Lotus Yapı Proje",
@@ -1587,6 +1616,7 @@ export const projects: Project[] = [
   },
   {
     slug: "marmara-haven-villa",
+    updated: "2026-11-22",
     district: "Büyükçekmece",
     city: "Istanbul",
     status: "delivered",

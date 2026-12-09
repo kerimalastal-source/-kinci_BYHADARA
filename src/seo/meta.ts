@@ -2,7 +2,7 @@
 // Used by the browser on every navigation and by the build step that prerenders each page's <head>.
 import { lookup, locales, defaultLocale, rtlLocales, type Locale } from "../i18n/dictionaries";
 import { localizePath, routePath, consultancyPath, CONSULTANCY_PAGES, type Route } from "./routes";
-import { projects } from "../data/projects";
+import { projects, type Project } from "../data/projects";
 import { blogPosts } from "../data/blog";
 import { placeKey } from "../utils/place";
 import { CONSULTANCY_PAGE_IMAGES } from "../data/consultancy";
@@ -146,6 +146,71 @@ function withBrand(title: string, brand: string): string {
   return short.length <= 65 ? short : title;
 }
 
+/** "$255,000 – $876,000" / "$380,000" (+ priceFrom) as an Offer; nothing for "on-request" or no price. */
+export function projectOffer(project: Project, sellerId: string): JsonLd | undefined {
+  if (!project.price || project.price === "on-request") return undefined;
+  const amounts = (project.price.match(/\$\s?[\d,]+/g) ?? []).map((m) => Number(m.replace(/[^\d]/g, ""))).filter((n) => n > 0);
+  if (!amounts.length) return undefined;
+  const base = {
+    priceCurrency: "USD",
+    availability: project.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+    offeredBy: { "@id": sellerId }
+  };
+  if (amounts.length > 1) return { "@type": "AggregateOffer", lowPrice: Math.min(...amounts), highPrice: Math.max(...amounts), ...base };
+  if (project.priceFrom) return { "@type": "AggregateOffer", lowPrice: amounts[0], ...base };
+  return { "@type": "Offer", price: amounts[0], ...base };
+}
+
+/** "100 – 109 m²" → min/max, "363.80 m²+" → min, "576.63 m²" → value (square metres). */
+function floorSize(text: string | undefined): JsonLd | undefined {
+  if (!text || !/m²/.test(text)) return undefined;
+  const nums = (text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => Number(n.replace(/,/g, ""))).filter((n) => n > 0);
+  if (!nums.length) return undefined;
+  const q: JsonLd = { "@type": "QuantitativeValue", unitCode: "MTK" };
+  if (nums.length > 1) return { ...q, minValue: Math.min(...nums), maxValue: Math.max(...nums) };
+  if (text.trim().endsWith("+")) return { ...q, minValue: nums[0] };
+  return { ...q, value: nums[0] };
+}
+
+const statNumber = (project: Project, key: string): number | undefined => {
+  const value = project.stats.find((s) => s.labelKey === key)?.value;
+  return value && /^[\d,]+$/.test(value.trim()) ? Number(value.replace(/,/g, "")) : undefined;
+};
+
+/** Units, unit types, sizes and amenities from projects.ts, in schema.org terms. */
+export function residenceFacts(project: Project, amenityName: (key: string) => string): JsonLd {
+  const facts: JsonLd = {};
+  if (project.slug.includes("villa")) {
+    const size = floorSize(project.stats.find((s) => s.labelKey === "grossArea")?.value);
+    const bedrooms = statNumber(project, "bedrooms");
+    const bathrooms = statNumber(project, "bathrooms");
+    if (size) facts.floorSize = size;
+    if (bedrooms) facts.numberOfBedrooms = bedrooms;
+    if (bathrooms) facts.numberOfBathroomsTotal = bathrooms;
+  } else {
+    const units = (statNumber(project, "apartments") ?? 0) + (statNumber(project, "villas") ?? 0);
+    if (units) facts.numberOfAccommodationUnits = units;
+    const types = (project.residences ?? [])
+      .filter((r) => r.kind !== "office")
+      .map((r) => {
+        const bedrooms = /^(\d+)\+\d/.exec(r.layout)?.[1];
+        const size = floorSize(r.gross);
+        return {
+          "@type": r.kind === "villa" ? "House" : "Apartment",
+          name: [r.label, r.layout].filter(Boolean).join(" "),
+          ...(bedrooms ? { numberOfBedrooms: Number(bedrooms) } : {}),
+          ...(size ? { floorSize: size } : {})
+        };
+      });
+    if (types.length) facts.containsPlace = types;
+  }
+  const amenities = (project.amenities ?? []).map((key) => amenityName(key)).filter((name) => name && !name.startsWith("projectDetail."));
+  if (amenities.length) {
+    facts.amenityFeature = amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true }));
+  }
+  return facts;
+}
+
 function clip(text: string, max = 160): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= max) return clean;
@@ -186,15 +251,33 @@ export function buildMeta(route: Route, locale: Locale, siteUrl = DEFAULT_SITE_U
     image = img(project.coverImage.src);
     imageAlt = content.name;
     crumbs.push({ name: tr("nav.projects"), path: "/projects" }, { name: content.name, path: routePath(route) });
-    jsonLd.push({
-      "@context": "https://schema.org",
+    const residence: JsonLd = {
       "@type": project.slug.includes("villa") ? "SingleFamilyResidence" : "ApartmentComplex",
       name: content.name,
       description: content.longDescription,
       url: url(routePath(route)),
       image: [project.coverImage, ...project.gallery.slice(0, 5)].map((g) => img(g.src)),
-      address: { "@type": "PostalAddress", addressLocality: project.district, addressRegion: project.city, addressCountry: "TR" },
-      containedInPlace: { "@type": "City", name: project.city }
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: project.mapDistrict ?? project.district,
+        addressRegion: project.city,
+        addressCountry: "TR"
+      },
+      containedInPlace: { "@type": "City", name: project.city },
+      ...residenceFacts(project, (key) => tr(`projectDetail.amenities.${key}`))
+    };
+    const offer = projectOffer(project, `${siteUrl}/#organization`);
+    // The page is the listing; the residence is what it is about. Facts come from projects.ts only.
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      name: content.name,
+      url: url(routePath(route)),
+      inLanguage: locale,
+      dateModified: project.updated,
+      lastReviewed: project.updated,
+      mainEntity: residence,
+      ...(offer ? { offers: offer } : {})
     });
   } else if (post) {
     const content = lookup(locale, `blogData.${post.slug}`) as { category: string; title: string; excerpt: string; body: string[] };
@@ -217,6 +300,9 @@ export function buildMeta(route: Route, locale: Locale, siteUrl = DEFAULT_SITE_U
       wordCount: content.body.join(" ").split(/\s+/).filter(Boolean).length,
       url: url(routePath(route)),
       mainEntityOfPage: url(routePath(route)),
+      ...(post.sources?.length
+        ? { citation: post.sources.map((src) => ({ "@type": "CreativeWork", name: src.title, url: src.url })) }
+        : {}),
       author: { "@id": `${siteUrl}/#organization` },
       publisher: { "@id": `${siteUrl}/#organization` }
     });
