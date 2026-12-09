@@ -22,6 +22,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "beylikduzu-neighbourhoods",
+    priority: -42,
+    published: "2026-12-09",
+    district: "Beylikdüzü",
+    coverImage: { src: "/images/blog/beylikduzu-neighbourhoods.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "valuable-housing-tax-turkey",
     priority: -41,
     published: "2026-12-08",
