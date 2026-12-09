@@ -480,7 +480,8 @@
       "playground": "Aire de jeux pour enfants",
       "sportsCourt": "Terrain de sport",
       "joggingTrack": "Parcours de marche et jogging"
-    }
+    },
+    "updatedLabel": "Informations mises à jour"
   },
   "citizenship": {
     "heroEyebrow": "Services aux investisseurs",
@@ -682,7 +683,8 @@
     "lawsEyebrow": "Sources gouvernementales officielles",
     "lawsTitle": "Dernières mises à jour juridiques",
     "lawsSubtitle": "Les décisions récentes sur la citoyenneté, le permis de séjour et l'achat immobilier par les étrangers, chacune avec le lien vers sa source gouvernementale officielle.",
-    "lawsMore": "Voir toutes les mises à jour juridiques"
+    "lawsMore": "Voir toutes les mises à jour juridiques",
+    "reviewed": "Dernière révision : {date}"
   },
   "faq": {
     "heroEyebrow": "Assistance",
@@ -2418,7 +2420,11 @@
     "relatedDistrictTitle": "Nos projets à {district}",
     "relatedDistrictNearbyTitle": "Nos projets à {district} et aux alentours",
     "relatedDistrictSubtitle": "Nos projets disponibles à la vente à {district}. Notre équipe vous envoie volontiers les détails et organise une visite ou une visite vidéo.",
-    "relatedDistrictNearbySubtitle": "Nos projets disponibles à la vente à {district} et dans les quartiers voisins. Notre équipe vous envoie volontiers les détails et organise une visite ou une visite vidéo."
+    "relatedDistrictNearbySubtitle": "Nos projets disponibles à la vente à {district} et dans les quartiers voisins. Notre équipe vous envoie volontiers les détails et organise une visite ou une visite vidéo.",
+    "publishedOn": "Publié le {date}",
+    "updatedOn": "Mis à jour le {date}",
+    "sourcesTitle": "Sources officielles",
+    "sourcesNote": "Les règles citées dans cet article s'appuient sur ces textes officiels. Elles peuvent changer : vérifiez la version en vigueur avant de décider."
   },
   "links": {"title": "HADARA Real Estate", "subtitle": "Votre partenaire immobilier à Istanbul. Tout ce que nous publions, au même endroit.", "whatsapp": "Écrivez-nous sur WhatsApp", "whatsappMessage": "Bonjour, je vous ai trouvés sur Instagram et j'aimerais me renseigner sur un bien.", "projects": "Tous nos projets à Istanbul", "villa": "Marmara Haven, villa avec vue sur la mer", "citizenship": "La citoyenneté turque par l'immobilier", "videoTour": "Réserver une visite privée en vidéo", "latestLaws": "Dernières actualités juridiques", "allLaws": "Toutes les actualités juridiques", "latestArticles": "Derniers articles", "allArticles": "Tous les articles", "ourProjects": "Nos projets"},
   "laws": {

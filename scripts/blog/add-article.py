@@ -32,6 +32,12 @@ it replaces the article's current list only when given.
 "district" (optional, district guides only): the Turkish district name exactly as in
 src/data/projects.ts (e.g. "Başakşehir"). The box under the article then shows all our available
 projects in that district, topped up to 3 with "projects".
+
+"sources" (required for articles on laws, fees, taxes, permits or procedures; optional otherwise):
+1 to 6 official texts the article's rules come from, each {"title": "<the text's own name>",
+"url": "https://<...>.gov.tr/..."}. Only government (.gov.tr) pages are accepted. They are shown under
+the article as "Official sources" and listed as `citation` in its page data; with --replace they
+replace the article's current list only when given.
 """
 import json
 import re
@@ -68,6 +74,36 @@ def related_projects(art: dict) -> list[str] | None:
         if sold[slug]:
             fail(f"project {slug!r} is sold out; pick one with units for sale")
     return projects
+
+
+def article_sources(art: dict) -> list[dict] | None:
+    """The article's "sources": official .gov.tr texts only (None when not given)."""
+    sources = art.get("sources")
+    if sources is None:
+        return None
+    if not isinstance(sources, list) or not 1 <= len(sources) <= 6:
+        fail('"sources" must list 1 to 6 official texts')
+    seen = set()
+    for item in sources:
+        if not isinstance(item, dict) or set(item) != {"title", "url"}:
+            fail('each source needs exactly "title" and "url"')
+        title, url = item["title"], item["url"]
+        if not isinstance(title, str) or not title.strip() or len(title) > 160 or re.search(r'[<>"\\]', title):
+            fail(f"bad source title {title!r} (1-160 characters, no HTML or quotes)")
+        m = re.match(r"https://([a-z0-9.-]+)(/[^\s\"<>]*)?$", url if isinstance(url, str) else "")
+        if not m or not (m.group(1) == "gov.tr" or m.group(1).endswith(".gov.tr")):
+            fail(f"source url must be an https .gov.tr page: {url!r}")
+        if url in seen:
+            fail(f"source listed twice: {url}")
+        seen.add(url)
+    return sources
+
+
+def sources_lines(sources: list[dict]) -> str:
+    rows = "".join(
+        f"      {{ title: {json.dumps(s['title'], ensure_ascii=False)}, url: {json.dumps(s['url'])} }},\n" for s in sources
+    )
+    return "    sources: [\n" + rows + "    ],\n"
 
 
 def main() -> None:
@@ -118,6 +154,9 @@ def main() -> None:
         if not isinstance(district, str) or district not in known:
             fail(f'"district" must be a project district from src/data/projects.ts: {sorted(known)}')
         projects_line += f'    district: "{district}",\n'
+    sources = article_sources(art)
+    if sources:
+        projects_line += sources_lines(sources)
 
 
     words = len(" ".join(art["en"]["body"]).split())
@@ -148,11 +187,13 @@ def main() -> None:
             new_entry = re.sub(r'updated: "[0-9-]+",', f'updated: "{today}",', entry)
         else:
             new_entry = re.sub(r'(published: "[0-9-]+",\n)', rf'\1    updated: "{today}",\n', entry)
-        if projects or district:
+        if projects or district or sources:
             if projects:
                 new_entry = re.sub(r"    relatedProjects: \[[^\]]*\],\n", "", new_entry)
             if district:
                 new_entry = re.sub(r'    district: "[^"]*",\n', "", new_entry)
+            if sources:
+                new_entry = re.sub(r"    sources: \[\n(?:      .*\n)*    \],\n", "", new_entry)
             new_entry = new_entry.rstrip(" ") + projects_line + "    "
         blog_ts.write_text(ts[:entry_at] + new_entry + ts[entry_end:], encoding="utf-8")
         print(f"replaced {slug}: {words} English words, updated {today}")

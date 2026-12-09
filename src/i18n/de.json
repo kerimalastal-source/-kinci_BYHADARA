@@ -560,7 +560,8 @@
       "playground": "Kinderspielplatz",
       "sportsCourt": "Sportplatz",
       "joggingTrack": "Spazier- & Joggingstrecke"
-    }
+    },
+    "updatedLabel": "Angaben aktualisiert"
   },
   "citizenship": {
     "heroEyebrow": "Leistungen für Investoren",
@@ -762,7 +763,8 @@
     "lawsEyebrow": "Aus offiziellen Regierungsquellen",
     "lawsTitle": "Aktuelle Rechtsänderungen",
     "lawsSubtitle": "Neue Entscheidungen zu Staatsbürgerschaft, Aufenthalt und Immobilienkauf durch Ausländer, jeweils mit einem Link zur offiziellen Regierungsquelle.",
-    "lawsMore": "Alle Rechtsänderungen ansehen"
+    "lawsMore": "Alle Rechtsänderungen ansehen",
+    "reviewed": "Zuletzt geprüft: {date}"
   },
   "faq": {
     "heroEyebrow": "Hilfe",
@@ -2574,7 +2576,11 @@
     "relatedDistrictTitle": "Unsere Projekte in {district}",
     "relatedDistrictNearbyTitle": "Unsere Projekte in {district} und Umgebung",
     "relatedDistrictSubtitle": "Unsere zum Verkauf verfügbaren Projekte in {district}. Unser Team sendet Ihnen gern die Details und organisiert einen Besuch oder eine Videobesichtigung.",
-    "relatedDistrictNearbySubtitle": "Unsere zum Verkauf verfügbaren Projekte in {district} und den umliegenden Bezirken. Unser Team sendet Ihnen gern die Details und organisiert einen Besuch oder eine Videobesichtigung."
+    "relatedDistrictNearbySubtitle": "Unsere zum Verkauf verfügbaren Projekte in {district} und den umliegenden Bezirken. Unser Team sendet Ihnen gern die Details und organisiert einen Besuch oder eine Videobesichtigung.",
+    "publishedOn": "Veröffentlicht am {date}",
+    "updatedOn": "Aktualisiert am {date}",
+    "sourcesTitle": "Amtliche Quellen",
+    "sourcesNote": "Die Regeln in diesem Artikel stützen sich auf diese amtlichen Texte. Regeln können sich ändern; prüfen Sie daher vor Ihrer Entscheidung die geltende Fassung."
   },
   "links": {"title": "HADARA Real Estate", "subtitle": "Ihr Immobilienpartner in Istanbul. Alles, was wir veröffentlichen, an einem Ort.", "whatsapp": "Schreiben Sie uns auf WhatsApp", "whatsappMessage": "Guten Tag, ich habe Sie auf Instagram gefunden und möchte mich nach einer Immobilie erkundigen.", "projects": "Alle unsere Projekte in Istanbul", "villa": "Marmara Haven, Villa mit Meerblick", "citizenship": "Türkische Staatsbürgerschaft durch Immobilien", "videoTour": "Private Videobesichtigung buchen", "latestLaws": "Neueste Rechtsänderungen", "allLaws": "Alle Rechtsänderungen", "latestArticles": "Neueste Artikel", "allArticles": "Alle Artikel", "ourProjects": "Unsere Projekte"},
   "laws": {

@@ -6,6 +6,7 @@ import { buildMeta, indexableRoutes, renderHeadTags, isRtlLocale, DEFAULT_SITE_U
 import { localizePath, routePath, type Route } from "./src/seo/routes";
 import { projects } from "./src/data/projects";
 import { blogPosts } from "./src/data/blog";
+import { CITIZENSHIP_REVIEWED } from "./src/data/siteDates";
 import { locales } from "./src/i18n/dictionaries";
 // @ts-expect-error plain .mjs, shared with scripts/prerender/run.mjs
 import { i18nSplit, i18nChunkFiles } from "./scripts/i18n-split-plugin.mjs";
@@ -26,7 +27,6 @@ function seoPrerender(): Plugin {
     closeBundle() {
       const siteUrl = (process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
       const template = readFileSync(resolve(outDir, "index.html"), "utf8");
-      const today = new Date().toISOString().slice(0, 10);
       const sitemapEntries: string[] = [];
 
       // The dictionary parts a page reads (see src/i18n/load.ts) are requested right away,
@@ -66,7 +66,7 @@ function seoPrerender(): Plugin {
             [
               "  <url>",
               `    <loc>${escapeXml(meta.canonical)}</loc>`,
-              `    <lastmod>${lastModified(route) ?? today}</lastmod>`,
+              ...(lastModified(route) ? [`    <lastmod>${lastModified(route)}</lastmod>`] : []),
               ...meta.alternates.map(
                 (a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${escapeXml(a.href)}"/>`
               ),
@@ -107,12 +107,36 @@ function seoPrerender(): Plugin {
   };
 }
 
-/** An article's own date (last rewrite, else first publication) for the sitemap; other pages use the build date. */
+/** The page's real last change for the sitemap: an article's last rewrite, a law item's last check, a project's
+ *  `updated`, the citizenship review date, and for the listing pages and the home page the newest of what they
+ *  show. Other pages get no lastmod (a build date would tell search engines nothing). */
 function lastModified(route: Route): string | undefined {
-  if (route.name === "law") return liveLawUpdates().find((u) => u.id === route.id)?.checked;
-  if (route.name !== "blog-post") return undefined;
-  const post = blogPosts.find((p) => p.slug === route.slug);
-  return post ? (post.updated ?? post.published) : undefined;
+  const newest = (dates: (string | undefined)[]) => dates.filter((d): d is string => !!d).sort().pop();
+  const articles = () => newest(blogPosts.map((p) => p.updated ?? p.published));
+  const laws = () => newest(liveLawUpdates().map((u) => u.checked));
+  const projectDates = () => newest(projects.map((p) => p.updated));
+  switch (route.name) {
+    case "blog-post": {
+      const post = blogPosts.find((p) => p.slug === route.slug);
+      return post ? (post.updated ?? post.published) : undefined;
+    }
+    case "law":
+      return liveLawUpdates().find((u) => u.id === route.id)?.checked;
+    case "project":
+      return projects.find((p) => p.slug === route.slug)?.updated;
+    case "projects":
+      return projectDates();
+    case "blog":
+      return articles();
+    case "laws":
+      return laws();
+    case "citizenship":
+      return CITIZENSHIP_REVIEWED;
+    case "home":
+      return newest([projectDates(), articles(), laws()]);
+    default:
+      return undefined;
+  }
 }
 
 /** The photos shown on a page, listed in the sitemap so they can appear in Google Images. */

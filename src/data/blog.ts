@@ -13,6 +13,9 @@ export interface BlogPost {
    *  of the article then shows all our available projects in that district; when there are fewer than 3,
    *  it adds the `relatedProjects` around it. */
   district?: string;
+  /** Official texts the article's rules come from (government .gov.tr pages only), shown under the article
+   *  as "Official sources" and listed as `citation` in its page data. The title is the text's own name. */
+  sources?: { title: string; url: string }[];
   coverImage: {
     src: string;
     width: number;
@@ -126,6 +129,9 @@ export const blogPosts: BlogPost[] = [
     priority: -28,
     published: "2026-11-20",
     relatedProjects: ["beylikduzu-living", "hayat-flora", "dragos"],
+    sources: [
+      { title: "Cumhurbaşkanı Kararı (Karar Sayısı: 11994), Resmî Gazete 18.11.2026, sayı 33434", url: "https://www.resmigazete.gov.tr/eskiler/2026/11/20261118-3.pdf" }
+    ],
     coverImage: { src: "/images/blog/investor-residence-permit-turkey.jpg", width: 1536, height: 1024 }
   },
   {

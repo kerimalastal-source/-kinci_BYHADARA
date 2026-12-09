@@ -3,6 +3,7 @@ import { statIcon } from "../components/statIcons";
 import { initScrollReveal } from "../components/scrollReveal";
 import { LAWS_PAGE_LIVE, lawPath, lawUpdates, sortedLawUpdates, visibleLawItems, type LawTopic } from "../data/laws";
 import { formatDate, iso, sourceLinks, topicBadge } from "./laws";
+import { CITIZENSHIP_REVIEWED } from "../data/siteDates";
 
 interface TextItem {
   title: string;
@@ -116,6 +117,7 @@ export function renderCitizenship(el: HTMLElement): void {
         <p class="eyebrow eyebrow--on-dark">${t("citizenship.heroEyebrow")}</p>
         <h1>${t("citizenship.heroTitle")}</h1>
         <p class="page-hero__subtitle">${t("citizenship.heroSubtitle")}</p>
+        <p class="page-hero__reviewed">${t("citizenship.reviewed", { date: `<time datetime="${CITIZENSHIP_REVIEWED}">${formatDate(CITIZENSHIP_REVIEWED)}</time>` })}</p>
       </div>
     </section>
 

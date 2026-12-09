@@ -6774,6 +6774,68 @@ body.nav-open .back-to-top {
   margin-top: 0;
 }
 
+/* Published / updated dates under the article title (same dates as the page data). */
+.blog-detail__dates {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.92rem;
+  color: rgba(247, 244, 236, 0.82);
+}
+
+/* Official sources the article's rules come from. */
+.blog-sources {
+  margin-top: var(--space-lg);
+  padding: 1.25rem 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 12px);
+}
+
+.blog-sources__title {
+  font-size: 1.1rem;
+  margin: 0 0 var(--space-sm);
+}
+
+.blog-sources__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.blog-sources__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+}
+
+.blog-sources__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.blog-sources__list svg {
+  flex: 0 0 auto;
+}
+
+.blog-sources__host {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.blog-sources__note {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
 /* ---------- Project video tour ---------- */
 .project-video {
   background: var(--color-surface);
