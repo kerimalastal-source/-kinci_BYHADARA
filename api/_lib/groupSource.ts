@@ -58,6 +58,22 @@ export function fromYandexMaps(campaign: string | null | undefined): boolean {
   return param(campaign, "utm_source").toLowerCase() === "yandex" && param(campaign, "utm_campaign").toLowerCase() === "yandex-maps";
 }
 
+// Visits from the company's other map listings (GEO phase 3, owner 2026-12-10): Bing Places
+// (imported from the Google Business Profile) and Apple Business Connect (Apple Maps). Their
+// website links carry "utm_source=bing_places" / "utm_source=apple_maps" with
+// "utm_medium=organic". Free, not an ad.
+
+const MAP_LISTINGS: Record<string, string> = {
+  bing_places: "بينج للأعمال (Bing Places)",
+  apple_maps: "خرائط آبل (Apple Maps)",
+};
+
+/** The listing's name when the visit came from a Bing Places or Apple Maps link, else "". */
+export function mapListing(campaign: string | null | undefined): string {
+  if (!campaign || param(campaign, "utm_medium").toLowerCase() === "paid") return "";
+  return MAP_LISTINGS[param(campaign, "utm_source").toLowerCase()] ?? "";
+}
+
 // Visits from the link in our social profiles' bio. Instagram tags that link by itself with
 // "utm_source=ig · utm_medium=social · utm_content=link_in_bio" (owner saw it 2026-11-22 as
 // "📣 الإعلان"). Free, not an ad.

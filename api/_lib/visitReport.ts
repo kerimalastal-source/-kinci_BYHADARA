@@ -5,7 +5,7 @@
 // from, on what device, what they looked at, how interested they seem and what they are
 // probably after. Data: visit_report() (supabase/migrations/0018).
 import { aiAssistant } from "./aiSources.js";
-import { bioLink, catalogLink, COMPANY_INSTAGRAM_NAME, fromCompanyInstagram, fromGoogleBusiness, fromOwnerPersonal, fromYandexMaps, YANDEX_MAPS_NAME, OWNER_PERSONAL_NAME, fromGroupSite, GOOGLE_BUSINESS_NAME, GROUP_NAME } from "./groupSource.js";
+import { bioLink, catalogLink, COMPANY_INSTAGRAM_NAME, fromCompanyInstagram, fromGoogleBusiness, fromOwnerPersonal, fromYandexMaps, YANDEX_MAPS_NAME, mapListing, OWNER_PERSONAL_NAME, fromGroupSite, GOOGLE_BUSINESS_NAME, GROUP_NAME } from "./groupSource.js";
 import { escapeHtml } from "./telegram.js";
 import { isDataCenterTown } from "./visitBots.js";
 import {
@@ -114,6 +114,7 @@ function source(f: VisitFacts): string {
   if (fromGroupSite(f.campaign, f.referrer)) return GROUP_NAME;
   if (fromGoogleBusiness(f.campaign)) return GOOGLE_BUSINESS_NAME;
   if (fromYandexMaps(f.campaign)) return YANDEX_MAPS_NAME;
+  if (mapListing(f.campaign)) return mapListing(f.campaign);
   if (fromCompanyInstagram(f.campaign)) return COMPANY_INSTAGRAM_NAME;
   if (fromOwnerPersonal(f.campaign)) return OWNER_PERSONAL_NAME;
   if (bioLink(f.campaign)) return bioLink(f.campaign);

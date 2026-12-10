@@ -5239,6 +5239,8 @@
       "byhadara": "BYHADARA Group website (parent)",
       "googleBusiness": "Google Business Profile (Maps)",
       "yandexMaps": "Yandex Maps",
+      "bingPlaces": "Bing Places",
+      "appleMaps": "Apple Maps",
       "ownerPersonal": "Owner's personal Instagram",
       "companyInstagram": "Company Instagram (bio link)",
       "catalog": "PDF catalogue (link inside)",
@@ -5380,6 +5382,8 @@
         "byhadara": "BYHADARA Group website",
         "googleBusiness": "Google Business Profile (Maps)",
         "yandexMaps": "Yandex Maps",
+        "bingPlaces": "Bing Places",
+        "appleMaps": "Apple Maps",
         "referral": "Recommended by someone",
         "none": "Other / not known"
       },

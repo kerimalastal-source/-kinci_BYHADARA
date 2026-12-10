@@ -5243,6 +5243,8 @@
       "byhadara": "Сайт группы (BYHADARA Group)",
       "googleBusiness": "Профиль компании в Google (Карты)",
       "yandexMaps": "Яндекс Карты (Yandex Maps)",
+      "bingPlaces": "Bing Places",
+      "appleMaps": "Apple Карты (Apple Maps)",
       "ownerPersonal": "Личный Instagram владельца",
       "companyInstagram": "Instagram компании (ссылка в профиле)",
       "catalog": "PDF-каталог (ссылка из каталога)",
@@ -5384,6 +5386,8 @@
         "byhadara": "Сайт группы BYHADARA",
         "googleBusiness": "Профиль в Google (Карты)",
         "yandexMaps": "Яндекс Карты (Yandex Maps)",
+        "bingPlaces": "Bing Places",
+        "appleMaps": "Apple Карты (Apple Maps)",
         "referral": "По рекомендации",
         "none": "Другое / неизвестно"
       },

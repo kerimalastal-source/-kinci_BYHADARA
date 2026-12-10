@@ -5247,6 +5247,8 @@
       "byhadara": "موقع حضارة الأم (BYHADARA Group)",
       "googleBusiness": "ملف جوجل التجاري (خرائط جوجل)",
       "yandexMaps": "ياندكس مابس (Yandex Maps)",
+      "bingPlaces": "بينج للأعمال (Bing Places)",
+      "appleMaps": "خرائط آبل (Apple Maps)",
       "ownerPersonal": "حساب المالك الشخصي على إنستغرام",
       "companyInstagram": "حساب الشركة على إنستغرام",
       "catalog": "كتالوج PDF (رابط داخل الكتالوج)",
@@ -5388,6 +5390,8 @@
         "byhadara": "موقع حضارة الأم (BYHADARA)",
         "googleBusiness": "ملف جوجل التجاري (الخريطة)",
         "yandexMaps": "ياندكس مابس (Yandex Maps)",
+        "bingPlaces": "بينج للأعمال (Bing Places)",
+        "appleMaps": "خرائط آبل (Apple Maps)",
         "referral": "توصية من شخص",
         "none": "أخرى / غير معروف"
       },

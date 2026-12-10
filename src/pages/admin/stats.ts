@@ -83,6 +83,9 @@ const SOURCE_KEYS: Record<string, string> = {
   gbp: "googleBusiness",
   // The website link on the Yandex Maps listing (utm_source=yandex · utm_campaign=yandex-maps), owner 2026-12-02.
   yandex: "yandexMaps",
+  // Bing Places and Apple Business Connect listings (GEO phase 3, owner 2026-12-10).
+  bing_places: "bingPlaces",
+  apple_maps: "appleMaps",
   // Customers added by hand on the pipeline page (migration 0019).
   social: "social",
   website: "website",
