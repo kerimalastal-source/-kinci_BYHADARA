@@ -1,0 +1,25 @@
+{
+  "note": "GEO phase 4 (owner 2026-12-10). The same questions every month, so the answers can be compared. Searched in their own language; we record whether hadararealestate.com (or a page of ours) appears in the results and which competitors do.",
+  "questions": [
+    { "id": "ar-company", "lang": "ar", "q": "أفضل شركة عقارات في إسطنبول للعرب" },
+    { "id": "ar-citizenship", "lang": "ar", "q": "شراء عقار في إسطنبول للحصول على الجنسية التركية 400 ألف دولار" },
+    { "id": "ar-installments", "lang": "ar", "q": "شقق بالتقسيط في إسطنبول للأجانب" },
+    { "id": "ar-beylikduzu", "lang": "ar", "q": "شقق للبيع في بيليكدوزو" },
+    { "id": "ar-villa", "lang": "ar", "q": "فيلا للبيع في إسطنبول بإطلالة بحرية" },
+    { "id": "ar-emlak-konut", "lang": "ar", "q": "مشاريع إملاك كونوت في إسطنبول" },
+    { "id": "ar-tapu-fees", "lang": "ar", "q": "رسوم الطابو في تركيا للأجانب" },
+    { "id": "en-agency", "lang": "en", "q": "best real estate agency in Istanbul for foreigners" },
+    { "id": "en-citizenship", "lang": "en", "q": "buy property in Istanbul for Turkish citizenship" },
+    { "id": "en-payment-plan", "lang": "en", "q": "Istanbul apartments with payment plan for foreigners" },
+    { "id": "en-buyukyali", "lang": "en", "q": "Büyükyalı Istanbul prices" },
+    { "id": "en-gross-net", "lang": "en", "q": "gross vs net area Turkey apartment" },
+    { "id": "en-investor-residence", "lang": "en", "q": "Turkey investor residence permit 150000 200000" },
+    { "id": "ru-buy", "lang": "ru", "q": "купить квартиру в Стамбуле иностранцу" },
+    { "id": "ru-citizenship", "lang": "ru", "q": "гражданство Турции за недвижимость 400000" },
+    { "id": "ru-aidat", "lang": "ru", "q": "айдат в Турции что это" },
+    { "id": "fa-buy", "lang": "fa", "q": "خرید آپارتمان در استانبول برای خارجی ها" },
+    { "id": "fa-basaksehir", "lang": "fa", "q": "پروژه های مسکونی باشاک شهیر" },
+    { "id": "fr-buy", "lang": "fr", "q": "acheter un appartement à Istanbul étranger" },
+    { "id": "de-buy", "lang": "de", "q": "Wohnung in Istanbul kaufen als Ausländer" }
+  ]
+}
