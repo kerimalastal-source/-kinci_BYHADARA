@@ -251,6 +251,21 @@
     "filterDelivered": "Completed",
     "filterAvailable": "Units Available",
     "filterVillas": "Villas",
+    "refine": {
+      "rooms": "Bedrooms",
+      "budget": "Budget",
+      "any": "Any",
+      "fivePlus": "5+1 or more",
+      "budgets": {
+        "0-250": "Up to US$250,000",
+        "250-500": "US$250,000 – 500,000",
+        "500-1000": "US$500,000 – 1 million",
+        "1000+": "Over US$1 million"
+      },
+      "onRequest": "May also fit your budget: priced on request, or not every unit's price is published",
+      "count": "Projects: {count}",
+      "reset": "Clear"
+    },
     "villasIntro": "Projects that include villas. Browse each project's villa photos and the villa types available.",
     "villaCount": "{count} villas",
     "villaCountMixed": "{count} villas within the project",

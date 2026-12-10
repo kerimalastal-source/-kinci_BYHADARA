@@ -5,6 +5,7 @@ import { renderProjectsAtlas, initProjectsAtlas } from "../components/projectsAt
 import { openLightbox } from "../components/lightbox";
 import { photoAttrs, photoSrcset } from "../utils/responsiveImage";
 import { priceHtml } from "../utils/price";
+import { BUDGET_OPTIONS, ROOM_OPTIONS, matchesBudget, matchesRooms } from "../utils/projectFacets";
 
 type FilterKey = "all" | "available" | "villas" | ProjectStatus;
 
@@ -147,6 +148,24 @@ export function renderProjects(el: HTMLElement): void {
             )
             .join("")}
         </div>
+        <div class="project-refine" id="project-refine">
+          <label class="project-refine__field">
+            <span>${t("projects.refine.rooms")}</span>
+            <select data-refine="rooms">
+              <option value="">${t("projects.refine.any")}</option>
+              ${ROOM_OPTIONS.map((n) => `<option value="${n}">${n === "5" ? t("projects.refine.fivePlus") : `${n}+1`}</option>`).join("")}
+            </select>
+          </label>
+          <label class="project-refine__field">
+            <span>${t("projects.refine.budget")}</span>
+            <select data-refine="budget">
+              <option value="">${t("projects.refine.any")}</option>
+              ${Object.keys(BUDGET_OPTIONS).map((k) => `<option value="${k}">${t(`projects.refine.budgets.${k}`)}</option>`).join("")}
+            </select>
+          </label>
+          <p class="project-refine__count" id="project-count" aria-live="polite"></p>
+          <button type="button" class="project-refine__reset" id="project-refine-reset" hidden>${t("projects.refine.reset")}</button>
+        </div>
         <h2 class="visually-hidden">${t("nav.allProjects")}</h2>
         <div class="project-grid" id="project-grid">
           ${allProjects.map((p) => renderProjectCard(p)).join("")}
@@ -183,32 +202,70 @@ export function renderProjects(el: HTMLElement): void {
     openLightbox(photos.map((g) => ({ src: g.src, alt: g.alt, srcset: photoSrcset(g) })), Number(btn.dataset.photo));
   });
 
-  filterBar.addEventListener("click", (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".filter-chip");
-    if (!btn) return;
-    const key = btn.dataset.filter as FilterKey;
+  const refine = el.querySelector<HTMLElement>("#project-refine")!;
+  const roomsSelect = refine.querySelector<HTMLSelectElement>('[data-refine="rooms"]')!;
+  const budgetSelect = refine.querySelector<HTMLSelectElement>('[data-refine="budget"]')!;
+  const resetBtn = refine.querySelector<HTMLButtonElement>("#project-refine-reset")!;
+  const count = refine.querySelector<HTMLElement>("#project-count")!;
+  let key: FilterKey = "all";
 
-    filterBar.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("is-active"));
-    btn.classList.add("is-active");
-
-    let filtered = allProjects.filter((p) => matches(p, key));
+  const apply = () => {
+    const rooms = roomsSelect.value;
+    const budget = budgetSelect.value;
+    const base = allProjects.filter((p) => matches(p, key) && matchesRooms(p, rooms));
+    let filtered = base.filter((p) => matchesBudget(p, budget) === "match");
+    // Projects priced on request (or with only a "from" price below the budget) may still fit it:
+    // listed after the others, under their own line. Sold-out ones have nothing left to offer.
+    const onRequest = budget ? base.filter((p) => !p.soldOut && matchesBudget(p, budget) === "maybe") : [];
     // Ad landing projects (the HADARA villa) lead the villa view.
     if (key === "villas") filtered = [...filtered.filter((p) => p.landing), ...filtered.filter((p) => !p.landing)];
     const villas = key === "villas";
     grid.hidden = villas;
     showcase.hidden = !villas;
     if (villas) {
-      villaProjects = filtered;
+      villaProjects = [...filtered, ...onRequest];
       showcase.innerHTML = `
         <p class="villa-showcase__intro">${t("projects.villasIntro")}</p>
-        ${filtered.map((p, i) => renderVillaShowcase(p, i)).join("")}`;
+        ${villaProjects.map((p, i) => renderVillaShowcase(p, i)).join("")}`;
       grid.innerHTML = "";
     } else {
       showcase.innerHTML = "";
-      grid.innerHTML = filtered.map((p) => renderProjectCard(p)).join("");
+      grid.innerHTML =
+        filtered.map((p) => renderProjectCard(p)).join("") +
+        (onRequest.length
+          ? `<p class="project-grid__divider">${t("projects.refine.onRequest")}</p>${onRequest.map((p) => renderProjectCard(p)).join("")}`
+          : "");
     }
-    empty.hidden = filtered.length > 0;
+    const total = filtered.length + onRequest.length;
+    empty.hidden = total > 0;
+    const refined = Boolean(rooms || budget);
+    resetBtn.hidden = !refined;
+    count.textContent = refined ? t("projects.refine.count", { count: String(total) }) : "";
+  };
+
+  filterBar.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".filter-chip");
+    if (!btn) return;
+    key = btn.dataset.filter as FilterKey;
+    filterBar.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("is-active"));
+    btn.classList.add("is-active");
+    apply();
   });
+  roomsSelect.addEventListener("change", apply);
+  budgetSelect.addEventListener("change", apply);
+  resetBtn.addEventListener("click", () => {
+    roomsSelect.value = "";
+    budgetSelect.value = "";
+    apply();
+  });
+
+  // A shared link can preset the rooms and budget, e.g. /projects?rooms=3&budget=250-500.
+  const params = new URLSearchParams(window.location.search);
+  const presetRooms = params.get("rooms") ?? "";
+  const presetBudget = params.get("budget") ?? "";
+  if ((ROOM_OPTIONS as readonly string[]).includes(presetRooms)) roomsSelect.value = presetRooms;
+  if (presetBudget in BUDGET_OPTIONS) budgetSelect.value = presetBudget;
+  if (roomsSelect.value || budgetSelect.value) apply();
 
   // A shared link can open a filter directly, e.g. /projects?filter=villas.
   const requested = new URLSearchParams(window.location.search).get("filter");

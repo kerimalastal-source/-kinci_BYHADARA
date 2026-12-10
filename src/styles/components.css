@@ -16700,3 +16700,86 @@ body.map-open .cookie-consent {
     font-size: 16px;
   }
 }
+
+/* ---------- Projects page: rooms and budget (owner 2026-12-10) ---------- */
+.project-refine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin: calc(var(--space-lg) * -0.5) 0 var(--space-lg);
+}
+
+.project-refine__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 0 1 220px;
+}
+
+.project-refine__field span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.project-refine__field select {
+  min-height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  padding: 0.45rem 0.75rem;
+  font: inherit;
+  font-size: 0.92rem;
+  max-width: 100%;
+}
+
+.project-refine__field select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.project-refine__count {
+  margin: 0 0 0.6rem;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.project-refine__reset {
+  margin-bottom: 0.45rem;
+  border: 0;
+  background: none;
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.project-grid__divider {
+  grid-column: 1 / -1;
+  margin: var(--space-sm) 0 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 640px) {
+  .project-refine__field {
+    flex: 1 1 calc(50% - 0.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .project-refine__field {
+    flex: 1 1 100%;
+  }
+  .project-refine__field select {
+    font-size: 16px;
+  }
+}

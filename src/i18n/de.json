@@ -333,6 +333,21 @@
     "filterDelivered": "Fertiggestellt",
     "filterAvailable": "Einheiten verfügbar",
     "filterVillas": "Villen",
+    "refine": {
+      "rooms": "Schlafzimmer",
+      "budget": "Budget",
+      "any": "Alle",
+      "fivePlus": "5+1 oder mehr",
+      "budgets": {
+        "0-250": "Bis 250.000 US-Dollar",
+        "250-500": "250.000 – 500.000 US-Dollar",
+        "500-1000": "500.000 US-Dollar – 1 Mio.",
+        "1000+": "Über 1 Mio. US-Dollar"
+      },
+      "onRequest": "Passen eventuell auch zu Ihrem Budget: Preis auf Anfrage oder nicht alle Preise veröffentlicht",
+      "count": "Projekte: {count}",
+      "reset": "Zurücksetzen"
+    },
     "villasIntro": "Projekte mit Villen. Sehen Sie sich die Villenfotos jedes Projekts und die verfügbaren Villentypen an.",
     "villaCount": "{count} Villen",
     "villaCountMixed": "{count} Villen im Projekt",
