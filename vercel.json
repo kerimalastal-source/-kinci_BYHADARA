@@ -75,6 +75,14 @@
       "destination": "/"
     },
     {
+      "source": "/compare",
+      "destination": "/"
+    },
+    {
+      "source": "/(ar|fa|fr|ru|de)/compare",
+      "destination": "/"
+    },
+    {
       "source": "/resale/([^/]+)",
       "destination": "/"
     },

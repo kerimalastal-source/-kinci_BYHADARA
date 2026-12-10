@@ -116,6 +116,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/property-laws": "قوانين العقار",
   "/buyers-guide": "دليل المشتري",
   "/links": "صفحة روابط إنستغرام",
+  "/compare": "المقارنة بين مشروعين",
   "/login": "تسجيل الدخول",
   "/register": "حساب جديد",
   "/engineering-architecture": "الاستشارات الهندسية",

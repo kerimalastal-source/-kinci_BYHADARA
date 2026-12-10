@@ -55,6 +55,7 @@
     "saved": "Saved to your list",
     "removed": "Removed from your list",
     "enquire": "Enquire now ({count})",
+    "compare": "Compare",
     "header": "Your saved projects ({count})"
   },
   "common": {
@@ -407,6 +408,7 @@
     "developerLabel": "Developer",
     "paymentPlanLabel": "Payment plan",
     "paymentPlanValue": "{down} down payment, the balance over {months} months",
+    "compareLink": "Compare with another project",
     "calc": {
       "title": "Calculate your payment plan",
       "intro": "Choose a unit type or type the price you have in mind to see the down payment ({down}) and a rough monthly instalment.",
@@ -2460,6 +2462,7 @@
     "summaryTitle": "In brief"
   },
   "links": {"title": "HADARA Real Estate", "subtitle": "Your real estate partner in Istanbul. Everything we post, in one place.", "whatsapp": "Message us on WhatsApp", "whatsappMessage": "Hello, I found you on Instagram and would like to ask about a property.", "projects": "All our projects in Istanbul", "villa": "Marmara Haven, a sea-view villa", "citizenship": "Turkish citizenship through property", "videoTour": "Book a private video tour", "latestLaws": "Latest legal updates", "allLaws": "All legal updates", "latestArticles": "Latest articles", "allArticles": "All articles", "ourProjects": "Our projects"},
+  "compare": {"eyebrow": "Projects", "title": "Compare two projects", "subtitle": "Pick two projects to see the main differences side by side: location, status, price, payment plan, unit types and facilities.", "choose": "Choose project {n}", "rooms": "Bedrooms", "homes": "Units", "amenities": "Facilities", "view": "View project", "note": "Details come from the project pages. Prices vary with the floor, view and payment method; ask us for the full details of each project.", "whatsapp": "Discuss the comparison with an advisor", "inquire": "Ask about both projects", "whatsappMessage": "Hello, I am comparing {a} and {b} and would like your help to choose."},
   "laws": {
     "heroEyebrow": "Property Laws",
     "heroTitle": "Turkish Property Law Updates",
@@ -4062,6 +4065,7 @@
   },
   "seo": {
     "links": {"title": "Our links", "description": "Links from our Instagram posts: the latest legal updates, new articles, our projects in Istanbul and WhatsApp contact."},
+    "compare": {"title": "Compare two projects", "description": "Compare HADARA Real Estate projects in Istanbul side by side: location, price, payment plan, unit types and facilities."},
     "guide": {
       "title": "Buyer's Guide: Buying Property in Istanbul Step by Step",
       "description": "Buying a home in Istanbul as a foreigner: the steps before you buy, the purchase and the title deed, and life after you receive the keys, explained clearly by HADARA."
