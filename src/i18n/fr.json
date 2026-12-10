@@ -253,6 +253,21 @@
     "filterDelivered": "Achevés",
     "filterAvailable": "Lots disponibles",
     "filterVillas": "Villas",
+    "refine": {
+      "rooms": "Chambres",
+      "budget": "Budget",
+      "any": "Tous",
+      "fivePlus": "5+1 ou plus",
+      "budgets": {
+        "0-250": "Jusqu’à 250 000 $",
+        "250-500": "250 000 – 500 000 $",
+        "500-1000": "500 000 $ – 1 million $",
+        "1000+": "Plus de 1 million $"
+      },
+      "onRequest": "Peuvent aussi correspondre à votre budget : prix sur demande ou prix de tous les logements non publiés",
+      "count": "Projets : {count}",
+      "reset": "Effacer"
+    },
     "villasIntro": "Les projets qui comprennent des villas. Découvrez les photos des villas de chaque projet et les types proposés.",
     "villaCount": "{count} villas",
     "villaCountMixed": "{count} villas au sein du projet",
