@@ -54,6 +54,20 @@ test("the Yandex Maps listing link is named in the alert, not shown as an ad", a
   assert.doesNotMatch(msg, /📣 الإعلان/);
 });
 
+test("Bing Places and Apple Maps links are named in the alert, not shown as ads", async () => {
+  const { mapListing } = await import("../.test-build/_lib/groupSource.js");
+  const bing = "utm_source=bing_places · utm_medium=organic · utm_campaign=bing-places";
+  const apple = "utm_source=apple_maps · utm_medium=organic · utm_campaign=apple-maps";
+  assert.equal(mapListing(bing), "بينج للأعمال (Bing Places)");
+  assert.equal(mapListing(apple), "خرائط آبل (Apple Maps)");
+  assert.equal(mapListing("utm_source=bing_places · utm_medium=paid"), "");
+  assert.equal(mapListing("utm_source=yandex · utm_medium=organic · utm_campaign=yandex-maps"), "");
+  const msg = newVisitorMessage(view(bing), PLACE, ORIGIN);
+  assert.match(msg, /📍 جاء من: بينج للأعمال \(Bing Places\)/);
+  assert.doesNotMatch(msg, /📣 الإعلان/);
+  assert.match(newVisitorMessage(view(apple), PLACE, ORIGIN), /📍 جاء من: خرائط آبل \(Apple Maps\)/);
+});
+
 test("the Instagram bio link is named in the alert, not shown as an ad", async () => {
   const { bioLink } = await import("../.test-build/_lib/groupSource.js");
   const bio = "utm_source=ig · utm_medium=social · utm_content=link_in_bio · fbclid=PAZXh0bg";
