@@ -61,6 +61,21 @@ Work from the repository root (clone kerimalastal-source/-kinci_BYHADARA if need
      shows **all** our available projects in that district ("Our Projects in Başakşehir");
      when there are fewer than 3, `projects` fills it up with projects in nearby districts
      ("… and Around"), so list the nearest ones there.
+   - `summary` (every language, owner's approval 2026-12-09, GEO audit phase 2): 3 points
+     (2–4 allowed), each **one complete sentence of at most 170 characters** that directly
+     answers what a reader searching this topic wants to know, so it can be quoted on its own
+     (by Google or an AI assistant). Only facts from the article itself, numbers written exactly
+     as in that language's article; same points in the same order in every language; not a
+     teaser and not a copy of the title. Shown first, in an "In brief" box, before the article.
+   - `sources` (owner's approval 2026-12-09, GEO audit: articles must show where their rules
+     come from): **required** when the article states a law, fee, tax, permit, deadline or
+     procedure; optional otherwise. 1–6 items `{"title": "...", "url": "https://….gov.tr/…"}`:
+     only official government pages (mevzuat.gov.tr, resmigazete.gov.tr, gib.gov.tr,
+     tkgm.gov.tr, goc.gov.tr…), the same texts the site already relies on (start with the
+     `sources` of the matching item in `src/data/laws.ts`). The title is the text's own
+     official name in Turkish (e.g. "Tapu Kanunu (2644)"). Each source must really say what
+     the article says; never add a source you have not read. They are shown under the
+     article as "Official sources" and in its page data, so the body itself still has no links.
 6. `python3 scripts/blog/add-article.py scripts/blog/out/<slug>.json --draft` must print
    `draft ok` (fix and re-run otherwise). Look at `scripts/blog/out/<slug>.jpg` once.
 7. `node scripts/blog/build-review.mjs <drafts.json from step 2> --add scripts/blog/out/<slug>.json`
@@ -118,7 +133,7 @@ to project pages. Therefore:
   developer". A project's own developer (e.g. Lotus Yapı) may be named as such.
 - No sold-out projects (`soldOut: true`) as recommendations.
 - No remote-purchase promises: the video tour helps choose; buying happens on a visit.
-- No HTML, no links, no emoji inside the article text.
+- No HTML, no links, no emoji inside the article text (official sources go in `sources`).
 - Never commit, push, deploy or change the site from the weekly session.
 
 ## Drafts written before German (2026-11-20)

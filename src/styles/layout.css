@@ -1066,6 +1066,12 @@
   color: rgba(247, 244, 236, 0.88);
 }
 
+.page-hero__reviewed {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.9rem;
+  color: rgba(247, 244, 236, 0.78);
+}
+
 .project-hero {
   padding: 8rem 0 3.5rem;
   display: flex;

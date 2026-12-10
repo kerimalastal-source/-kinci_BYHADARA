@@ -30,9 +30,10 @@ export function splitDictionary(dict) {
     }
   }
   for (const [slug, content] of Object.entries(dict.blogData ?? {})) {
-    const { body, ...rest } = content;
+    // The article's text and its short summary load with the article page only.
+    const { body, summary, ...rest } = content;
     core.blogData[slug] = rest;
-    blog[slug] = { body };
+    blog[slug] = summary ? { body, summary } : { body };
   }
   return { core, projects, blog };
 }

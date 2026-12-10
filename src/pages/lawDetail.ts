@@ -9,6 +9,7 @@ import { renderProjectCard } from "../components/projectCard";
 import { WHATSAPP_NUMBER, WHATSAPP_ICON } from "../components/floatingButtons";
 import { initScrollReveal } from "../components/scrollReveal";
 import { renderNotFound } from "./notFound";
+import { editorLine } from "./blogDetail";
 import { draftBadge, formatDate, iso, topicBadge, updateDetails, type UpdateText } from "./laws";
 
 const BACK =
@@ -43,6 +44,7 @@ export function renderLawDetail(el: HTMLElement, id: string): void {
         </div>
         <h1>${iso(text.title)}</h1>
         <p class="page-hero__subtitle">${t("laws.decidedOn", { date: `<time datetime="${update.decided}">${formatDate(update.decided)}</time>` })}</p>
+        ${editorLine("laws.reviewedBy")}
       </div>
     </section>
 

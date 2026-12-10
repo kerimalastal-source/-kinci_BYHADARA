@@ -110,7 +110,8 @@
     "groupLinkedin": "BYHADARA Group auf LinkedIn",
     "rights": "Alle Rechte vorbehalten.",
     "privacy": "Datenschutzerklärung",
-    "cookieSettings": "Cookie-Einstellungen"
+    "cookieSettings": "Cookie-Einstellungen",
+    "editorial": "Redaktionelle Richtlinien"
   },
   "home": {
     "heroEyebrow": "Ihr Immobilienpartner in Istanbul",
@@ -560,7 +561,8 @@
       "playground": "Kinderspielplatz",
       "sportsCourt": "Sportplatz",
       "joggingTrack": "Spazier- & Joggingstrecke"
-    }
+    },
+    "updatedLabel": "Angaben aktualisiert"
   },
   "citizenship": {
     "heroEyebrow": "Leistungen für Investoren",
@@ -762,7 +764,8 @@
     "lawsEyebrow": "Aus offiziellen Regierungsquellen",
     "lawsTitle": "Aktuelle Rechtsänderungen",
     "lawsSubtitle": "Neue Entscheidungen zu Staatsbürgerschaft, Aufenthalt und Immobilienkauf durch Ausländer, jeweils mit einem Link zur offiziellen Regierungsquelle.",
-    "lawsMore": "Alle Rechtsänderungen ansehen"
+    "lawsMore": "Alle Rechtsänderungen ansehen",
+    "reviewed": "Zuletzt geprüft: {date}"
   },
   "faq": {
     "heroEyebrow": "Hilfe",
@@ -2574,7 +2577,13 @@
     "relatedDistrictTitle": "Unsere Projekte in {district}",
     "relatedDistrictNearbyTitle": "Unsere Projekte in {district} und Umgebung",
     "relatedDistrictSubtitle": "Unsere zum Verkauf verfügbaren Projekte in {district}. Unser Team sendet Ihnen gern die Details und organisiert einen Besuch oder eine Videobesichtigung.",
-    "relatedDistrictNearbySubtitle": "Unsere zum Verkauf verfügbaren Projekte in {district} und den umliegenden Bezirken. Unser Team sendet Ihnen gern die Details und organisiert einen Besuch oder eine Videobesichtigung."
+    "relatedDistrictNearbySubtitle": "Unsere zum Verkauf verfügbaren Projekte in {district} und den umliegenden Bezirken. Unser Team sendet Ihnen gern die Details und organisiert einen Besuch oder eine Videobesichtigung.",
+    "publishedOn": "Veröffentlicht am {date}",
+    "updatedOn": "Aktualisiert am {date}",
+    "sourcesTitle": "Amtliche Quellen",
+    "sourcesNote": "Die Regeln in diesem Artikel stützen sich auf diese amtlichen Texte. Regeln können sich ändern; prüfen Sie daher vor Ihrer Entscheidung die geltende Fassung.",
+    "supervisedBy": "Redaktionelle Verantwortung: {editor}, {role}",
+    "summaryTitle": "Kurz gesagt"
   },
   "links": {"title": "HADARA Real Estate", "subtitle": "Ihr Immobilienpartner in Istanbul. Alles, was wir veröffentlichen, an einem Ort.", "whatsapp": "Schreiben Sie uns auf WhatsApp", "whatsappMessage": "Guten Tag, ich habe Sie auf Instagram gefunden und möchte mich nach einer Immobilie erkundigen.", "projects": "Alle unsere Projekte in Istanbul", "villa": "Marmara Haven, Villa mit Meerblick", "citizenship": "Türkische Staatsbürgerschaft durch Immobilien", "videoTour": "Private Videobesichtigung buchen", "latestLaws": "Neueste Rechtsänderungen", "allLaws": "Alle Rechtsänderungen", "latestArticles": "Neueste Artikel", "allArticles": "Alle Artikel", "ourProjects": "Unsere Projekte"},
   "laws": {
@@ -2632,7 +2641,8 @@
       "tbmm": "Große Nationalversammlung (TBMM)",
       "nvi": "Generaldirektion für Bevölkerungs- und Staatsangehörigkeitsangelegenheiten (NVİ)",
       "tuik": "Türkisches Statistikamt (TÜİK)"
-    }
+    },
+    "reviewedBy": "Geprüft von {editor}, {role}"
   },
   "lawsData": {
     "rules": {
@@ -2769,6 +2779,25 @@
     }
   },
   "blogData": {
+    "beylikduzu-neighbourhoods": {
+      "category": "Über Istanbul",
+      "title": "Beylikdüzü Wohngegenden: Welche passt zu Ihnen?",
+      "excerpt": "Beylikdüzü Wohngegenden im Vergleich: Schulviertel, Yaşam Vadisi, Küste und Kavaklı – für wen sich jede Lage eignet und was Sie vor dem Kauf prüfen.",
+      "body": [
+        "Sobald Sie entschieden haben, dass Beylikdüzü der richtige Bezirk für Sie ist, folgt schnell eine zweite Frage: Welcher Teil davon? Beylikdüzü ist ein großer Bezirk auf der europäischen Seite Istanbuls am Marmarameer, und das Leben in einer Wohnung nahe am Meer unterscheidet sich deutlich vom Leben in einer Wohnanlage bei den Schulen oder in einer von Gärten umgebenen Siedlung weiter im Landesinneren. Unser Stadtteilführer zu Beylikdüzü gibt den Überblick. Dieser Artikel führt Sie durch die Teile des Bezirks, in denen unsere Projekte liegen, zeigt, zu welchem Alltag jeder Teil passt und welche Vor- und Nachteile Sie abwägen sollten – ausschließlich auf Grundlage der Adressen und Entfernungen, die auf unserer Website veröffentlicht sind.",
+        "## Das Privatschulviertel bei Yaşam Vadisi",
+        "Lotus Yaşam liegt im Privatschulviertel von Beylikdüzü, vor Ort Kolejler Bölgesi genannt, nahe Yaşam Vadisi, dem langen grünen Talpark des Bezirks. Laut der Projektseite sind Schulen, öffentliche Verkehrsmittel, Geschäfte und alles für den täglichen Bedarf gut erreichbar. Dieser Teil des Bezirks eignet sich für Familien, deren Tag sich um den Schulweg dreht und die eine größere Gemeinschaft schätzen: Das Projekt vereint 308 Wohnungen und 82 Ladenlokale an der Straße in 18 Blöcken rund um begrünte Innenhöfe, mit Kinderspielplatz, Sportplatz und Spazierweg. Der Nachteil ist die Zeit. Die Wohnungen reichen von 2+1 bis 4+1 mit etwa 100 bis 197 m² Bruttofläche, und die Übergabe ist laut Bauträger für Juni 2028 geplant; diese Wahl passt daher zu Käufern, die auf eine neue Wohnung warten können.",
+        "## Am Tal, wo es auf das Meer trifft",
+        "An seinem unteren Ende läuft Yaşam Vadisi zur Küste hinab, und genau dort steht CasaBlu Vadi: Das Tal ist 50 Meter entfernt, das Meer 300 Meter und der Strand 500 Meter. Dieser Teil von Beylikdüzü eignet sich für alle, die Grün und Meer zu Fuß erreichen möchten. Das Boutique-Projekt umfasst nur 71 Wohnungen von 2+1 bis 6+1 in sieben Blöcken; es befindet sich im Bau, die Übergabe ist für November 2027 geplant. Etwas weiter entfernt liegt Diamond Marin, jeweils 5 Minuten von Yaşam Vadisi und der West Istanbul Marina und 10 Minuten vom Metrobüs entfernt, mit 58 Wohnungen in zwei niedrigen Blöcken und geplanter Übergabe Ende 2027.",
+        "## Die Küste und die Marina",
+        "Wenn das Meer Teil Ihres Alltags sein soll, ist die Küstenseite des Bezirks rund um die West Istanbul Marina und die Küste von Gürpınar der naheliegende Ort für Ihre Suche. Lotus Manzara Beylikdüzü liegt in Dereağzı, nahe der Marina und der Küste von Gürpınar, und ist die Wahl für alle, die ein Haus statt einer Wohnung möchten: 16 Villen, jede ein 5+2-Haus auf drei Ebenen mit 303,40 bis 322,15 m² Bruttofläche, eigenem Garten, Terrasse mit Meerblick und überdachter Garage für zwei Autos. Das Projekt wurde 2023 fertiggestellt, und es sind noch Villen verfügbar. Der Nachteil einer kleinen Villenanlage ist ihre Größe: Bei nur 16 Häusern bestehen die gemeinsamen Einrichtungen aus einem Fitnessstudio, einer Sauna und einem Hamam.",
+        "## Kavaklı und das Zentrum von Beylikdüzü",
+        "Im Landesinneren, an der Kocatepe-Allee in Kavaklı, bietet Referans Beylikdüzü eine andere Lebensweise: eine fertiggestellte Gartenanlage mit 709 Wohnungen von 2+1 bis 5+1 auf 31.000 m² Grundstück, davon 70 % begrünt, mit Außen- und Hallenbad, Kindergarten und Sicherheitsdienst rund um die Uhr. Ihre Stärke ist die Verkehrsanbindung. Der Knotenpunkt Haramidere ist 2 km entfernt, das Einkaufszentrum Torium, die West Istanbul Marina und das Medilife Beylikdüzü Krankenhaus 4 km, und Metrobüs, E-5 und TEM sind mit dem Auto etwa 5 Minuten entfernt. Der Nachteil: Yaşam Vadisi liegt 6 km entfernt und ist eher ein Ziel für das Auto als für einen Spaziergang.",
+        "Im Zentrum von Beylikdüzü liegt Lotus Koru 2, ein fertiggestelltes Projekt mit 204 Wohnungen in 13 niedrigen Blöcken mit je 5 Etagen, mit 10.500 m² begrünter Fläche und einem 7.000 m² großen öffentlichen Park direkt davor. Es eignet sich für Käufer, die sofort einziehen möchten und eine ruhige, grüne Umgebung mit guter Anbindung an das übrige Istanbul schätzen; es sind noch Wohnungen verfügbar.",
+        "Welcher Teil Sie auch anspricht: Beginnen Sie mit Ihrem Alltag, nicht mit der Karte. Familien mit Schulkindern schauen oft zuerst auf das Schulviertel, wer täglich spazieren geht oder Rad fährt, auf das Tal, wer Meer und Platz sucht, auf die Küste und die Villen, und wer quer durch die Stadt pendelt, schätzt den schnellen Zugang zu E-5, Metrobüs und TEM. Entscheiden Sie dann zwischen einer bezugsfertigen und einer neuen Immobilie: Referans Beylikdüzü, Lotus Koru 2 und Lotus Manzara Beylikdüzü sind fertiggestellt, während Lotus Yaşam, CasaBlu Vadi und Diamond Marin noch übergeben werden; ein Übergabetermin ist ein Plan, keine Garantie. Fragen Sie nach den genauen Entfernungen von der Adresse, die Sie in Betracht ziehen, nach dem Grundriss mit Brutto- und Nettofläche und nach den monatlichen Gebühren der Anlage. Wenn eine Aufenthaltserlaubnis Teil Ihres Plans ist, muss die Adresse zudem mit den Vierteln abgeglichen werden, die für neue Aufenthaltserlaubnisse gesperrt sind; die Bedingungen entsprechen dem geltenden Recht und können sich ändern.",
+        "Wenn Sie zwischen den verschiedenen Teilen von Beylikdüzü abwägen, hilft Ihnen HADARA, Ihr Immobilienpartner in Istanbul, diese Immobilien zu vergleichen. Kontaktieren Sie uns oder buchen Sie eine private Videotour, um sie vor Ihrer Reise zu sehen, und besuchen Sie dann Istanbul, um Ihre Auswahl persönlich zu besichtigen."
+      ]
+    },
     "valuable-housing-tax-turkey": {
       "category": "Steuern & Gebühren",
       "title": "Değerli Konut Vergisi 2026: Steuer auf hochwertigen Wohnraum",
@@ -3114,6 +3143,11 @@
       "category": "Über Istanbul",
       "title": "Maltepe Istanbul: Stadtteilführer für ausländische Käufer",
       "excerpt": "Maltepe Istanbul: die asiatische Seite am Meer mit Blick auf die Prinzeninseln, die Metrolinie M4, Einkaufszentren und Parks sowie das Projekt Özak Dragos.",
+      "summary": [
+        "Maltepe liegt auf der asiatischen Seite Istanbuls zwischen Kadıköy und Kartal, am Marmarameer gegenüber den Prinzeninseln, mit einer langen, grünen Küste.",
+        "Özak Dragos liegt in Gehweite der Metro M4, direkt neben der Schnellstraße E-5 und gegenüber den Einkaufszentren Maltepe Piazza und Maltepe Park.",
+        "Özak Dragos umfasst 458 Wohnungen von 1+1 bis 3+1 in 5 Blöcken auf rund 16.000 m²; die Übergabe ist für März 2027 geplant."
+      ],
       "body": [
         "Auf Maltepe stoßen ausländische Käufer, wenn sie sich die asiatische Seite Istanbuls ansehen und einen gewachsenen Bezirk am Meer suchen, mit einer Metrolinie in der Nähe. Dieser Ratgeber erklärt, wo Maltepe liegt, wie der Bezirk angebunden ist, wie der Alltag dort aussieht und welches Projekt aus unserem Portfolio sich dort befindet – ausschließlich auf Grundlage der Angaben, die auf unserer Website veröffentlicht sind.",
         "## Wo Maltepe liegt",
@@ -3133,6 +3167,11 @@
       "category": "Über Istanbul",
       "title": "Zeytinburnu Istanbul: Stadtteilführer für Auslandskäufer",
       "excerpt": "Zeytinburnu Istanbul: die Küste an der historischen Stadtmauer, Anbindung an Marmaray, Straßenbahn und Metrobus sowie drei Projekte im Bezirk.",
+      "summary": [
+        "Zeytinburnu liegt auf der europäischen Seite Istanbuls am Marmarameer, unmittelbar an der Historischen Halbinsel, wo die historische Stadtmauer auf das Meer trifft.",
+        "Der Marmaray-Bahnhof Zeytinburnu liegt etwa 500 m von Büyükyalı entfernt, und von der Küste führen direkte Straßenverbindungen zum Eurasia-Tunnel sowie zu TEM und E-5.",
+        "Zu den Projekten zählen Büyükyalı mit 1.540 Wohnungen in 15 Blöcken, Alya City mit 778 Wohnungen in Veliefendi und Alya Konutları mit 467 Wohnungen in Merkezefendi."
+      ],
       "body": [
         "Zeytinburnu fällt, wenn Käufer nahe am historischen Herzen Istanbuls und am Meer wohnen möchten und die wichtigsten Bahn- und Straßenverbindungen der Stadt in Reichweite haben wollen. Dieser Ratgeber erklärt, wo Zeytinburnu liegt, wie der Bezirk angebunden ist, was seinen Charakter ausmacht und welche Projekte aus unserem Portfolio sich dort befinden – ausschließlich auf Grundlage der Angaben und Entfernungen, die auf unserer Website veröffentlicht sind.",
         "## Wo Zeytinburnu liegt",
@@ -3152,6 +3191,11 @@
       "category": "Über Istanbul",
       "title": "Halkalı Istanbul: Stadtteilführer für ausländische Käufer",
       "excerpt": "Halkalı Istanbul: Marmaray und die Flughafen-Metro M11, Parks und Einkaufsmöglichkeiten in der Nähe sowie Hayat Flora mit der Garantie von Emlak Konut.",
+      "summary": [
+        "Halkalı gehört zum Bezirk Küçükçekmece auf der europäischen Seite Istanbuls, und am Bahnhof Halkalı trifft Marmaray auf die Metrolinie M11 zum Flughafen Istanbul.",
+        "Mit Marmaray erreicht man von Halkalı Florya in 10, Ataköy in 19 und Üsküdar auf der asiatischen Seite in 35 Minuten; die E-5 und TEM sind 10 Autominuten entfernt.",
+        "Hayat Flora entsteht unter der Garantie von Emlak Konut GYO mit 1.382 Wohnungen in 21 Blöcken auf rund 92.440 m²; die Schlüsselübergabe ist für Februar 2029 geplant."
+      ],
       "body": [
         "Auf Halkalı stoßen ausländische Käufer oft beim Blick auf den Netzplan der Istanbuler Bahnen, denn hier treffen mehrere Linien zusammen. Dieser Ratgeber erklärt, wo Halkalı liegt, wie gut es angebunden ist, wie der Alltag in der Umgebung aussieht und welches Projekt aus unserem Portfolio sich dort befindet – ausschließlich auf Grundlage der Angaben und Entfernungen, die auf unserer Website veröffentlicht sind.",
         "## Wo Halkalı liegt",
@@ -3171,6 +3215,11 @@
       "category": "Über Istanbul",
       "title": "Göktürk Istanbul: Stadtteilführer für ausländische Käufer",
       "excerpt": "Göktürk Istanbul: ein grünes Gebiet am Belgrader Wald nahe dem Flughafen Istanbul, die Verkehrsanbindung und das Projekt Göktürk Kemer Evleri.",
+      "summary": [
+        "Göktürk ist ein Viertel von Eyüpsultan am Nordrand der europäischen Seite Istanbuls, direkt neben dem Belgrader Wald, dem Fatih-Wald und dem Naturpark Ayvat-Talsperre.",
+        "Das Gebiet ist an die Nordmarmara-Autobahn angebunden, und der Flughafen Istanbul liegt rund 15 Minuten von Göktürk Kemer Evleri entfernt.",
+        "Göktürk Kemer Evleri wird mit der Garantie von Emlak Konut verkauft, umfasst 414 Wohnungen und 81 Villen mit privatem Pool auf rund 329.321 m² und ist im Bau."
+      ],
       "body": [
         "Göktürk fällt, wenn Käufer einen grüneren, ruhigeren Teil Istanbuls suchen, ohne sich weit von der Stadt und ihrem neuen Flughafen zu entfernen. Dieser Ratgeber erklärt, wo Göktürk liegt, wie der Alltag rund um seine Wälder aussieht und welches Projekt aus unserem Portfolio sich dort befindet – ausschließlich auf Grundlage der Angaben, die auf unserer Website veröffentlicht sind.",
         "## Wo Göktürk liegt",
@@ -3245,6 +3294,11 @@
       "category": "Über Istanbul",
       "title": "Fişekhane Istanbul: historisches Kulturzentrum in Büyükyalı",
       "excerpt": "Fişekhane Istanbul: die Patronenfabrik aus dem 19. Jahrhundert in Büyükyalı, restauriert als Zentrum für Kultur, Gastronomie und Einkaufen am Meer.",
+      "summary": [
+        "Fişekhane ist eine ehemalige osmanische Patronenfabrik in Zeytinburnu, Teil einer 1843 begonnenen und 2010 geschlossenen Kaiserlichen Fabrik, heute mitten in Büyükyalı.",
+        "Die Restaurierung begann 2016, bewahrte die originalen Dachstühle aus Holz und Metall und machte aus einem Teil der 180 Meter langen Fabrik 23 zweigeschossige Lofts.",
+        "Fişekhane bietet Ausstellungen, Konzerte und Filme in zwei Theatersälen mit 417 Plätzen und sechs Kinosälen mit 671 Plätzen, dazu Restaurants und einen Biomarkt."
+      ],
       "body": [
         "Fişekhane ist ein Name, den Sie oft hören werden, sobald Sie sich Büyükyalı ansehen, das Projekt am Meer an der Küste von Kazlıçeşme in Zeytinburnu. Auf Türkisch bedeutet fişek Patrone und hane Haus, und der Name erinnert daran, was das lange Backsteingebäude einst war: eine Patronenfabrik. Dieser Ratgeber erzählt seine Geschichte und erklärt, was Fişekhane heute bietet – auf Grundlage des Buches des Bauträgers über die Restaurierung und des Projektkatalogs.",
         "## Von der osmanischen Fabrik zu Fişekhane",
@@ -3265,6 +3319,11 @@
       "category": "Über Istanbul",
       "title": "Pendik Istanbul: Stadtteilführer für ausländische Käufer",
       "excerpt": "Pendik Istanbul: wo der Bezirk auf der asiatischen Seite liegt, wie er an Metro und Flughafen angebunden ist, und das Projekt Referans Pendik.",
+      "summary": [
+        "Pendik liegt auf der asiatischen Seite Istanbuls am Marmarameer, und Referans Pendik liegt in Dolayoba mit Blick auf das Meer und die Prinzeninseln.",
+        "Von Referans Pendik sind die Metro M4 und die Autobahn E-5 50 m entfernt, der Marmaray-Bahnhof Pendik 2 km und der Flughafen Sabiha Gökçen 10 km.",
+        "Referans Pendik umfasst 686 Wohnungen von 2+1 bis 4+1, mit 40 % Anzahlung und dem Rest in 24 bis 36 Monaten; die Übergabe ist für August 2027 geplant."
+      ],
       "body": [
         "Auf Pendik stoßen ausländische Käufer, wenn sie über die europäische Seite Istanbuls hinausblicken und fragen, was die asiatische Seite zu bieten hat. Dieser Ratgeber erklärt, wo Pendik liegt, was seine Lage am Marmarameer für den Alltag bedeutet und welches Projekt aus unserem Portfolio sich dort befindet – ausschließlich auf Grundlage der Angaben und Entfernungen, die auf unserer Website veröffentlicht sind.",
         "## Wo Pendik liegt",
@@ -3303,6 +3362,11 @@
       "category": "Über Istanbul",
       "title": "Başakşehir Istanbul: Stadtteilführer für Auslandskäufer",
       "excerpt": "Başakşehir Istanbul: wo der Bezirk liegt, seine Parks und zwei Projekte dort, Vadi Panorama und Mesa Yenikent.",
+      "summary": [
+        "Başakşehir ist ein geplanter Bezirk im Norden der europäischen Seite Istanbuls, mit Anbindung an die TEM, die Nordmarmara-Autobahn und die Straße zum Flughafen.",
+        "Das Gebiet um Kayaşehir liegt zwischen dem Millet Bahçesi Kayaşehir und dem Naturpark Şamlar, nahe der Metrostation Kayaşehir Merkez (M3).",
+        "Vadi Panorama hat 268 Wohnungen und 26 Geschäfte mit der Garantie von Emlak Konut; Mesa Yenikent ist als Stadt mit rund 4.000 Wohnungen in fünf Phasen geplant."
+      ],
       "body": [
         "Başakşehir fällt oft, wenn Käufer aus dem Ausland sich die europäische Seite Istanbuls ansehen, meist zusammen mit Begriffen wie Parks, neue Viertel und geplantes Wohnen. Dieser Ratgeber erklärt, was für ein Bezirk es ist, wie der Alltag rund um seine Grünflächen aussehen kann und welche zwei Projekte aus unserem Portfolio sich dort befinden – ausschließlich auf Grundlage der Angaben und Entfernungen, die auf unserer Website veröffentlicht sind.",
         "## Wo Başakşehir liegt",
@@ -3321,6 +3385,11 @@
       "category": "Über Istanbul",
       "title": "Bakırköy Ataköy Istanbul: Stadtteilführer für Käufer",
       "excerpt": "Bakırköy Ataköy: wo der Bezirk am Meer liegt, was sich in der Nähe befindet und welches Projekt HADARA dort anbietet.",
+      "summary": [
+        "Ataköy ist eines der bekanntesten Wohngebiete von Bakırköy, einem Bezirk am Meer auf der europäischen Seite Istanbuls mit Marina, Einkaufszentren und Krankenhäusern.",
+        "Von Sea Pearl Ataköy ist die A Plus Mall 1 Minute entfernt, der Eurasia-Tunnel 5 Minuten, und die Stationen von Marmaray und Metro M9 erreicht man in 10 Minuten zu Fuß.",
+        "Sea Pearl Ataköy ist eine fertiggestellte Wohnanlage am Meer mit 631 Wohnungen von 1+1 bis 4.5+1 in vier Blöcken mit je 20 Etagen und 1,2 km Uferzone für Bewohner."
+      ],
       "body": [
         "Bakırköy und Ataköy gehören zu den Namen, auf die Käufer am häufigsten stoßen, wenn sie eine Wohnung an der Marmaraküste Istanbuls suchen. Es ist ein Bezirk am Meer auf der europäischen Seite, mit einer Marina, großen Einkaufszentren und Krankenhäusern nah beieinander. Dieser Ratgeber erklärt, wo Bakırköy und Ataköy liegen, was sie umgibt und welches Projekt aus unserem Portfolio Sie dort finden – ausschließlich auf Grundlage der Entfernungen und Angaben, die auf unserer Website veröffentlicht sind.",
         "## Wo Bakırköy und Ataköy liegen",
@@ -3340,6 +3409,11 @@
       "category": "Immobilienkauf",
       "title": "Kat İrtifakı oder Kat Mülkiyeti: zwei Arten der Tapu",
       "excerpt": "Kat İrtifakı oder Kat Mülkiyeti: Was die beiden Arten der türkischen Tapu bedeuten und was Sie vor dem Kauf auf Ihrer Tapu prüfen sollten.",
+      "summary": [
+        "Kat İrtifakı ist die Tapu, die meist während des Baus ausgestellt wird: Sie gibt einen Grundstücksanteil und das Recht auf eine bestimmte künftige Wohnung.",
+        "Kat Mülkiyeti ist die vollständige Tapu für eine einzelne Wohnung in einem fertiggestellten Gebäude, mit Anteil am Grundstück und an den Gemeinschaftsteilen.",
+        "Nach Erteilung der İskan durch die Gemeinde können die Einheiten beim Grundbuchamt in Kat Mülkiyeti umgewandelt werden; der Eigentümer bleibt derselbe."
+      ],
       "body": [
         "Wer die Tapu (das Grundbuchdokument) einer Wohnung in der Türkei liest, stößt schnell auf zwei lange türkische Begriffe: Kat İrtifakı und Kat Mülkiyeti. Sie klingen ähnlich, und Prospekte erklären sie selten, doch sie beschreiben zwei verschiedene Phasen im Leben eines Gebäudes und Ihres Eigentums. Dieser Ratgeber erklärt, was beide bedeuten, warum ein Gebäude in der Regel von der einen zur anderen Form wechselt und was Käufer auf der Tapu prüfen sollten.",
         "## Was Kat İrtifakı bedeutet",
@@ -3377,6 +3451,11 @@
       "category": "Immobilienkauf",
       "title": "İskan in der Türkei: die Nutzungsgenehmigung erklärt",
       "excerpt": "Eine verständliche Erklärung der İskan, der Nutzungsgenehmigung eines fertigen Gebäudes: warum sie wichtig ist und wie sie mit der Tapu zusammenhängt.",
+      "summary": [
+        "Die İskan ist die Nutzungsgenehmigung der Gemeinde nach einer Prüfung: Sie bestätigt, dass das fertige Gebäude den genehmigten Plänen entspricht und bewohnbar ist.",
+        "Die Baugenehmigung erlaubt den Baubeginn, die İskan kommt am Ende; ein Projekt, das noch im Bau ist, hat daher naturgemäß noch keine.",
+        "Verlangen Sie bei einer fertigen Wohnung Nutzungsgenehmigung, Tapu-Angaben, Baugenehmigung und Erdbebenzertifikate, und prüfen Sie, ob sie dasselbe Gebäude betreffen."
+      ],
       "body": [
         "Wenn Sie sich eine fertiggestellte Wohnung in Istanbul ansehen, drehen sich die ersten Fragen meist um Aussicht, Grundriss und Preis. Eine leisere Frage verdient genauso viel Aufmerksamkeit: Hat das Gebäude seine İskan? Dieser kurze Ratgeber erklärt, was die İskan ist, warum sie wichtig ist und wie Sie danach fragen, damit Sie die Unterlagen eines fertigen Projekts mit Sicherheit lesen können.",
         "## Was die İskan ist",
@@ -3414,6 +3493,11 @@
       "category": "Immobilienkauf",
       "title": "Aidat in der Türkei: was das Hausgeld abdeckt",
       "excerpt": "Wofür das monatliche Hausgeld (Aidat) in der Türkei bezahlt wird, wie der Anteil jedes Eigentümers berechnet wird und was sich 2026 geändert hat.",
+      "summary": [
+        "Das Aidat ist ein regelmäßiger Beitrag an die Gebäudeverwaltung für Personal, Versicherung, Gemeinschaftsflächen und Aufzüge; es ist keine Steuer.",
+        "Laut Wohnungseigentumsgesetz Nr. 634 werden Personalkosten gleich und andere Kosten nach dem Grundstücksanteil (Arsa Payı) verteilt, sofern nichts anderes vereinbart ist.",
+        "Das Gesetz Nr. 7579 von 2026 begrenzt den neuen vorläufigen Plan auf die amtliche jährliche Neubewertungsrate, und bei Verzug sind fünf Prozent pro Monat fällig."
+      ],
       "body": [
         "Wenn Sie in der Türkei eine Wohnung kaufen, ist der Preis nicht die einzige Zahl, nach der Sie fragen sollten. Jeder Eigentümer in einem Gebäude oder einer Wohnanlage zahlt außerdem einen regelmäßigen Beitrag für den Betrieb der gemeinschaftlichen Teile der Immobilie. In der Türkei heißt er Aidat. Er ist keine Steuer und fließt nicht an den Staat: Er wird von der Verwaltung des Gebäudes eingezogen und für das Gebäude selbst ausgegeben. Die Regeln stammen aus dem Wohnungseigentumsgesetz (Kat Mülkiyeti Kanunu, Nr. 634), das festlegt, wer wofür und in welchem Verhältnis zahlt.",
         "## Wofür Ihr monatliches Hausgeld bezahlt wird",
@@ -3435,6 +3519,11 @@
       "category": "Immobilienkauf",
       "title": "Netto oder Brutto? So misst man Wohnungen in der Türkei",
       "excerpt": "Was netto, brüt, toplam brüt und Verkaufsfläche in türkischen Inseraten bedeuten – nach den amtlichen Bauvorschriften und mit echten Beispielen.",
+      "summary": [
+        "Die Nettofläche ist die Bodenfläche zwischen den Innenwänden der Wohnung, ohne Wände, Stützen, Balkone, Terrassen, Gärten und Gemeinschaftsflächen des Gebäudes.",
+        "Die Bruttofläche schließt die Wände ein, geteilte Wände zur Hälfte, und die allgemeine Bruttofläche fügt einen Anteil an den Gemeinschaftsflächen hinzu.",
+        "Bei Lotus Şişli hat eine 1+1-Wohnung 43,41 m² netto, 57,56 m² brutto und 75,97 m² Verkaufsfläche; vergleichen Sie also netto mit netto und brutto mit brutto."
+      ],
       "body": [
         "Ein Inserat nennt 120 m², der Grundriss zeigt 98 m², und die Preisliste erwähnt noch eine andere Zahl. Für viele Käufer in Istanbul ist das der verwirrendste Teil beim Vergleichen von Wohnungen. Der Grund ist einfach: Die türkischen Vorschriften messen eine Wohnung auf mehr als eine Weise, und jede Zahl beantwortet eine andere Frage. Wenn Sie wissen, welche welche ist, können Sie Projekte fair vergleichen und genau verstehen, wofür Sie bezahlen. Dieser Ratgeber folgt den Definitionen der Bauordnung für beplante Gebiete (Planlı Alanlar İmar Yönetmeliği), dem landesweiten Regelwerk des Ministeriums für Umwelt, Urbanisierung und Klimawandel.",
         "## Nettofläche: der Raum, in dem Sie tatsächlich wohnen",
@@ -3454,6 +3543,11 @@
       "category": "Immobilienkauf",
       "title": "Emlak Konut oder TOKİ? Der Unterschied für Ausländer",
       "excerpt": "TOKİ ist die staatliche Wohnungsbaubehörde, Emlak Konut ein börsennotiertes Unternehmen. Was beide tun, wie sie verbunden sind und wo Ausländer kaufen können.",
+      "summary": [
+        "TOKİ ist die 1984 auf Grundlage von Gesetz Nr. 2985 gegründete Verwaltung für Massenwohnungsbau; ihr sozialer Wohnungsbau steht Ausländern nicht offen.",
+        "Emlak Konut GYO wird seit 2010 an der Borsa Istanbul gehandelt, TOKİ ist Hauptaktionär, und die meisten Projekte werden für private Bauträger ausgeschrieben.",
+        "Mit Emlak Konut entwickelte Projekte werden frei verkauft; Ausländer kaufen dort zu denselben Regeln und Staatsbürgerschaftsbedingungen wie bei jeder Immobilie."
+      ],
       "body": [
         "Wer sich in Istanbul nach Immobilien umsieht, begegnet bald zwei Namen: TOKİ und Emlak Konut. Sie stehen auf Werbetafeln, in Projektprospekten und in Nachrichten über neue Wohnviertel in der ganzen Türkei, und sie werden oft in einem Atemzug genannt. Viele ausländische Käufer nehmen an, es handle sich um dieselbe Organisation oder jedes mit ihnen verbundene Projekt stehe allen offen. Tatsächlich sind es zwei sehr unterschiedliche Einrichtungen mit unterschiedlichen Aufgaben, und wer den Unterschied kennt, versteht besser, welche Projekte er tatsächlich kaufen kann und was die Namen in einem Prospekt wirklich bedeuten. Dieser Ratgeber stützt sich auf die Angaben, die beide Institutionen selbst veröffentlichen, und auf das Gesetz über den Massenwohnungsbau.",
         "## TOKİ: die staatliche Wohnungsbaubehörde",
@@ -3495,6 +3589,11 @@
       "category": "Über Istanbul",
       "title": "Beylikdüzü: Stadtteilführer für Käufer aus dem Ausland",
       "excerpt": "Wo Beylikdüzü liegt, wie der Alltag am Marmarameer aussieht und welche Wohnungen und Villen HADARA im Bezirk anbietet.",
+      "summary": [
+        "Beylikdüzü liegt auf der europäischen Seite Istanbuls, im Westen an der Küste des Marmarameers, und ist über die E-5 und die Metrobüs-Linie mit der Stadt verbunden.",
+        "Nahe den Projekten liegen die West Istanbul Marina, die Küste von Gürpınar und das grüne Beylikdüzü Yaşam Vadisi; zum Einkaufen gibt es MarmaraPark und Torium.",
+        "Das Angebot reicht von Wohnungen der Neuprojekte Diamond Marin und Lotus Yaşam bis zu 16 fertiggestellten Villen mit eigenen Gärten in Lotus Manzara Beylikdüzü."
+      ],
       "body": [
         "Beylikdüzü gehört zu den Istanbuler Bezirken, von denen Käufer aus dem Ausland am häufigsten hören, und das aus gutem Grund: Er verbindet eine Küste am Marmarameer mit einem gut organisierten, modernen Wohnviertel. Dieser Ratgeber erklärt, wo der Bezirk liegt, wie der Alltag dort aussieht und welche Projekte aus unserem Portfolio Sie dort finden, und stützt sich dabei nur auf die Entfernungen und Angaben, die auf unserer Website veröffentlicht sind.",
         "## Wo Beylikdüzü liegt",
@@ -3531,6 +3630,11 @@
       "category": "Immobilienkauf",
       "title": "Brutto- und Nettofläche: Was 2+1 in der Türkei bedeutet",
       "excerpt": "So lesen Sie Brutto- (brüt) und Nettoflächen und den Grundrisscode 2+1 – mit echten Beispielen aus den Projekten von HADARA.",
+      "summary": [
+        "Die Bruttofläche (Brüt) misst die Wohnung samt Wänden und meist einem Anteil an den Gemeinschaftsteilen, die Nettofläche ist die nutzbare Fläche innen.",
+        "In türkischen Inseraten bedeutet 2+1 zwei Schlafzimmer und ein Wohnzimmer (Salon), wobei Küche und Bäder gesondert gezählt werden.",
+        "Der Code sagt nichts über die Größe aus: Vergleichen Sie brutto mit brutto und netto mit netto, und fragen Sie, auf welcher Fläche der Preis beruht."
+      ],
       "body": [
         "Öffnen Sie ein beliebiges Immobilieninserat in Istanbul, und Sie stoßen schnell auf zwei Wörter, die viele Erstkäufer verwirren: brutto und netto. Kommt ein Code wie 2+1 hinzu, kann ein Prospekt wie ein Rätsel wirken. Dieser Ratgeber erklärt, was diese Begriffe bedeuten und wie Sie sie beim Vergleich von Wohnungen nutzen, damit die Zahlen auf dem Papier klar sind, bevor Sie überhaupt ein Verkaufsbüro betreten.",
         "## Brutto und netto: Was ist der Unterschied?",
@@ -4187,6 +4291,10 @@
       "homeOffices": "{name}: Home-Offices & Wohnungen in {district}, {city}",
       "apartmentsShops": "{name}: Wohnungen & Ladenlokale in {district}, {city}",
       "completed": "{name}: Fertiggestelltes Projekt in {district}, {city}"
+    },
+    "editorial": {
+      "title": "Redaktionelle Richtlinien: So prüfen wir unsere Inhalte",
+      "description": "Woher die Informationen von HADARA Real Estate stammen, wer sie verantwortet und wie Artikel, Rechtsneuigkeiten und Projektseiten geprüft werden."
     }
   },
   "chat": {
@@ -5319,7 +5427,8 @@
       "property-request": "Immobilienanfrage",
       "engineering-architecture": "Planung & Ingenieurwesen",
       "privacy": "Datenschutzerklärung",
-      "buyers-guide": "Käuferratgeber"
+      "buyers-guide": "Käuferratgeber",
+      "editorial-policy": "Redaktionelle Richtlinien"
     }
   },
   "adminCustomers": {
@@ -5760,5 +5869,82 @@
       "sentTitle": "Vielen Dank, wir haben Ihre Anfrage erhalten.",
       "sentText": "Sie wird vom zuständigen Team geprüft, und wir melden uns mit einem Anruf oder der benötigten Information bei Ihnen. Eine Bestätigungs-E-Mail ist unterwegs."
     }
+  },
+  "editorial": {
+    "heroEyebrow": "Redaktionelle Richtlinien",
+    "heroTitle": "Wie wir unsere Inhalte schreiben und prüfen",
+    "heroSubtitle": "Woher unsere Informationen stammen, wer sie verantwortet und wie wir Artikel, Rechtsneuigkeiten und Projektseiten korrekt und aktuell halten.",
+    "updated": "Zuletzt aktualisiert: {date}",
+    "tocTitle": "Auf dieser Seite",
+    "editorRole": "Immobilienberater",
+    "editorCardLabel": "Redaktionelle Verantwortung",
+    "editorCardText": "Legt die redaktionellen Regeln auf dieser Seite fest und prüft jede Rechtsneuigkeit vor der Veröffentlichung.",
+    "sections": [
+      {
+        "title": "Wer für unsere Inhalte verantwortlich ist",
+        "paragraphs": [
+          "Die Artikel, Ratgeber und Rechtsneuigkeiten auf dieser Website werden unter der redaktionellen Verantwortung von {editor} veröffentlicht, Immobilienberater bei HADARA Real Estate.",
+          "Er legt die auf dieser Seite beschriebenen redaktionellen Regeln fest, und jede Rechtsneuigkeit wird von ihm geprüft, bevor sie auf unserer Seite „Immobiliengesetze“ erscheint."
+        ],
+        "items": []
+      },
+      {
+        "title": "Woher unsere Informationen stammen",
+        "paragraphs": [
+          "Wir stützen uns ausschließlich auf überprüfbare Quellen:"
+        ],
+        "items": [
+          "Gesetze, Gebühren, Steuern, Genehmigungen und Verfahren: amtliche Texte des Staates, etwa das Amtsblatt (Resmî Gazete), das Rechtsportal mevzuat.gov.tr, die Steuerverwaltung, das Grundbuch- und Katasteramt und die Präsidentschaft für Migrationsmanagement.",
+          "Angaben zu Projekten: die Kataloge, Preislisten und Grundrisse, die der Bauträger des jeweiligen Projekts veröffentlicht, sowie die Informationen, die er uns bestätigt.",
+          "Unsere eigenen Unterlagen zu den Projekten auf dieser Website, etwa zu verfügbaren Einheiten und Zahlungsplänen."
+        ],
+        "after": "Wir veröffentlichen keine Zahl, keinen Preis, keine Gebühr und kein Datum, das wir nicht auf eine dieser Quellen zurückführen können."
+      },
+      {
+        "title": "Wie Artikel geschrieben und geprüft werden",
+        "paragraphs": [
+          "Wir verfassen unsere Artikel nach schriftlich festgelegten redaktionellen Regeln. Jeder Artikel wird vor der Veröffentlichung mit den Daten der Website und den amtlichen Quellen abgeglichen."
+        ],
+        "items": [
+          "Jede Zahl in einem Artikel stammt aus den Daten der Website oder aus einem amtlichen Text.",
+          "Ein Artikel, der ein Gesetz, eine Gebühr, eine Steuer, eine Genehmigung oder ein Verfahren erklärt, nennt am Ende seine amtlichen Quellen.",
+          "Regeln werden so beschrieben, wie sie nach geltendem Recht bestehen, mit dem Hinweis, dass sie sich ändern können.",
+          "Ein Artikel, der einen bestehenden Artikel wiederholt oder mit ihm zum selben Thema konkurriert, wird nicht veröffentlicht."
+        ]
+      },
+      {
+        "title": "Daten und Aktualisierungen",
+        "paragraphs": [
+          "Jede Seite zeigt, wann ihre Informationen veröffentlicht oder zuletzt geprüft wurden:"
+        ],
+        "items": [
+          "Artikel zeigen ihr Veröffentlichungsdatum und, wenn sie überarbeitet wurden, ihre letzte Aktualisierung.",
+          "Jede Rechtsneuigkeit zeigt das Datum des Beschlusses und das Datum, an dem sie zuletzt mit ihrer amtlichen Quelle abgeglichen wurde.",
+          "Jede Projektseite zeigt, wann ihre Informationen zuletzt aktualisiert wurden, und die Seite zur Staatsbürgerschaft zeigt, wann ihre Regeln zuletzt überprüft wurden."
+        ],
+        "after": "Wenn sich ein Gesetz oder die Angaben zu einem Projekt ändern, aktualisieren wir die betroffenen Seiten."
+      },
+      {
+        "title": "Unser Verhältnis zu den Projekten",
+        "paragraphs": [
+          "HADARA Real Estate ist ein Partner für Immobilienentwicklung und -vermarktung. Die Marmara Haven Villa haben wir selbst entwickelt; die übrigen Projekte auf dieser Website werden von anderen Unternehmen entwickelt, und HADARA ist ihr Vermarktungspartner. Auf jeder Projektseite ist der jeweilige Bauträger genannt."
+        ],
+        "items": []
+      },
+      {
+        "title": "Allgemeine Informationen, keine Beratung",
+        "paragraphs": [
+          "Unsere Inhalte sind allgemeine Informationen und keine Rechts-, Steuer- oder Finanzberatung. Bevor Sie eine Entscheidung treffen, klären Sie die für Sie geltenden Bedingungen bei der zuständigen Behörde oder einer zugelassenen Fachperson."
+        ],
+        "items": []
+      },
+      {
+        "title": "Korrekturen",
+        "paragraphs": [
+          "Wenn Sie einen Fehler finden, schreiben Sie an info@byhadara.com oder per WhatsApp an +90 532 139 25 23. Wir prüfen jede Meldung anhand ihrer Quelle und korrigieren die Seite."
+        ],
+        "items": []
+      }
+    ]
   }
 }

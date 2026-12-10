@@ -1,15 +1,66 @@
-import { t, tRaw, link, placeName } from "../i18n";
+import { t, tRaw, link, placeName, getLocale } from "../i18n";
 import { getBlogPostBySlug, getSortedBlogPosts, type BlogPost } from "../data/blog";
 import { getProjectBySlug, getSortedProjects, type Project } from "../data/projects";
 import { renderProjectCard } from "../components/projectCard";
 import { renderNotFound } from "./notFound";
 import { photoAttrs, heroBackground } from "../utils/responsiveImage";
+import { formatDate } from "./laws";
+import { isOfficialUrl } from "../data/laws";
+import { EDITOR_NAME, EDITORIAL_PATH } from "../data/editorial";
+
+const EXTERNAL = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
+
+// Published date, and the last rewrite when there is one; the same dates as the page data (datePublished/dateModified).
+function articleDates(post: BlogPost): string {
+  const time = (day: string) => `<time datetime="${day}">${formatDate(day)}</time>`;
+  const updated = post.updated && post.updated !== post.published ? post.updated : "";
+  return `<p class="blog-detail__dates">${t("blog.publishedOn", { date: time(post.published) })}${
+    updated ? `<span aria-hidden="true"> · </span>${t("blog.updatedOn", { date: time(updated) })}` : ""
+  }</p>`;
+}
+
+// Who supervises the content, linked to the editorial policy.
+export function editorLine(key: "blog.supervisedBy" | "laws.reviewedBy"): string {
+  const editor = `<a href="${link(EDITORIAL_PATH)}">${EDITOR_NAME[getLocale()]}</a>`;
+  return `<p class="editor-line">${t(key, { editor, role: t("editorial.editorRole") })}</p>`;
+}
+
+// The article's answer in a few sentences, before the full text.
+function articleSummary(summary: string[] | undefined): string {
+  if (!summary?.length) return "";
+  return `
+        <aside class="blog-summary" aria-labelledby="blog-summary-title">
+          <h2 id="blog-summary-title" class="blog-summary__title">${t("blog.summaryTitle")}</h2>
+          <ul class="blog-summary__list">${summary.map((s) => `<li>${s}</li>`).join("")}</ul>
+        </aside>`;
+}
+
+// The official texts behind the article's rules (government pages only).
+function articleSources(post: BlogPost): string {
+  const sources = (post.sources ?? []).filter((s) => isOfficialUrl(s.url));
+  if (!sources.length) return "";
+  return `
+        <aside class="blog-sources" aria-labelledby="blog-sources-title">
+          <h2 id="blog-sources-title" class="blog-sources__title">${t("blog.sourcesTitle")}</h2>
+          <ul class="blog-sources__list">
+            ${sources
+              .map(
+                (s) =>
+                  `<li><a href="${s.url}" target="_blank" rel="noopener"><bdi>${s.title}</bdi>${EXTERNAL}</a><span class="blog-sources__host" dir="ltr">${new URL(s.url).hostname.replace(/^www\./, "")}</span></li>`
+              )
+              .join("")}
+          </ul>
+          <p class="blog-sources__note">${t("blog.sourcesNote")}</p>
+        </aside>`;
+}
 
 interface BlogArticleContent {
   category: string;
   title: string;
   excerpt: string;
   body: string[];
+  /** 2-4 one-sentence answers shown first, in a box, so readers (and AI search) get the answer up front. */
+  summary?: string[];
 }
 
 // A body entry starting with "## " is a subheading; everything else is a paragraph.
@@ -93,14 +144,18 @@ export function renderBlogDetail(el: HTMLElement, slug: string): void {
         <span class="badge badge--ongoing">${content.category}</span>
         <h1>${content.title}</h1>
         <p class="project-hero__tagline">${content.excerpt}</p>
+        ${articleDates(post)}
+        ${editorLine("blog.supervisedBy")}
       </div>
     </section>
 
     <section class="section blog-detail">
       <div class="container narrow">
+        ${articleSummary(content.summary)}
         <div class="blog-detail__article">
           ${content.body.map(articleBlock).join("")}
         </div>
+        ${articleSources(post)}
       </div>
     </section>
 

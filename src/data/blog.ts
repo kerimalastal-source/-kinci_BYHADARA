@@ -13,6 +13,9 @@ export interface BlogPost {
    *  of the article then shows all our available projects in that district; when there are fewer than 3,
    *  it adds the `relatedProjects` around it. */
   district?: string;
+  /** Official texts the article's rules come from (government .gov.tr pages only), shown under the article
+   *  as "Official sources" and listed as `citation` in its page data. The title is the text's own name. */
+  sources?: { title: string; url: string }[];
   coverImage: {
     src: string;
     width: number;
@@ -21,6 +24,13 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "beylikduzu-neighbourhoods",
+    priority: -42,
+    published: "2026-12-09",
+    district: "Beylikdüzü",
+    coverImage: { src: "/images/blog/beylikduzu-neighbourhoods.jpg", width: 1536, height: 1024 }
+  },
   {
     slug: "valuable-housing-tax-turkey",
     priority: -41,
@@ -118,7 +128,11 @@ export const blogPosts: BlogPost[] = [
     slug: "investor-residence-permit-turkey",
     priority: -28,
     published: "2026-11-20",
+    updated: "2026-12-09",
     relatedProjects: ["beylikduzu-living", "hayat-flora", "dragos"],
+    sources: [
+      { title: "Cumhurbaşkanı Kararı (Karar Sayısı: 11994), Resmî Gazete 18.11.2026, sayı 33434", url: "https://www.resmigazete.gov.tr/eskiler/2026/11/20261118-3.pdf" }
+    ],
     coverImage: { src: "/images/blog/investor-residence-permit-turkey.jpg", width: 1536, height: 1024 }
   },
   {
@@ -153,6 +167,7 @@ export const blogPosts: BlogPost[] = [
     slug: "maltepe-district-guide",
     priority: -23,
     published: "2026-11-11",
+    updated: "2026-12-09",
     relatedProjects: ["dragos", "referans-pendik", "referans-besiktas"],
     district: "Maltepe",
     coverImage: { src: "/images/blog/maltepe-district-guide.jpg", width: 1536, height: 1024 }
@@ -161,6 +176,7 @@ export const blogPosts: BlogPost[] = [
     slug: "zeytinburnu-district-guide",
     priority: -22,
     published: "2026-11-11",
+    updated: "2026-12-09",
     relatedProjects: ["buyukyali", "alya-city-veliefendi", "alya-konutlari-merkezefendi"],
     district: "Zeytinburnu",
     coverImage: { src: "/images/blog/zeytinburnu-district-guide.jpg", width: 1185, height: 790 }
@@ -169,6 +185,7 @@ export const blogPosts: BlogPost[] = [
     slug: "halkali-district-guide",
     priority: -21,
     published: "2026-11-11",
+    updated: "2026-12-09",
     relatedProjects: ["hayat-flora", "vadi-panorama", "sea-pearl-atakoy"],
     district: "Küçükçekmece",
     coverImage: { src: "/images/blog/halkali-district-guide.jpg", width: 1536, height: 1024 }
@@ -177,6 +194,7 @@ export const blogPosts: BlogPost[] = [
     slug: "gokturk-district-guide",
     priority: -20,
     published: "2026-11-11",
+    updated: "2026-12-09",
     relatedProjects: ["gokturk-kemer-evleri", "vadi-panorama", "hayat-flora"],
     district: "Eyüpsultan",
     coverImage: { src: "/images/blog/gokturk-district-guide.jpg", width: 1185, height: 790 }
@@ -206,6 +224,7 @@ export const blogPosts: BlogPost[] = [
     slug: "fisekhane-buyukyali",
     priority: -16,
     published: "2026-11-10",
+    updated: "2026-12-09",
     relatedProjects: ["buyukyali", "sea-pearl-atakoy", "alya-konutlari-merkezefendi"],
     coverImage: { src: "/images/blog/fisekhane-buyukyali.jpg", width: 1080, height: 720 }
   },
@@ -213,7 +232,7 @@ export const blogPosts: BlogPost[] = [
     slug: "pendik-district-guide",
     priority: -15,
     published: "2026-11-09",
-    updated: "2026-11-12",
+    updated: "2026-12-09",
     relatedProjects: ["referans-pendik", "dragos", "referans-besiktas"],
     district: "Pendik",
     coverImage: { src: "/images/blog/pendik-district-guide.jpg", width: 1536, height: 1024 }
@@ -230,6 +249,7 @@ export const blogPosts: BlogPost[] = [
     slug: "basaksehir-district-guide",
     priority: -13,
     published: "2026-11-02",
+    updated: "2026-12-09",
     relatedProjects: ["vadi-panorama", "mesa-yenikent", "hayat-flora"],
     district: "Başakşehir",
     coverImage: { src: "/images/blog/basaksehir-district-guide.jpg", width: 1425, height: 950 }
@@ -238,6 +258,7 @@ export const blogPosts: BlogPost[] = [
     slug: "bakirkoy-atakoy-district-guide",
     priority: -12,
     published: "2026-10-30",
+    updated: "2026-12-09",
     relatedProjects: ["sea-pearl-atakoy", "buyukyali", "alya-konutlari-merkezefendi"],
     district: "Bakırköy",
     coverImage: { src: "/images/blog/bakirkoy-atakoy-district-guide.jpg", width: 1536, height: 1024 }
@@ -246,7 +267,11 @@ export const blogPosts: BlogPost[] = [
     slug: "kat-irtifaki-vs-kat-mulkiyeti",
     priority: -11,
     published: "2026-10-26",
+    updated: "2026-12-09",
     relatedProjects: ["casablu-vadi", "marmara-haven-villa", "lotus-yali"],
+    sources: [
+      { title: "Kat Mülkiyeti Kanunu (Kanun Numarası: 634)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.634.pdf" },
+    ],
     coverImage: { src: "/images/blog/kat-irtifaki-vs-kat-mulkiyeti.jpg", width: 1282, height: 855 }
   },
   {
@@ -261,7 +286,12 @@ export const blogPosts: BlogPost[] = [
     slug: "iskan-occupancy-permit",
     priority: -9,
     published: "2026-10-19",
+    updated: "2026-12-09",
     relatedProjects: ["cadde-ispartakule", "lotus-yali", "marmara-haven-villa"],
+    sources: [
+      { title: "İmar Kanunu (Kanun Numarası: 3194)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.3194.pdf" },
+      { title: "Planlı Alanlar İmar Yönetmeliği", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23722&MevzuatTur=7&MevzuatTertip=5" },
+    ],
     coverImage: { src: "/images/blog/iskan-occupancy-permit.jpg", width: 1536, height: 1024 }
   },
   {
@@ -276,21 +306,34 @@ export const blogPosts: BlogPost[] = [
     slug: "monthly-fees-aidat",
     priority: -7,
     published: "2026-10-13",
+    updated: "2026-12-09",
     relatedProjects: ["beylikduzu-living", "sea-pearl-atakoy", "lotus-yali"],
+    sources: [
+      { title: "Kat Mülkiyeti Kanunu (Kanun Numarası: 634)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.634.pdf" },
+      { title: "7579 sayılı Kanun, Resmî Gazete 22.05.2026", url: "https://www.resmigazete.gov.tr/eskiler/2026/05/20260522-1.htm" },
+    ],
     coverImage: { src: "/images/blog/monthly-fees-aidat.jpg", width: 1536, height: 1024 }
   },
   {
     slug: "net-vs-brut-area-turkey",
     priority: -6,
     published: "2026-10-13",
+    updated: "2026-12-09",
     relatedProjects: ["lotus-sisli", "cadde-ispartakule", "diamond-marin"],
+    sources: [
+      { title: "Planlı Alanlar İmar Yönetmeliği", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23722&MevzuatTur=7&MevzuatTertip=5" },
+    ],
     coverImage: { src: "/images/blog/net-vs-brut-area-turkey.jpg", width: 1536, height: 1024 }
   },
   {
     slug: "emlak-konut-vs-toki",
     priority: -5,
     published: "2026-10-13",
+    updated: "2026-12-09",
     relatedProjects: ["buyukyali", "sea-pearl-atakoy", "beylikduzu-living"],
+    sources: [
+      { title: "Toplu Konut Kanunu (Kanun Numarası: 2985)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2985.pdf" },
+    ],
     coverImage: { src: "/images/blog/emlak-konut-vs-toki.jpg", width: 1125, height: 750 }
   },
   {
@@ -304,6 +347,7 @@ export const blogPosts: BlogPost[] = [
     slug: "beylikduzu-district-guide",
     priority: -3,
     published: "2026-10-09",
+    updated: "2026-12-09",
     relatedProjects: ["diamond-marin", "beylikduzu-living", "lotus-manzara-beylikduzu"],
     district: "Beylikdüzü",
     coverImage: { src: "/images/blog/beylikduzu-district-guide.jpg", width: 1006, height: 671 }
@@ -319,7 +363,11 @@ export const blogPosts: BlogPost[] = [
     slug: "gross-vs-net-area",
     priority: -1,
     published: "2026-10-01",
+    updated: "2026-12-09",
     relatedProjects: ["beylikduzu-living", "lotus-sisli", "cadde-ispartakule"],
+    sources: [
+      { title: "Planlı Alanlar İmar Yönetmeliği", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23722&MevzuatTur=7&MevzuatTertip=5" },
+    ],
     coverImage: { src: "/images/blog/gross-vs-net-area.jpg", width: 1536, height: 1024 }
   },
   {

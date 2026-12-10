@@ -14,6 +14,7 @@ import { renderVideoTourInvite, videoTourHref, VIDEO_TOUR_ICON } from "../compon
 import { renderProjectQuickForm, initProjectQuickForm } from "../components/projectQuickForm";
 import { renderCatalogOffer, initCatalogOffer } from "../components/catalogRequest";
 import { renderNotFound } from "./notFound";
+import { formatDate } from "./laws";
 import { photoAttrs, photoSrcset, heroBackground } from "../utils/responsiveImage";
 import { priceHtml } from "../utils/price";
 import { reportAction } from "../utils/visitorTracker";
@@ -812,6 +813,10 @@ export function renderProjectDetail(el: HTMLElement, slug: string): void {
               </div>`
                   : ""
               }
+              <div>
+                <dt>${t("projectDetail.updatedLabel")}</dt>
+                <dd><time datetime="${project.updated}">${formatDate(project.updated)}</time></dd>
+              </div>
             </dl>
           </div>
 
