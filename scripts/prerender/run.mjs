@@ -19,6 +19,9 @@ const root = resolve(here, "../..");
 const dist = resolve(root, "dist");
 const tmp = resolve(root, ".prerender");
 const HIDE = "<style>[data-prerendered]{visibility:hidden}</style>";
+/** Runs as the page is parsed, before the app: folds the header on the same widths as header.ts (COMPACT_QUERY). */
+const FOLD_HEADER =
+  '<script>(function(h){if(h&&matchMedia("(max-width: 1179px)").matches)h.classList.add("site-header--compact")})(document.getElementById("site-header"))</script>';
 
 /** The page's hero photo (heroBackground in utils/responsiveImage) is a CSS background the browser only
  *  finds after the stylesheet: preload it, the phone copy and the full photo on the same 900px split as layout.css. */
@@ -87,7 +90,15 @@ for (const route of app.indexableRoutes()) {
     const main = container.querySelector("#main-content");
     if (!shell || !main || main.textContent.trim().length < 200) empty.push(path);
     shell.setAttribute("data-prerendered", "");
-    const markup = container.innerHTML.trim();
+    // Project pages (the ad landing pages) show this copy at once instead of waiting for the app:
+    // their text and hero paint seconds earlier on a slow phone. The app then draws the same page
+    // over it. Only the header needs a nudge first: on narrow screens the app folds it into the menu.
+    const visible = route.name === "project";
+    let markup = container.innerHTML.trim();
+    if (visible) {
+      shell.removeAttribute("data-prerendered");
+      markup = container.innerHTML.trim().replace(/(<header id="site-header"[^>]*>[\s\S]*?<\/header>)/, `$1${FOLD_HEADER}`);
+    }
 
     const file = resolve(dist, path === "/" ? "index.html" : `${path.slice(1)}/index.html`);
     if (!existsSync(file)) throw new Error(`prerender: missing ${file}`);
@@ -95,7 +106,7 @@ for (const route of app.indexableRoutes()) {
     if (!html.includes('<div id="app"></div>')) throw new Error(`prerender: no empty #app in ${file}`);
     writeFileSync(
       file,
-      html.replace("</head>", `${heroPreload(markup)}  ${HIDE}\n  </head>`).replace('<div id="app"></div>', () => `<div id="app">${markup}</div>`)
+      html.replace("</head>", `${heroPreload(markup)}  ${visible ? "" : HIDE}\n  </head>`).replace('<div id="app"></div>', () => `<div id="app">${markup}</div>`)
     );
     count++;
   }
