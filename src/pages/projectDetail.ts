@@ -823,6 +823,7 @@ export function renderProjectDetail(el: HTMLElement, slug: string): void {
           </div>
 
           ${ctaCard(project.landing ? " cta-card--aside" : "")}
+          ${project.soldOut ? "" : `<a class="compare-link" href="${link("/compare")}?projects=${project.slug}">${t("projectDetail.compareLink")}</a>`}
         </aside>
       </div>
     </section>

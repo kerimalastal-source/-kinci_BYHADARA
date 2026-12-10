@@ -78,7 +78,8 @@ function showToast(saved: boolean): void {
   toast.innerHTML = `
     <span class="fav-toast__icon${saved ? " is-on" : ""}">${HEART_ICON}</span>
     <span class="fav-toast__text">${t(saved ? "favorites.saved" : "favorites.removed")}</span>
-    ${count ? `<a class="fav-toast__link" href="${favoritesHref()}">${t("favorites.enquire", { count })}</a>` : ""}`;
+    ${count ? `<a class="fav-toast__link" href="${favoritesHref()}">${t("favorites.enquire", { count })}</a>` : ""}
+    ${count >= 2 ? `<a class="fav-toast__link fav-toast__link--quiet" href="${link("/compare")}?projects=${getFavorites().slice(-2).join(",")}">${t("favorites.compare")}</a>` : ""}`;
   document.body.append(toast);
   requestAnimationFrame(() => toast.classList.add("is-visible"));
   window.clearTimeout(toastTimer);
