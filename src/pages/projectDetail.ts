@@ -13,6 +13,7 @@ import { renderProjectMap, initProjectMap } from "../components/projectMap";
 import { renderVideoTourInvite, videoTourHref, VIDEO_TOUR_ICON } from "../components/videoTourInvite";
 import { renderProjectQuickForm, initProjectQuickForm } from "../components/projectQuickForm";
 import { renderCatalogOffer, initCatalogOffer } from "../components/catalogRequest";
+import { renderPlanCalculator, initPlanCalculator } from "../components/planCalculator";
 import { renderNotFound } from "./notFound";
 import { formatDate } from "./laws";
 import { photoAttrs, photoSrcset, heroBackground } from "../utils/responsiveImage";
@@ -738,6 +739,7 @@ export function renderProjectDetail(el: HTMLElement, slug: string): void {
           ${renderVerified(project, content.name, content.verified)}
 
           ${renderResidences(project)}
+          ${renderPlanCalculator(project, residenceTitle)}
           ${renderFloorPlan(project, content.floorPlan)}
           ${renderAmenities(project)}
           ${renderLocation(project, content.name, content.nearby)}
@@ -821,6 +823,7 @@ export function renderProjectDetail(el: HTMLElement, slug: string): void {
           </div>
 
           ${ctaCard(project.landing ? " cta-card--aside" : "")}
+          ${project.soldOut ? "" : `<a class="compare-link" href="${link("/compare")}?projects=${project.slug}">${t("projectDetail.compareLink")}</a>`}
         </aside>
       </div>
     </section>
@@ -859,6 +862,7 @@ export function renderProjectDetail(el: HTMLElement, slug: string): void {
   initReadMore(el);
   initProjectQuickForm(el, project, content.name);
   initCatalogOffer(el, project, content.name);
+  initPlanCalculator(el, project, content.name);
   initProjectBar(el, project.slug);
 
   el.querySelectorAll<HTMLButtonElement>("#project-photo-strip .photo-strip__item").forEach((btn) => {

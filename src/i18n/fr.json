@@ -55,6 +55,7 @@
     "saved": "Ajouté à votre liste",
     "removed": "Retiré de votre liste",
     "enquire": "Demander des infos ({count})",
+    "compare": "Comparer",
     "header": "Vos projets enregistrés ({count})"
   },
   "common": {
@@ -253,6 +254,21 @@
     "filterDelivered": "Achevés",
     "filterAvailable": "Lots disponibles",
     "filterVillas": "Villas",
+    "refine": {
+      "rooms": "Chambres",
+      "budget": "Budget",
+      "any": "Tous",
+      "fivePlus": "5+1 ou plus",
+      "budgets": {
+        "0-250": "Jusqu’à 250 000 $",
+        "250-500": "250 000 – 500 000 $",
+        "500-1000": "500 000 $ – 1 million $",
+        "1000+": "Plus de 1 million $"
+      },
+      "onRequest": "Peuvent aussi correspondre à votre budget : prix sur demande ou prix de tous les logements non publiés",
+      "count": "Projets : {count}",
+      "reset": "Effacer"
+    },
     "villasIntro": "Les projets qui comprennent des villas. Découvrez les photos des villas de chaque projet et les types proposés.",
     "villaCount": "{count} villas",
     "villaCountMixed": "{count} villas au sein du projet",
@@ -394,6 +410,24 @@
     "developerLabel": "Promoteur",
     "paymentPlanLabel": "Plan de paiement",
     "paymentPlanValue": "{down} d'acompte, le solde sur {months} mois",
+    "compareLink": "Comparer avec un autre projet",
+    "calc": {
+      "title": "Calculez votre plan de paiement",
+      "intro": "Choisissez un type de logement ou saisissez le prix envisagé pour voir l’apport ({down}) et une mensualité approximative.",
+      "unitLabel": "Type de logement",
+      "priceLabel": "Prix du logement en dollars US",
+      "pricePlaceholder": "Saisissez un prix",
+      "fromHint": "Le prix proposé est le prix de départ de ce type de logement. Vous pouvez le modifier.",
+      "monthsLabel": "Durée de paiement en mois",
+      "monthlyLabel": "Mensualité approximative",
+      "monthsText": "sur {months} mois",
+      "downLabel": "Apport ({down})",
+      "balanceLabel": "Solde restant",
+      "whatsapp": "Envoyer cette estimation à un conseiller",
+      "whatsappMessage": "Bonjour, je souhaite les détails du plan de paiement pour {name} : prix approximatif {price}, apport {down} et le solde sur {months} mois (environ {monthly} par mois).",
+      "whatsappEmpty": "Bonjour, je souhaite les prix et le plan de paiement pour {name}.",
+      "note": "Il s’agit d’une estimation qui répartit le solde à parts égales sur les mois. L’échéancier et le prix final sont fixés par le promoteur et le contrat de vente, le prix varie selon l’étage et la vue, et les frais de titre de propriété et autres frais ne sont pas inclus."
+    },
     "priceLabel": "Prix",
     "priceOnRequest": "Sur demande",
     "priceFrom": "À partir de {price}",
@@ -2430,6 +2464,7 @@
     "summaryTitle": "En bref"
   },
   "links": {"title": "HADARA Real Estate", "subtitle": "Votre partenaire immobilier à Istanbul. Tout ce que nous publions, au même endroit.", "whatsapp": "Écrivez-nous sur WhatsApp", "whatsappMessage": "Bonjour, je vous ai trouvés sur Instagram et j'aimerais me renseigner sur un bien.", "projects": "Tous nos projets à Istanbul", "villa": "Marmara Haven, villa avec vue sur la mer", "citizenship": "La citoyenneté turque par l'immobilier", "videoTour": "Réserver une visite privée en vidéo", "latestLaws": "Dernières actualités juridiques", "allLaws": "Toutes les actualités juridiques", "latestArticles": "Derniers articles", "allArticles": "Tous les articles", "ourProjects": "Nos projets"},
+  "compare": {"eyebrow": "Projets", "title": "Comparer deux projets", "subtitle": "Choisissez deux projets pour voir les principales différences côte à côte : emplacement, état, prix, plan de paiement, types de logements et équipements.", "choose": "Choisir le projet {n}", "rooms": "Chambres", "homes": "Logements", "amenities": "Équipements", "view": "Voir le projet", "note": "Les informations viennent des pages des projets. Les prix varient selon l’étage, la vue et le mode de paiement ; demandez-nous les détails complets de chaque projet.", "whatsapp": "Discuter de la comparaison avec un conseiller", "inquire": "Se renseigner sur les deux projets", "whatsappMessage": "Bonjour, je compare {a} et {b} et j’aimerais votre aide pour choisir."},
   "laws": {
     "heroEyebrow": "Lois immobilières",
     "heroTitle": "Actualité du droit immobilier en Turquie",
@@ -4032,6 +4067,7 @@
   },
   "seo": {
     "links": {"title": "Nos liens", "description": "Les liens de nos publications Instagram : actualités juridiques, nouveaux articles, nos projets à Istanbul et contact WhatsApp."},
+    "compare": {"title": "Comparer deux projets", "description": "Comparez côte à côte les projets de HADARA Real Estate à Istanbul : emplacement, prix, plan de paiement, logements et équipements."},
     "guide": {
       "title": "Guide de l'acheteur : acheter un bien à Istanbul étape par étape",
       "description": "Acheter à Istanbul en tant qu'étranger : avant l'achat, l'achat et le titre de propriété, puis l'après-remise des clés, expliqués clairement par HADARA."
@@ -5241,6 +5277,8 @@
       "byhadara": "Site du groupe (BYHADARA Group)",
       "googleBusiness": "Fiche Google Business (Maps)",
       "yandexMaps": "Yandex Maps",
+      "bingPlaces": "Bing Places",
+      "appleMaps": "Apple Plans (Apple Maps)",
       "ownerPersonal": "Instagram personnel du propriétaire",
       "companyInstagram": "Instagram de l'entreprise (lien bio)",
       "catalog": "Catalogue PDF (lien dans le catalogue)",
@@ -5382,6 +5420,8 @@
         "byhadara": "Site du groupe BYHADARA",
         "googleBusiness": "Fiche Google (Maps)",
         "yandexMaps": "Yandex Maps",
+        "bingPlaces": "Bing Places",
+        "appleMaps": "Apple Plans (Apple Maps)",
         "referral": "Recommandé par quelqu'un",
         "none": "Autre / inconnu"
       },

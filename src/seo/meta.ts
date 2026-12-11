@@ -56,6 +56,7 @@ const PAGE_KEYS: Partial<Record<Route["name"], string>> = {
   laws: "laws",
   "buyers-guide": "guide",
   links: "links",
+  compare: "compare",
   blog: "blog",
   "property-request": "propertyRequest",
   "video-tour": "videoTour",
@@ -82,6 +83,7 @@ const PAGE_KEYS: Partial<Record<Route["name"], string>> = {
 
 const NOINDEX: Route["name"][] = [
   "links",
+  "compare",
   "login",
   "register",
   "account",

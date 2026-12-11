@@ -1,7 +1,7 @@
 // Telegram texts of the anonymous visitor alerts (api/track.ts), in Arabic, parse_mode
 // HTML: every value that comes from the request is escaped.
 import { aiAssistant } from "./aiSources.js";
-import { bioLink, catalogLink, COMPANY_INSTAGRAM_NAME, fromCompanyInstagram, fromGoogleBusiness, fromOwnerPersonal, fromYandexMaps, YANDEX_MAPS_NAME, OWNER_PERSONAL_NAME, fromGroupSite, groupPlacement, GOOGLE_BUSINESS_NAME, GROUP_NAME } from "./groupSource.js";
+import { bioLink, catalogLink, COMPANY_INSTAGRAM_NAME, fromCompanyInstagram, fromGoogleBusiness, fromOwnerPersonal, fromYandexMaps, YANDEX_MAPS_NAME, mapListing, OWNER_PERSONAL_NAME, fromGroupSite, groupPlacement, GOOGLE_BUSINESS_NAME, GROUP_NAME } from "./groupSource.js";
 import { escapeHtml } from "./telegram.js";
 
 export const LOCALES = ["en", "ar", "fa", "fr", "ru", "de"] as const;
@@ -116,6 +116,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/property-laws": "قوانين العقار",
   "/buyers-guide": "دليل المشتري",
   "/links": "صفحة روابط إنستغرام",
+  "/compare": "المقارنة بين مشروعين",
   "/login": "تسجيل الدخول",
   "/register": "حساب جديد",
   "/engineering-architecture": "الاستشارات الهندسية",
@@ -212,6 +213,7 @@ export function newVisitorMessage(view: PageView, geo: Geo, origin: string, extr
     lines.push(`🏛️ جاء من: ${GROUP_NAME}${from ? ` · ${escapeHtml(from)}` : ""}`);
   } else if (fromGoogleBusiness(view.campaign)) lines.push(`📍 جاء من: ${GOOGLE_BUSINESS_NAME}`);
   else if (fromYandexMaps(view.campaign)) lines.push(`📍 جاء من: ${YANDEX_MAPS_NAME}`);
+  else if (mapListing(view.campaign)) lines.push(`📍 جاء من: ${mapListing(view.campaign)}`);
   else if (fromCompanyInstagram(view.campaign)) lines.push(`📸 جاء من: ${COMPANY_INSTAGRAM_NAME} (رابط البايو)`);
   else if (fromOwnerPersonal(view.campaign)) lines.push(`👤 جاء من: ${OWNER_PERSONAL_NAME} (رابط البايو)`);
   else if (bioLink(view.campaign)) lines.push(`📸 جاء من: ${bioLink(view.campaign)} (ليس إعلاناً)`);
