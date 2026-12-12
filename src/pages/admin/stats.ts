@@ -90,6 +90,9 @@ const SOURCE_KEYS: Record<string, string> = {
   linkedin: "linkedin",
   "linkedin.com": "linkedin",
   "lnkd.in": "linkedin",
+  // The sister company's website, HADARA Hospitality (footer link, owner 2026-12-13).
+  hadarahospitality: "hospitality",
+  "hadarahospitality.com": "hospitality",
   // Customers added by hand on the pipeline page (migration 0019).
   social: "social",
   website: "website",

@@ -5322,6 +5322,7 @@
       "bingPlaces": "Bing Places",
       "appleMaps": "Apple Карты (Apple Maps)",
       "linkedin": "LinkedIn",
+      "hospitality": "Сайт HADARA Hospitality",
       "ownerPersonal": "Личный Instagram владельца",
       "companyInstagram": "Instagram компании (ссылка в профиле)",
       "catalog": "PDF-каталог (ссылка из каталога)",
@@ -5467,6 +5468,7 @@
         "yandexMaps": "Яндекс Карты (Yandex Maps)",
         "bingPlaces": "Bing Places",
         "linkedin": "LinkedIn (наши публикации)",
+        "hospitality": "Сайт HADARA Hospitality",
         "appleMaps": "Apple Карты (Apple Maps)",
         "referral": "По рекомендации",
         "none": "Другое / неизвестно"

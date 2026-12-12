@@ -125,3 +125,15 @@ test("linkedInLink names LinkedIn visits, not as an ad", async () => {
   assert.equal(linkedInLink(null, "google.com"), "");
   assert.equal(linkedInLink(null, "notlinkedin.com"), "");
 });
+
+test("fromHospitalitySite names visits from the HADARA Hospitality website", async () => {
+  const { fromHospitalitySite, HOSPITALITY_NAME } = await import("../.test-build/_lib/groupSource.js");
+  assert.equal(HOSPITALITY_NAME, "موقع حضارة للضيافة (HADARA Hospitality)");
+  assert.equal(fromHospitalitySite(null, "hadarahospitality.com"), true);
+  assert.equal(fromHospitalitySite("", "https://www.hadarahospitality.com/ar"), true);
+  assert.equal(fromHospitalitySite("utm_source=hadarahospitality · utm_medium=referral", ""), true);
+  assert.equal(fromHospitalitySite("utm_source=hadarahospitality · utm_medium=paid", "hadarahospitality.com"), false);
+  assert.equal(fromHospitalitySite("utm_source=facebook · utm_campaign=villa", "hadarahospitality.com"), false);
+  assert.equal(fromHospitalitySite(null, "byhadara.com"), false);
+  assert.equal(fromHospitalitySite(null, "nothadarahospitality.com"), false);
+});

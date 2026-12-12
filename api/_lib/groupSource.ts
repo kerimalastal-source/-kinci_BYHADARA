@@ -155,3 +155,28 @@ export function linkedInLink(campaign: string | null | undefined, referrer: stri
   if (!campaign && isLinkedInHost(referrer)) return "لينكدإن";
   return "";
 }
+
+// Visits from the sister company's website, HADARA Hospitality (hadarahospitality.com). Its
+// footer links here with rel="noopener" only, so the referrer arrives (owner 2026-12-13); a
+// "utm_source=hadarahospitality" tag counts too. Free, not an ad.
+
+export const HOSPITALITY_NAME = "موقع حضارة للضيافة (HADARA Hospitality)";
+
+function isHospitalityHost(value: string | null | undefined): boolean {
+  if (!value) return false;
+  let host = value.trim().toLowerCase();
+  try {
+    if (/^https?:\/\//.test(host)) host = new URL(host).hostname;
+  } catch {
+    // Not a URL: use the text as a host name.
+  }
+  host = host.split("/")[0].replace(/^www\./, "");
+  return host === "hadarahospitality" || host === "hadarahospitality.com" || host.endsWith(".hadarahospitality.com");
+}
+
+/** True when the visit came from the HADARA Hospitality website (its tag or its referrer). */
+export function fromHospitalitySite(campaign: string | null | undefined, referrer: string | null | undefined): boolean {
+  if (campaign && param(campaign, "utm_medium").toLowerCase() === "paid") return false;
+  if (campaign && isHospitalityHost(param(campaign, "utm_source"))) return true;
+  return !campaign && isHospitalityHost(referrer);
+}
