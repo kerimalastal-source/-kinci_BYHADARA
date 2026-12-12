@@ -5,8 +5,8 @@ import { countries } from "../../data/countries";
 import { projects as allProjects } from "../../data/projects";
 import { renderPhoneInput, getPhoneValue, isPhoneValid, setPhoneInvalid } from "../../components/phoneInput";
 import { MANUAL_CHANNELS, addManualCustomer, type ManualChannel } from "../../data/inquiries";
-import { BUDGETS, CURRENCIES, STAGES, fromIstanbulInput, leadFor, personKeys, saveCrmLead, type Budget, type CrmLead, type Currency, type Stage } from "../../data/crm";
-import { budgetSelect, projectName, stageLabel } from "./crmForm";
+import { BUDGETS, CURRENCIES, PARTIES, STAGES, fromIstanbulInput, leadFor, personKeys, saveCrmLead, type Budget, type CrmLead, type Currency, type Party, type Stage } from "../../data/crm";
+import { budgetSelect, partySelect, projectName, stageLabel } from "./crmForm";
 import { addActivity } from "../../data/crmActivities";
 
 /**
@@ -90,6 +90,7 @@ export function addCustomerHtml(): string {
         <label class="inquiry-card__field"><span>${A("source")}</span>
           <select name="source">${Object.keys(SOURCES).map((s) => `<option value="${s}">${A(`sources.${s}`)}</option>`).join("")}</select>
         </label>
+        <label class="inquiry-card__field"><span>${t("adminCrm.party")}</span>${partySelect("customer")}</label>
         <label class="inquiry-card__field"><span>${t("adminCrm.project")}</span>
           <select name="project"><option value="">${t("adminCrm.projectNone")}</option>${allProjects
             .filter((p) => !p.soldOut)
@@ -227,8 +228,10 @@ export function initAddCustomer(root: HTMLElement, getLeads: () => CrmLead[], on
     const keys = personKeys(email ? [email] : [], [phone]);
     const stage = (STAGES as readonly string[]).includes(text("stage")) ? (text("stage") as Stage) : "contacted";
     const person = { keys, name, email: email || null, phone };
+    const party = (PARTIES as readonly string[]).includes(text("party")) ? (text("party") as Party) : "customer";
     const changes = {
       stage,
+      party,
       project: project || null,
       deal_value: dealValue,
       currency: (CURRENCIES as readonly string[]).includes(text("currency")) ? (text("currency") as Currency) : "USD",
@@ -237,11 +240,14 @@ export function initAddCustomer(root: HTMLElement, getLeads: () => CrmLead[], on
       follow_up_note: text("follow_up_note") || null
     };
     let saved = await saveCrmLead(leadFor(getLeads(), keys), person, changes);
+    // Before migration 0047: keep the customer without the contact type.
+    const without0047 = saved === "needs0047";
+    if (without0047) saved = await saveCrmLead(leadFor(getLeads(), keys), person, { ...changes, party: "customer" });
     // Before migration 0032: keep the customer, without the budget and with "contacted" for "no reply".
     const without0032 = saved === "needs0032";
     if (without0032) saved = await saveCrmLead(leadFor(getLeads(), keys), person, { ...changes, budget: null, stage: stage === "no_reply" ? "contacted" : stage });
     button.disabled = false;
-    if (!saved || saved === "needs0032") return say(t("adminCrm.saveError"));
+    if (!saved || typeof saved === "string") return say(t("adminCrm.saveError"));
 
     // The conversation summary starts the customer's activity log (skipped quietly before migration 0037).
     const channel = text("channel");
@@ -250,6 +256,6 @@ export function initAddCustomer(root: HTMLElement, getLeads: () => CrmLead[], on
 
     form.reset();
     await onAdded();
-    say(`${t("adminCrm.add.added", { name, reference: added.reference })}${without0032 ? ` ${t("adminCrm.needs0032")}` : ""}`, true);
+    say(`${t("adminCrm.add.added", { name, reference: added.reference })}${without0032 ? ` ${t("adminCrm.needs0032")}` : ""}${without0047 ? ` ${t("adminCrm.needs0047")}` : ""}`, true);
   });
 }

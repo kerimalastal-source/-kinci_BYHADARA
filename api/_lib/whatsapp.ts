@@ -14,6 +14,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { escapeHtml } from "./telegram.js";
 import { ISTANBUL } from "./bookingMessages.js";
 import { adCampaign } from "./whatsappAds.js";
+import { partnerLine } from "./marketerSignals.js";
 import { STAGE_AR } from "./followups.js";
 
 /** One message as the server keeps it. */
@@ -198,6 +199,8 @@ export function newCustomerAlert(m: WaMessage, reference: string): string {
     lines.push(`📣 بدون إعلان (تواصل مباشر)`);
   }
   lines.push("", `✉️ ${escapeHtml(m.text.length > 500 ? `${m.text.slice(0, 500)}…` : m.text)}`, "");
+  const partner = partnerLine(m.name, m.text);
+  if (partner) lines.push(partner);
   lines.push(`🕒 ‎${clock(m.at)} (توقيت إسطنبول)`);
   lines.push(`🗂️ حُفظ في سجل الزبائن: <a href="https://www.hadararealestate.com/ar/admin/customers?q=${encodeURIComponent(reference)}">${escapeHtml(reference)}</a>`);
   return lines.join("\n");

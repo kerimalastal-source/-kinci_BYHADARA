@@ -4877,12 +4877,14 @@
       "new": "Nouvelles",
       "active": "En cours",
       "closed": "Terminées",
+      "partners": "Commerciaux",
       "all": "Toutes"
     },
     "empty": {
       "new": "Aucune nouvelle demande.",
       "active": "Aucune demande en cours.",
       "closed": "Aucune demande terminée.",
+      "partners": "Aucun commercial ni société de commercialisation.",
       "all": "Aucune demande pour le moment."
     },
     "noResults": "Aucun résultat pour cette recherche.",
@@ -4911,6 +4913,11 @@
     "saved": "Statut enregistré.",
     "notesSaved": "Notes enregistrées.",
     "moved": "La demande de {name} est passée à « {status} ».",
+    "movedParty": "{name} est passé dans l’onglet « {tab} ».",
+    "looksPartner": {
+      "agency": "⚠️ Ce message semble venir d’une société de commercialisation immobilière. Si c’est le cas, choisissez « Société de commercialisation » comme type de contact.",
+      "marketer": "⚠️ Ce message semble venir d’un commercial ou intermédiaire immobilier. Si c’est le cas, choisissez « Commercial ou intermédiaire » comme type de contact."
+    },
     "saveError": "Impossible d'enregistrer. Réessayez.",
     "loadError": "Impossible de charger les demandes. Actualisez la page.",
     "labels": {
@@ -5506,6 +5513,14 @@
     "budget": "Budget approximatif",
     "budgetNone": "Non défini",
     "needs0032": "Le budget et l’étape « Pas de réponse » fonctionnent après la mise à jour 0032 de la base de données.",
+    "needs0047": "Le type de contact fonctionne après l’exécution de la mise à jour 0047 de la base de données.",
+    "party": "Type de contact",
+    "parties": {
+      "customer": "Client",
+      "marketer": "Commercial ou intermédiaire",
+      "agency": "Société de commercialisation"
+    },
+    "partnersHidden": "{count} commerciaux et sociétés de commercialisation hors du pipeline",
     "lostReason": "Pourquoi perdu ?",
     "lostPlaceholder": "p. ex. Acheté ailleurs, budget",
     "followUp": "Prochaine relance",
