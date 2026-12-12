@@ -206,6 +206,18 @@
    "category": "Buying Property"
   },
   {
+   "slug": "site-residential-compound-turkey",
+   "brief": "What a 'site' (سیته / сайт / site) is in Turkey — searched in Persian as 'سیته چیست' (Search Console 2026-12-13, position 7.7). Explain the Turkish term 'site': a gated residential compound of several buildings with shared management under the Condominium Law, and what it usually offers — separate pools for men and women, gym, covered parking, 24/7 security, cameras, gardens, backup generator (the site's COMMUNITY amenities in src/data/projects.ts) — and why families choose them. Mention the monthly fee (aidat) only briefly and link the idea to the published monthly-fees-aidat article (do not repeat it; no fee amounts). Title in each language starts with the term people search ('Site' in Turkey / سيته في تركيا / سایت (سیته) در ترکیه چیست / Что такое сайт в Турции …).",
+   "photo": "/images/projects/lotus-yali/aerial-sea-view.jpg",
+   "category": "Life in Turkey"
+  },
+  {
+   "slug": "renting-out-your-property",
+   "brief": "Renting out your Istanbul property as a foreign owner: tenant types, furnished vs unfurnished, working with a manager, what makes a unit easy to rent (location, amenities) — no yield percentages. The rent law pages rank well (Search Console 2026-12-13: rent-increase cap at position 6.8, rent-increase-limit-turkey at 5.8), so explain the official rules a landlord must follow ONLY from approved items in src/data/laws.ts with their official sources: the yearly rent increase limit, rent paid through a bank or PTT (rent-payment-by-bank), and the short-term rental permit (short-term-rental-permit-turkey) — and refer to the published rent-increase-limit-turkey article instead of repeating it. Add a 'sources' list from those laws.ts items.",
+   "photo": "/images/projects/cadde-ispartakule/terrace-view.jpg",
+   "category": "Real Estate"
+  },
+  {
    "slug": "residence-closed-neighbourhoods",
    "brief": "Neighbourhoods closed to new residence permits in Istanbul (kapalı mahalleler) — for buyers whose goal is a residence permit (searched as 'turkey residency through property', 'الإقامة العقارية في تركيا'). Base it ONLY on the approved law rule 'residence-closed-areas' (lawsData.rules.residence-closed-areas; source goc.gov.tr mahalle kapatma duyurusu): the Presidency of Migration Management closes some neighbourhoods to new residence permit applications by foreigners based on population density and updates the list from time to time, so check the exact address before buying. Do NOT list any neighbourhood or district names and do NOT say any of our projects is in or out of a closed area. Link the idea to the residence-permit-by-property article (property residence permit) and say the investor-residence-permit-turkey article covers a different route. Add 'general information, rules can change'; our team checks an address against the current official list. Projects: 3 available projects from different districts.",
    "photo": "/images/projects/lotus-koru-1/modern-green-community.jpg",
@@ -223,12 +235,6 @@
    "brief": "European side or Asian side of Istanbul for home buyers: how the two sides differ in general (the Bosphorus between them, the bridges, Marmaray and the Eurasia Tunnel connecting them), and what each offers; HADARA's projects are on both sides now (Pendik on the Asian side, the rest on the European side — districts from projects.ts); nearby facts only from projectsData; no price comparisons.",
    "photo": "/hero-istanbul.jpg",
    "category": "About Istanbul"
-  },
-  {
-   "slug": "renting-out-your-property",
-   "brief": "Renting out your Istanbul property: tenant types, furnished vs unfurnished, working with a manager, what makes a unit easy to rent (location, amenities) — no yield percentages.",
-   "photo": "/images/projects/cadde-ispartakule/terrace-view.jpg",
-   "category": "Real Estate"
   },
   {
    "slug": "utility-subscriptions-after-buying",
@@ -253,12 +259,6 @@
    "brief": "Choosing the floor, orientation and view: sea view, garden floors with terraces, top floors and penthouses; examples from our projects (Diamond Marin garden terraces, Lotus Şişli penthouses, Marmara Haven Villa rooftop).",
    "photo": "/images/projects/marmara-haven-villa/sea-view.jpg",
    "category": "Buying Property"
-  },
-  {
-   "slug": "residential-compound-amenities",
-   "brief": "What life in a residential compound offers: separate pools for men and women, gym, covered parking, 24/7 security, cameras, gardens, backup generator (the site's COMMUNITY amenities) and why families choose them.",
-   "photo": "/images/projects/lotus-yali/aerial-sea-view.jpg",
-   "category": "Life in Turkey"
   },
   {
    "slug": "buying-trip-checklist",
