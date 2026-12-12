@@ -5389,6 +5389,7 @@
     "language": "Message in the customer's language: {language}",
     "history": "Customer history",
     "labels": {
+      "tourOffer": "Offer a free video tour",
       "welcome": "Welcome & first contact",
       "call": "Ask for a call",
       "info": "Send details & prices",
@@ -5397,6 +5398,7 @@
     }
   },
   "whatsappTemplates": {
+    "tourOffer": "Hello {name}, this is the HADARA Real Estate team. We'd be happy to arrange a private video tour for you regarding {topic}, free and with no obligation: we'll show you the project live and answer your questions directly. Which day and time suit you?",
     "welcome": "Hello {name}, this is the HADARA Real Estate team. Thank you for contacting us about {topic}. We'd be glad to help — when would be a good time to talk?",
     "call": "Hello {name}, this is the HADARA Real Estate team. We'd like to call you to go through {topic}. Would today or tomorrow suit you, and what time is best?",
     "info": "Hello {name}, this is the HADARA Real Estate team. We'd be happy to send you the details and current prices for {topic}. Would you like them here on WhatsApp or by email?",
@@ -5561,6 +5563,25 @@
       "error": "Could not save. Please try again.",
       "needs0037": "The activity log works after database update 0037 is run.",
       "last": "Last: {what} · {date}"
+    },
+    "whatsappReply": {
+      "title": "Reply on WhatsApp",
+      "open": "You can reply from here until {time} Istanbul time (24 hours after the customer's last message). It is sent from the company number and also shows in the WhatsApp Business app.",
+      "closed": "More than 24 hours have passed since the customer's last message ({date}), and WhatsApp doesn't allow replying from here after that. Message them from your phone with \"Ready reply on WhatsApp\".",
+      "placeholder": "Write your reply to the customer…",
+      "send": "Send on WhatsApp",
+      "sending": "Sending…",
+      "sent": "Message sent ✓",
+      "sentNotLogged": "Message sent, but it couldn't be saved to the log.",
+      "empty": "Write the message first.",
+      "errors": {
+        "window": "The 24-hour window has closed; you can't reply from here. Message them from your phone.",
+        "token": "Sending from the admin panel isn't set up yet: the WhatsApp key is missing in the site settings.",
+        "meta": "WhatsApp refused the message: {detail}",
+        "failed": "Couldn't send, please try again.",
+        "session": "Your session has ended; please sign in again.",
+        "forbidden": "Only admins can do this."
+      }
     },
     "moveTo": "Move to",
     "openRecord": "Open record",

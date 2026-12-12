@@ -10,7 +10,7 @@ import { WHATSAPP_ICON } from "../../components/floatingButtons";
  * The texts are in each dictionary under whatsappTemplates.*.
  */
 
-type TemplateKey = "welcome" | "call" | "info" | "followup" | "tour";
+type TemplateKey = "welcome" | "tourOffer" | "call" | "info" | "followup" | "tour";
 
 export interface ReplyContext {
   phone: string;
@@ -64,7 +64,11 @@ export function whatsappReplies(c: ReplyContext): string {
     when: c.tour ? tourWhen(locale, c.tour.slot) : "",
     app: c.tour ? text(locale, `videoTour.wizard.apps.${c.tour.app}`) : ""
   };
-  const keys: TemplateKey[] = c.tour ? ["tour", "call", "followup"] : ["welcome", "call", "info", "followup"];
+  const keys: TemplateKey[] = c.tour
+    ? ["tour", "call", "followup"]
+    : c.topic === "consultation"
+      ? ["welcome", "call", "info", "followup"]
+      : ["welcome", "tourOffer", "call", "info", "followup"];
   const items = keys
     .map((key) => {
       const message = fill(text(locale, `whatsappTemplates.${key}`), vars);

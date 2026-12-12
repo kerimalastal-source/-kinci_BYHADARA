@@ -17043,3 +17043,58 @@ body.map-open .cookie-consent {
     flex: 1 1 100%;
   }
 }
+
+/* Reply on WhatsApp from the customer's record (activityLog.ts → whatsappReplyHtml) */
+.wa-reply {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 1rem 0;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, #15803d 35%, var(--color-border));
+  border-radius: var(--radius-md, 12px);
+  background: color-mix(in srgb, #15803d 6%, var(--color-surface));
+}
+
+.wa-reply--closed {
+  border-color: var(--color-border);
+  background: var(--color-surface-alt);
+}
+
+.wa-reply__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.wa-reply .admin-panel__hint {
+  margin: 0;
+}
+
+.wa-reply__form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.wa-reply__form textarea {
+  width: 100%;
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.wa-reply__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wa-reply__row .btn {
+  min-height: 44px;
+}
+
+.wa-reply__row .booking-card__error {
+  margin: 0;
+}
+
+.wa-reply__row .booking-card__error:empty {
+  display: none;
+}
