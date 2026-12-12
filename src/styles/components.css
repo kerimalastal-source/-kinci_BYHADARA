@@ -4628,6 +4628,17 @@ body.map-open .back-to-top {
   overflow-wrap: anywhere;
 }
 
+/* "This reads like a marketer": a hint above the contact-type menu (migration 0047). */
+.inquiry-card__partner-hint {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: #f3ecfb;
+  color: #5b2f8f;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
 .inquiry-card__controls {
   display: grid;
   grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
@@ -5008,6 +5019,12 @@ body.map-open .back-to-top {
 .admin-tag--late {
   background: #fbe9e7;
   color: #a1332a;
+}
+
+.admin-tag--party {
+  background: #f3ecfb;
+  color: #5b2f8f;
+  vertical-align: middle;
 }
 
 .admin-home__visits {

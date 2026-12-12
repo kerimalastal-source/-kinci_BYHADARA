@@ -21,6 +21,15 @@ export function budgetLabel(budget: Budget): string {
   return `${usd(from)} – ${usd(to)}`;
 }
 
+/**
+ * Who is on the other side (migration 0047): a customer, a marketer / broker, or a marketing
+ * company. Marketers and agencies stay out of the sales pipeline and the customer counts.
+ */
+export const PARTIES = ["customer", "marketer", "agency"] as const;
+export type Party = (typeof PARTIES)[number];
+/** "marketer" or "agency": not a buyer (rows from before 0047 have no party and count as customers). */
+export const isPartner = (lead: { party?: Party | null } | null | undefined) => !!lead?.party && lead.party !== "customer";
+
 export const CURRENCIES = ["USD", "EUR", "TRY", "GBP"] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
@@ -37,6 +46,8 @@ export interface CrmLead {
   currency: Currency;
   /** Approximate budget range (migration 0032; missing before it runs). */
   budget?: Budget | null;
+  /** Customer, marketer or marketing company (migration 0047; missing before it runs). */
+  party?: Party;
   /** Project slug of the deal. */
   project: string | null;
   lost_reason: string | null;
@@ -49,7 +60,7 @@ export interface CrmLead {
   updated_at: string;
 }
 
-export type CrmChanges = Partial<Pick<CrmLead, "stage" | "deal_value" | "currency" | "budget" | "project" | "lost_reason" | "follow_up_at" | "follow_up_note">>;
+export type CrmChanges = Partial<Pick<CrmLead, "stage" | "deal_value" | "currency" | "budget" | "party" | "project" | "lost_reason" | "follow_up_at" | "follow_up_note">>;
 
 /** Who the row belongs to: refreshed on every save, so a customer's new email or phone joins it. */
 export interface CrmPerson {
@@ -88,13 +99,18 @@ export const uses0032 = (changes: CrmChanges) => !!changes.budget || (!!changes.
 
 /**
  * Creates the customer's row on first save, or updates it (merging in any new keys).
- * Returns "needs0032" when the save failed only because migration 0032 hasn't run yet.
+ * Returns "needs0032" / "needs0047" when the save failed only because that migration hasn't run yet.
  */
-export async function saveCrmLead(existing: CrmLead | null, person: CrmPerson, changes: CrmChanges): Promise<CrmLead | null | "needs0032"> {
+export async function saveCrmLead(existing: CrmLead | null, person: CrmPerson, changes: CrmChanges): Promise<CrmLead | null | "needs0032" | "needs0047"> {
   // Before 0032 the column doesn't exist, so an empty budget is left out rather than sent as null.
   if (changes.budget === null && !existing?.budget) {
     changes = { ...changes };
     delete changes.budget;
+  }
+  // Before 0047 there is no party column: "customer" (the default) is left out the same way.
+  if (changes.party === "customer" && !existing?.party) {
+    changes = { ...changes };
+    delete changes.party;
   }
   const row = { ...person, keys: [...new Set([...(existing?.keys ?? []), ...person.keys])].slice(0, 20), ...changes };
   const query = existing
@@ -103,6 +119,7 @@ export async function saveCrmLead(existing: CrmLead | null, person: CrmPerson, c
   const { data, error } = await query;
   if (error) {
     // 23514: the old stage check; PGRST204 / 42703: no budget column.
+    if (changes.party && !existing?.party && ["PGRST204", "42703"].includes(error.code ?? "")) return "needs0047";
     if (uses0032(changes) && ["23514", "PGRST204", "42703"].includes(error.code ?? "")) return "needs0032";
     console.error(error);
     return null;

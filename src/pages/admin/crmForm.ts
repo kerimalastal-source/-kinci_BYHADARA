@@ -2,7 +2,7 @@ import { t, getProjectContent, intlTag } from "../../i18n";
 import { escapeHtml } from "../../utils/html";
 import { toWesternDigits } from "../../utils/numbers";
 import { getProjectBySlug, projects as allProjects } from "../../data/projects";
-import { BUDGETS, CURRENCIES, STAGES, budgetLabel, fromIstanbulInput, toIstanbulInput, type Budget, type CrmChanges, type CrmLead, type Currency, type Stage } from "../../data/crm";
+import { BUDGETS, CURRENCIES, PARTIES, STAGES, budgetLabel, fromIstanbulInput, toIstanbulInput, type Budget, type CrmChanges, type CrmLead, type Currency, type Party, type Stage } from "../../data/crm";
 
 /**
  * The sales block on a customer's record (stage, deal, next follow-up) and the small
@@ -20,6 +20,19 @@ export function followUpWhen(iso: string): string {
 }
 
 export const stageLabel = (stage: Stage) => t(`adminCrm.stages.${stage}`);
+
+/** "Marketer" / "Marketing company" next to a name; nothing for a customer. */
+export function partyTag(lead: { party?: Party | null } | null | undefined): string {
+  const party = lead?.party;
+  return party && party !== "customer" ? `<span class="admin-tag admin-tag--party">${t(`adminCrm.parties.${party}`)}</span>` : "";
+}
+
+/** The contact-type menu (customer / marketer / marketing company). */
+export function partySelect(selected: Party | null | undefined, attrs = 'name="party"'): string {
+  return `<select ${attrs} aria-label="${t("adminCrm.party")}">${PARTIES.map(
+    (p) => `<option value="${p}"${p === (selected ?? "customer") ? " selected" : ""}>${t(`adminCrm.parties.${p}`)}</option>`
+  ).join("")}</select>`;
+}
 
 export function stageTag(stage: Stage): string {
   return `<span class="crm-stage crm-stage--${stage}">${stageLabel(stage)}</span>`;
@@ -61,6 +74,7 @@ export function crmFormHtml(id: string, lead: CrmLead | null, projects: string[]
       <label class="inquiry-card__field"><span>${t("adminCrm.stage")}</span>
         <select name="stage">${STAGES.map((s) => `<option value="${s}"${s === stage ? " selected" : ""}>${stageLabel(s)}</option>`).join("")}</select>
       </label>
+      <label class="inquiry-card__field"><span>${t("adminCrm.party")}</span>${partySelect(lead?.party)}</label>
       <label class="inquiry-card__field"><span>${t("adminCrm.project")}</span>
         <select name="project"><option value="">${t("adminCrm.projectNone")}</option>${slugs
           .map((slug) => `<option value="${escapeHtml(slug)}"${slug === lead?.project ? " selected" : ""}>${escapeHtml(projectName(slug))}</option>`)
@@ -99,6 +113,7 @@ export function readCrmForm(form: HTMLFormElement): { changes: CrmChanges } | { 
   const dealValue = rawValue ? Number(rawValue) : null;
   if (dealValue !== null && (!Number.isFinite(dealValue) || dealValue < 0)) return { error: "adminCrm.valueError" };
   const stage = text("stage") as Stage;
+  const party = text("party") as Party;
   return {
     changes: {
       stage: STAGES.includes(stage) ? stage : "new",
@@ -106,6 +121,7 @@ export function readCrmForm(form: HTMLFormElement): { changes: CrmChanges } | { 
       deal_value: dealValue,
       currency: (CURRENCIES as readonly string[]).includes(text("currency")) ? (text("currency") as Currency) : "USD",
       budget: (BUDGETS as readonly string[]).includes(text("budget")) ? (text("budget") as Budget) : null,
+      party: PARTIES.includes(party) ? party : "customer",
       lost_reason: stage === "lost" ? text("lost_reason") || null : null,
       follow_up_at: fromIstanbulInput(text("follow_up_at")),
       follow_up_note: text("follow_up_note") || null

@@ -8,7 +8,7 @@ import { adminHero, adminNav, queryParam } from "./nav";
 import { whatsappReplies } from "./replies";
 import { sourceLabel } from "./stats";
 import { fetchCrmLeads, leadFor, personKeys, phoneKey, saveCrmLead, type CrmLead } from "../../data/crm";
-import { crmFormHtml, followUpTag, readCrmForm, stageTag, syncCrmForm } from "./crmForm";
+import { crmFormHtml, followUpTag, partyTag, readCrmForm, stageTag, syncCrmForm } from "./crmForm";
 import { SOURCES, countryOptions, linkCountryToPhone } from "./addCustomer";
 import { getPhoneValue, isPhoneValid, renderPhoneInput, setPhoneInvalid, setPhoneValue } from "../../components/phoneInput";
 import { toWesternDigits } from "../../utils/numbers";
@@ -220,6 +220,7 @@ function renderCustomer(c: Customer, open: boolean, lead: CrmLead | null | undef
       <span class="customer-card__counts">
         ${inquiries ? `<span class="admin-tag">${t("adminCustomers.inquiries", { count: inquiries })}</span>` : ""}
         ${tours ? `<span class="admin-tag admin-tag--confirmed">${t("adminCustomers.tours", { count: tours })}</span>` : ""}
+        ${partyTag(lead)}
         ${lead !== undefined ? stageTag(lead?.stage ?? "new") : latestInquiry ? `<span class="booking-status inquiry-status--${latestInquiry.status}">${t(`adminInquiries.status.${latestInquiry.status}`)}</span>` : ""}
         ${followUpTag(lead ?? null)}
       </span>
@@ -431,8 +432,8 @@ export function renderAdminCustomers(main: HTMLElement): void {
       read.changes
     );
     button.disabled = false;
-    if (!saved || saved === "needs0032") {
-      notice.textContent = t(saved ? "adminCrm.needs0032" : "adminCrm.saveError");
+    if (!saved || typeof saved === "string") {
+      notice.textContent = t(saved ? `adminCrm.${saved}` : "adminCrm.saveError");
       notice.classList.remove("booking-card__error--ok");
       return;
     }
@@ -461,7 +462,7 @@ export function renderAdminCustomers(main: HTMLElement): void {
     let lead = leadFor(leads, customer.keys);
     if (!lead) {
       const created = await saveCrmLead(null, { keys: customer.keys, name: customer.name, email: customer.emails[0] ?? null, phone: customer.phones[0] ?? null }, {});
-      if (created && created !== "needs0032") {
+      if (created && typeof created !== "string") {
         lead = created;
         leads = [created, ...leads];
       }

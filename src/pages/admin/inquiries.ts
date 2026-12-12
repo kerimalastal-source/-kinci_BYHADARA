@@ -3,7 +3,10 @@ import { requireAdmin } from "../../auth/session";
 import { escapeHtml } from "../../utils/html";
 import { getProjectBySlug } from "../../data/projects";
 import { fetchInquiries, inquiryKindKey, updateInquiry, type Inquiry, type InquiryKind, type InquiryStatus } from "../../data/inquiries";
+import { fetchCrmLeads, isPartner, leadFor, personKeys, saveCrmLead, type CrmLead, type Party } from "../../data/crm";
+import { marketerSignal } from "../../../api/_lib/marketerSignals.js";
 import { adminNav, queryParam } from "./nav";
+import { partySelect, partyTag } from "./crmForm";
 import { customerLink, whatsappReplies } from "./replies";
 
 /**
@@ -13,8 +16,9 @@ import { customerLink, whatsappReplies } from "./replies";
  * internal notes on it; nothing here is ever sent to the visitor.
  */
 
-type Tab = "new" | "active" | "closed" | "all";
-const TABS: Tab[] = ["new", "active", "closed", "all"];
+/** "partners": marketers and marketing companies (migration 0047), kept out of the other tabs. */
+type Tab = "new" | "active" | "closed" | "partners" | "all";
+const TABS: Tab[] = ["new", "active", "closed", "partners", "all"];
 const STATUSES: InquiryStatus[] = ["new", "contacted", "interested", "closed"];
 const ISTANBUL = "Europe/Istanbul";
 
@@ -60,7 +64,13 @@ function formatWhen(iso: string): { day: string; time: string } {
   };
 }
 
+/** The pipeline rows (null before migration 0010), to know who is a marketer. */
+let leads: CrmLead[] | null = null;
+const keysOf = (inquiry: Inquiry) => personKeys(inquiry.email ? [inquiry.email] : [], inquiry.phone ? [inquiry.phone] : []);
+const leadOf = (inquiry: Inquiry) => (leads ? leadFor(leads, keysOf(inquiry)) : null);
+
 function tabOf(inquiry: Inquiry): Exclude<Tab, "all"> {
+  if (isPartner(leadOf(inquiry))) return "partners";
   if (inquiry.status === "new") return "new";
   return inquiry.status === "closed" ? "closed" : "active";
 }
@@ -111,12 +121,15 @@ function renderCard(inquiry: Inquiry): string {
   const notice = notices.get(inquiry.id);
   const L = (key: string) => t(`adminInquiries.labels.${key}`);
   const language = inquiry.site_locale ? t(`lang.${inquiry.site_locale}`) : "";
+  const lead = leadOf(inquiry);
+  // A message that reads like a marketer's, on a record still marked as a customer: say so.
+  const signal = !isPartner(lead) ? marketerSignal(inquiry.name, inquiry.subject, inquiry.message, inquiry.details?.company) : null;
 
   return `
     <article class="booking-card inquiry-card inquiry-card--${inquiry.status}" data-inquiry-id="${escapeHtml(inquiry.id)}">
       <header class="booking-card__head">
         <div class="booking-card__when">
-          <p class="inquiry-card__kind inquiry-card__kind--${inquiry.kind}">${t(`adminInquiries.kinds.${inquiryKindKey(inquiry)}`)}</p>
+          <p class="inquiry-card__kind inquiry-card__kind--${inquiry.kind}">${t(`adminInquiries.kinds.${inquiryKindKey(inquiry)}`)} ${partyTag(lead)}</p>
           <p class="inquiry-card__received">${escapeHtml(when.day)} · <span dir="ltr">${escapeHtml(when.time)}</span></p>
         </div>
         <div class="booking-card__meta">
@@ -140,6 +153,7 @@ function renderCard(inquiry: Inquiry): string {
         ${row(L("page"), inquiry.page ? `<span dir="ltr">${escapeHtml(inquiry.page)}</span>` : "")}
       </dl>
       ${inquiry.message ? `<p class="inquiry-card__message" dir="auto">${escapeHtml(inquiry.message)}</p>` : ""}
+      ${signal ? `<p class="inquiry-card__partner-hint" role="note">${t(`adminInquiries.looksPartner.${signal}`)}</p>` : ""}
       <div class="inquiry-card__controls">
         <label class="inquiry-card__field">
           <span>${t("adminInquiries.statusLabel")}</span>
@@ -147,6 +161,7 @@ function renderCard(inquiry: Inquiry): string {
             ${STATUSES.map((s) => `<option value="${s}"${s === inquiry.status ? " selected" : ""}>${t(`adminInquiries.status.${s}`)}</option>`).join("")}
           </select>
         </label>
+        ${leads ? `<label class="inquiry-card__field"><span>${t("adminCrm.party")}</span>${partySelect(lead?.party, "data-inquiry-party")}</label>` : ""}
         <label class="inquiry-card__field inquiry-card__field--notes">
           <span>${t("adminInquiries.notesLabel")}</span>
           <textarea rows="2" dir="auto" data-inquiry-notes placeholder="${t("adminInquiries.notesPlaceholder")}">${escapeHtml(inquiry.notes ?? "")}</textarea>
@@ -184,6 +199,7 @@ export function renderAdminInquiries(main: HTMLElement): void {
     query = q;
     activeTab = "all";
   }
+  if (location.hash === "#partners") activeTab = "partners";
 
   main.innerHTML = `
     <section class="page-hero">
@@ -216,7 +232,7 @@ export function renderAdminInquiries(main: HTMLElement): void {
 
   const paint = () => {
     const found = inquiries.filter((i) => matches(i, query.trim()));
-    const groups: Record<Tab, Inquiry[]> = { new: [], active: [], closed: [], all: found };
+    const groups: Record<Tab, Inquiry[]> = { new: [], active: [], closed: [], partners: [], all: found };
     for (const i of found) groups[tabOf(i)].push(i);
     tabsEl.innerHTML = TABS.map(
       (tab) => `
@@ -235,10 +251,11 @@ export function renderAdminInquiries(main: HTMLElement): void {
     flashEl.classList.add("admin-inquiries__flash");
   };
 
-  fetchInquiries()
-    .then((data) => {
+  Promise.all([fetchInquiries(), fetchCrmLeads().catch(() => null)])
+    .then(([data, crm]) => {
       if (main.dataset.requestId !== requestId) return;
       inquiries = data;
+      leads = crm;
       paint();
     })
     .catch((err) => {
@@ -282,6 +299,37 @@ export function renderAdminInquiries(main: HTMLElement): void {
     Object.assign(inquiry, saved);
     return true;
   };
+
+  // The contact type is saved on the person's pipeline row (created if they have none), so all
+  // of their messages move together; marketers and marketing companies go to their own tab.
+  listEl.addEventListener("change", async (e) => {
+    const select = (e.target as Element).closest<HTMLSelectElement>("[data-inquiry-party]");
+    const found = cardOf(select);
+    if (!select || !found || !leads) return;
+    const party = select.value as Party;
+    const existing = leadFor(leads, keysOf(found.inquiry));
+    select.disabled = true;
+    const saved = await saveCrmLead(
+      existing,
+      { keys: keysOf(found.inquiry), name: found.inquiry.name, email: found.inquiry.email || null, phone: found.inquiry.phone || null },
+      { party }
+    );
+    select.disabled = false;
+    if (!saved || typeof saved === "string") {
+      select.value = existing?.party ?? "customer";
+      const notice = found.card.querySelector<HTMLElement>("[data-inquiry-notice]");
+      if (notice) {
+        notice.classList.remove("booking-card__error--ok");
+        notice.textContent = t(saved === "needs0047" ? "adminCrm.needs0047" : "adminInquiries.saveError");
+      }
+      return;
+    }
+    leads = [saved, ...leads.filter((l) => l.id !== saved.id)];
+    notices.set(found.inquiry.id, { text: t("adminInquiries.saved"), ok: true });
+    const tab = tabOf(found.inquiry);
+    if (activeTab !== "all" && tab !== activeTab) flash(t("adminInquiries.movedParty", { name: found.inquiry.name, tab: t(`adminInquiries.tabs.${tab}`) }));
+    paint();
+  });
 
   // A new status saves right away; the card moves to its tab (a line above the list says where).
   listEl.addEventListener("change", async (e) => {

@@ -5031,12 +5031,14 @@
       "new": "Neu",
       "active": "In Bearbeitung",
       "closed": "Abgeschlossen",
+      "partners": "Vermarkter",
       "all": "Alle"
     },
     "empty": {
       "new": "Keine neuen Anfragen.",
       "active": "Keine Anfragen in Bearbeitung.",
       "closed": "Keine abgeschlossenen Anfragen.",
+      "partners": "Keine Vermarkter oder Vermarktungsfirmen.",
       "all": "Noch keine Anfragen."
     },
     "noResults": "Keine Treffer für Ihre Suche.",
@@ -5065,6 +5067,11 @@
     "saved": "Status gespeichert.",
     "notesSaved": "Notizen gespeichert.",
     "moved": "Anfrage von {name} verschoben nach „{status}“.",
+    "movedParty": "{name} wurde in den Tab „{tab}“ verschoben.",
+    "looksPartner": {
+      "agency": "⚠️ Diese Nachricht scheint von einer Immobilien-Vermarktungsfirma zu stammen. Wählen Sie dann „Vermarktungsfirma“ als Kontaktart.",
+      "marketer": "⚠️ Diese Nachricht scheint von einem Immobilienvermarkter oder Makler zu stammen. Wählen Sie dann „Vermarkter oder Makler“ als Kontaktart."
+    },
     "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
     "loadError": "Anfragen konnten nicht geladen werden. Seite neu laden.",
     "labels": {
@@ -5645,6 +5652,14 @@
     "budget": "Ungefähres Budget",
     "budgetNone": "Nicht festgelegt",
     "needs0032": "Das Budget und die Phase „Keine Antwort“ funktionieren nach Ausführung von Datenbank-Update 0032.",
+    "needs0047": "Die Kontaktart funktioniert, sobald das Datenbank-Update 0047 ausgeführt ist.",
+    "party": "Kontaktart",
+    "parties": {
+      "customer": "Kunde",
+      "marketer": "Vermarkter oder Makler",
+      "agency": "Vermarktungsfirma"
+    },
+    "partnersHidden": "{count} Vermarkter und Vermarktungsfirmen außerhalb der Vertriebsphasen",
     "lostReason": "Warum verloren?",
     "lostPlaceholder": "z. B. anderswo gekauft, Budget",
     "followUp": "Nächste Nachfassung",
