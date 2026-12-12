@@ -344,3 +344,22 @@ test("isServerDesktop and classifyVisit: server-like desktops need steady human 
   assert.equal(alertHold({ country: "GB", tz: "America/New_York", screen: "1920x1080", device: "desktop", os: "Windows" }), "server-like desktop");
   assert.equal(alertHold({ country: "QA", tz: "UTC", screen: "390x844", device: "mobile", os: "iOS" }), null);
 });
+
+test("isContactProbe and classifyVisit: direct desktop visits to the contact page (0046)", () => {
+  const probe = { device: "desktop", os: "Windows", country: "BR", tz: "America/New_York", screen: "1920x1080", referrer: null };
+  const contact = [{ path: "/contact", at: 0 }];
+  // Nothing reported: automated, and its Telegram alert waits.
+  assert.equal(classifyVisit({ ...probe, pages: contact }).verdict, "bot");
+  assert.equal(classifyVisit({ ...probe, country: "TH", tz: "Asia/Bangkok", pages: [{ path: "/ar/contact", at: 0 }] }).verdict, "bot");
+  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/contact" }), "direct desktop visit to the contact page");
+  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", pages: [{ path: "/fa/contact", at: 0 }] }), "direct desktop visit to the contact page");
+  // A person who reads or touches the page, or contacts us, is not.
+  assert.notEqual(classifyVisit({ ...probe, country: "TH", tz: "Asia/Bangkok", pages: contact, engagement: [{ path: "/contact", active: 30, scroll: 60, interactions: 6 }] }).verdict, "bot");
+  assert.equal(classifyVisit({ ...probe, pages: contact, actions: [{ action: "form_sent", target: "contact" }] }).verdict, "real");
+  // Other pages, phones, a referrer or a campaign are not concerned.
+  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/projects" }), null);
+  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/contact", referrer: "google.com" }), null);
+  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/contact", campaign: "utm_source=facebook" }), null);
+  assert.equal(alertHold({ country: "TR", tz: "Europe/Istanbul", screen: "390x844", device: "mobile", os: "iOS", landingPath: "/ar/contact" }), null);
+  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/contact-us" }), null);
+});
