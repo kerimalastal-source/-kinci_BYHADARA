@@ -678,6 +678,7 @@
 }
 
 [dir="rtl"] .site-footer__desc,
+[dir="rtl"] .site-footer__sister,
 [dir="rtl"] .site-footer__brand .social-links {
   max-width: 360px;
   margin-left: 0;
@@ -688,6 +689,25 @@
   color: rgba(247, 244, 236, 0.75);
   max-width: 360px;
   margin-top: var(--space-sm);
+}
+
+.site-footer__sister {
+  color: rgba(247, 244, 236, 0.75);
+  max-width: 360px;
+  margin-top: var(--space-xs);
+  font-size: 0.95rem;
+}
+
+.site-footer__sister a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.site-footer__sister a:hover,
+.site-footer__sister a:focus-visible {
+  color: #e2c57f;
 }
 
 .social-links {
