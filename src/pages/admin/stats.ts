@@ -86,6 +86,10 @@ const SOURCE_KEYS: Record<string, string> = {
   // Bing Places and Apple Business Connect listings (GEO phase 3, owner 2026-12-10).
   bing_places: "bingPlaces",
   apple_maps: "appleMaps",
+  // Our weekly LinkedIn posts (utm_source=linkedin) and any other LinkedIn link, owner 2026-12-13.
+  linkedin: "linkedin",
+  "linkedin.com": "linkedin",
+  "lnkd.in": "linkedin",
   // Customers added by hand on the pipeline page (migration 0019).
   social: "social",
   website: "website",

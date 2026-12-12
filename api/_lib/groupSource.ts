@@ -131,3 +131,27 @@ export function catalogLink(campaign: string | null | undefined): string {
     ? "كتالوج فيلا مرمرة هيفن (PDF)"
     : "كتالوج مشاريع حضارة (PDF)";
 }
+
+// Visits from LinkedIn (owner 2026-12-13). Our weekly posts on the company page link here with
+// "utm_source=linkedin · utm_medium=social · utm_campaign=company-page"; a plain referrer of
+// linkedin.com or lnkd.in (the LinkedIn link shortener) is counted too. Free, not an ad.
+
+function isLinkedInHost(value: string | null | undefined): boolean {
+  if (!value) return false;
+  let host = value.trim().toLowerCase();
+  try {
+    if (/^https?:\/\//.test(host)) host = new URL(host).hostname;
+  } catch {
+    // Not a URL: use the text as a host name.
+  }
+  host = host.split("/")[0].replace(/^(www|m)\./, "");
+  return host === "linkedin" || host === "linkedin.com" || host.endsWith(".linkedin.com") || host === "lnkd.in";
+}
+
+/** "منشور صفحتنا على لينكدإن" for our tagged post links, "لينكدإن" for any other LinkedIn link, else "". */
+export function linkedInLink(campaign: string | null | undefined, referrer: string | null | undefined): string {
+  if (campaign && param(campaign, "utm_medium").toLowerCase() === "paid") return "";
+  if (campaign && isLinkedInHost(param(campaign, "utm_source"))) return "منشور صفحتنا على لينكدإن";
+  if (!campaign && isLinkedInHost(referrer)) return "لينكدإن";
+  return "";
+}

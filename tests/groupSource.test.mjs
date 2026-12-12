@@ -111,3 +111,17 @@ test("a link inside our PDF catalogues is named, not shown as an ad", async () =
   assert.match(msg, /📄 جاء من: رابط داخل كتالوج مشاريع حضارة \(PDF\)/);
   assert.doesNotMatch(msg, /📣 الإعلان/);
 });
+
+test("linkedInLink names LinkedIn visits, not as an ad", async () => {
+  const { linkedInLink } = await import("../.test-build/_lib/groupSource.js");
+  const post = "utm_source=linkedin · utm_medium=social · utm_campaign=company-page";
+  assert.equal(linkedInLink(post, "lnkd.in"), "منشور صفحتنا على لينكدإن");
+  assert.equal(linkedInLink(post, ""), "منشور صفحتنا على لينكدإن");
+  assert.equal(linkedInLink("", "linkedin.com"), "لينكدإن");
+  assert.equal(linkedInLink(null, "lnkd.in"), "لينكدإن");
+  assert.equal(linkedInLink(null, "https://www.linkedin.com/feed/"), "لينكدإن");
+  assert.equal(linkedInLink("utm_source=linkedin · utm_medium=paid", "linkedin.com"), "");
+  assert.equal(linkedInLink("utm_source=facebook · utm_campaign=villa", "linkedin.com"), "");
+  assert.equal(linkedInLink(null, "google.com"), "");
+  assert.equal(linkedInLink(null, "notlinkedin.com"), "");
+});
