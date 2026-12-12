@@ -25,6 +25,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "european-or-asian-side-istanbul",
+    priority: -43,
+    published: "2026-12-11",
+    relatedProjects: ["referans-pendik", "dragos", "hayat-flora"],
+    coverImage: { src: "/images/blog/european-or-asian-side-istanbul.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "beylikduzu-neighbourhoods",
     priority: -42,
     published: "2026-12-09",
