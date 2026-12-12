@@ -183,17 +183,49 @@ export function isServerDesktop(f: { device?: string | null; os?: string | null;
 }
 
 /**
+ * A direct desktop visit to the contact page (owner 2026-12-12, migration 0046): the first
+ * page is /contact in any language, there is no referrer and no campaign, and the browser is
+ * a desktop (not iOS or Android). From 25/9 to 12/12, 23 such one-page visits never sent an
+ * engagement report and none contacted us: form-spam crawlers. Held from Telegram until the
+ * visitor shows a person, and automated when nothing at all was reported.
+ */
+export function isContactProbe(f: {
+  device?: string | null;
+  os?: string | null;
+  referrer?: string | null;
+  campaign?: string | null;
+  landingPath?: string | null;
+  pages?: PageFacts[];
+}): boolean {
+  if (f.device !== "desktop" || f.os === "iOS" || f.os === "Android") return false;
+  if (f.referrer || f.campaign) return false;
+  const path = (f.landingPath ?? f.pages?.[0]?.path ?? "").replace(/^\/(ar|fa|fr|ru|de)(?=\/|$)/, "");
+  return path === "/contact" || path === "/contact/";
+}
+
+/**
  * Why a new visit's Telegram alert waits for proof of a person (owner's request
  * 2026-11-02, "no alerts for automated visits"), or null to send it at once. A 2000x2000
  * screen is Meta's check and is never released; a US or China visit is released by
  * refreshAlert() once classifyVisit() no longer reads it as automated (steady use, or a
  * contact). From 20/10 to 2/11, 54 of the 58 alerts that turned out automated were these.
  */
-export function alertHold(f: { country?: string | null; tz?: string | null; screen?: string | null; device?: string | null; os?: string | null }): string | null {
+export function alertHold(f: {
+  country?: string | null;
+  tz?: string | null;
+  screen?: string | null;
+  device?: string | null;
+  os?: string | null;
+  referrer?: string | null;
+  campaign?: string | null;
+  landingPath?: string | null;
+  pages?: PageFacts[];
+}): string | null {
   if (f.screen === "2000x2000") return "2000x2000 screen";
   if (isStrictGeo(f)) return "US or China";
   if (isTallDesktop(f.screen)) return "tall desktop screen";
-  return isServerDesktop(f) ? "server-like desktop" : null;
+  if (isServerDesktop(f)) return "server-like desktop";
+  return isContactProbe(f) ? "direct desktop visit to the contact page" : null;
 }
 
 /** Weighs the signals: automation, a server-like setup or robotic timing, against presses, input, reading and scrolling. */
@@ -262,6 +294,12 @@ export function classifyVisit(f: VisitFacts): VerdictResult {
   else if (isServerDesktop(f) && !steady) {
     verdict = "bot";
     bot.push([3, "كمبيوتر بإعدادات خادم بلا استخدام بشري واضح"]);
+  }
+  // A direct desktop visit to the contact page that never reported anything: the form-spam
+  // crawlers of late November and December (migration 0046, owner 2026-12-12).
+  else if (isContactProbe(f) && !reported && !actions.length && pages.length === 1) {
+    verdict = "bot";
+    bot.push([3, "فتح صفحة التواصل مباشرة من كمبيوتر بلا أي تفاعل"]);
   }
   else if (b >= 3 && h < 3) verdict = "bot";
   else if (h >= 2.5 && b <= 1.5) verdict = "real";
