@@ -5344,6 +5344,7 @@
       "yandexMaps": "Yandex Maps",
       "bingPlaces": "Bing Places",
       "appleMaps": "Apple Plans (Apple Maps)",
+      "linkedin": "LinkedIn",
       "ownerPersonal": "Instagram personnel du propriétaire",
       "companyInstagram": "Instagram de l'entreprise (lien bio)",
       "catalog": "Catalogue PDF (lien dans le catalogue)",
@@ -5488,6 +5489,7 @@
         "googleBusiness": "Fiche Google (Maps)",
         "yandexMaps": "Yandex Maps",
         "bingPlaces": "Bing Places",
+        "linkedin": "LinkedIn (nos publications)",
         "appleMaps": "Apple Plans (Apple Maps)",
         "referral": "Recommandé par quelqu'un",
         "none": "Autre / inconnu"
