@@ -69,6 +69,12 @@ function messageText(m: RawMessage): string {
   return caption ? `[${label}] ${caption.trim()}` : `[${label}]`;
 }
 
+/**
+ * Numbers that are not customers: Meta's own WhatsApp notification number (it sent "Your WhatsApp
+ * account is successfully connected…" when the number was linked on 2026-12-12).
+ */
+export const IGNORED_SENDERS = new Set(["447710173736"]);
+
 /** The customer messages in one webhook call (statuses, echoes and other numbers are left out). */
 export function parseWebhook(body: unknown, phoneNumberId?: string): WaMessage[] {
   const out: WaMessage[] = [];
@@ -88,7 +94,7 @@ export function parseWebhook(body: unknown, phoneNumberId?: string): WaMessage[]
       if (allowed.length && !allowed.includes(value.metadata?.phone_number_id ?? "")) continue;
       const names = new Map((value.contacts ?? []).map((c) => [c.wa_id ?? "", c.profile?.name ?? ""]));
       for (const m of value.messages ?? []) {
-        if (!m.id || !m.from || !/^\d{6,20}$/.test(m.from)) continue;
+        if (!m.id || !m.from || !/^\d{6,20}$/.test(m.from) || IGNORED_SENDERS.has(m.from)) continue;
         const seconds = Number(m.timestamp);
         const referral = m.referral?.source_type === "ad" && m.referral.source_id ? m.referral : null;
         out.push({
