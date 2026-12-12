@@ -5,7 +5,7 @@
 // from, on what device, what they looked at, how interested they seem and what they are
 // probably after. Data: visit_report() (supabase/migrations/0018).
 import { aiAssistant } from "./aiSources.js";
-import { bioLink, catalogLink, linkedInLink, COMPANY_INSTAGRAM_NAME, fromCompanyInstagram, fromGoogleBusiness, fromOwnerPersonal, fromYandexMaps, YANDEX_MAPS_NAME, mapListing, OWNER_PERSONAL_NAME, fromGroupSite, GOOGLE_BUSINESS_NAME, GROUP_NAME } from "./groupSource.js";
+import { bioLink, catalogLink, linkedInLink, fromHospitalitySite, HOSPITALITY_NAME, COMPANY_INSTAGRAM_NAME, fromCompanyInstagram, fromGoogleBusiness, fromOwnerPersonal, fromYandexMaps, YANDEX_MAPS_NAME, mapListing, OWNER_PERSONAL_NAME, fromGroupSite, GOOGLE_BUSINESS_NAME, GROUP_NAME } from "./groupSource.js";
 import { escapeHtml } from "./telegram.js";
 import { isDataCenterTown } from "./visitBots.js";
 import {
@@ -119,6 +119,7 @@ function source(f: VisitFacts): string {
   if (fromOwnerPersonal(f.campaign)) return OWNER_PERSONAL_NAME;
   if (bioLink(f.campaign)) return bioLink(f.campaign);
   if (catalogLink(f.campaign)) return catalogLink(f.campaign);
+  if (fromHospitalitySite(f.campaign, f.referrer)) return HOSPITALITY_NAME;
   if (linkedInLink(f.campaign, f.referrer)) return linkedInLink(f.campaign, f.referrer);
   if (f.campaign) return `إعلان (${escapeHtml(f.campaign.slice(0, 60))})`;
   return f.referrer ? escapeHtml(f.referrer) : "دخول مباشر";

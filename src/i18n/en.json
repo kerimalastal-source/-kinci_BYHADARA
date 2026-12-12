@@ -5343,6 +5343,7 @@
       "bingPlaces": "Bing Places",
       "appleMaps": "Apple Maps",
       "linkedin": "LinkedIn",
+      "hospitality": "HADARA Hospitality website",
       "ownerPersonal": "Owner's personal Instagram",
       "companyInstagram": "Company Instagram (bio link)",
       "catalog": "PDF catalogue (link inside)",
@@ -5488,6 +5489,7 @@
         "yandexMaps": "Yandex Maps",
         "bingPlaces": "Bing Places",
         "linkedin": "LinkedIn (our posts)",
+        "hospitality": "HADARA Hospitality website",
         "appleMaps": "Apple Maps",
         "referral": "Recommended by someone",
         "none": "Other / not known"

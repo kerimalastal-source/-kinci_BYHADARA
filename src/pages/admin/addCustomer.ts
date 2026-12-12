@@ -50,6 +50,7 @@ export const SOURCES: Record<string, string> = {
   bingPlaces: "utm_source=bing_places · utm_medium=organic · utm_campaign=bing-places",
   appleMaps: "utm_source=apple_maps · utm_medium=organic · utm_campaign=apple-maps",
   linkedin: "utm_source=linkedin · utm_medium=social · utm_campaign=company-page",
+  hospitality: "utm_source=hadarahospitality · utm_medium=referral · utm_campaign=footer",
   referral: "utm_source=referral",
   none: ""
 };
