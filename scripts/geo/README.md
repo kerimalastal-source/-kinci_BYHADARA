@@ -20,3 +20,13 @@ hadararealestate.com page. The same competitors lead most answers: propertyturke
 12/20), deal-tr.com (9), emlakplatform.com.tr (6), immigrantinvest.com (5), istanbul.com (3).
 
 Do not change the questions; add new ones at the end only, so older months stay comparable.
+
+Google AI features baseline (Search Console → Performance → Search appearance «Generative AI
+features», file the owner sent 2026-12-13, data to 2026-12-10): last 3 months **7 clicks, 548
+impressions** (first impression 10/10). Last 28 days 6 clicks / 421 impressions vs 1 / 119 the 28
+days before; ~25/day in December, about 10% of all search impressions. 82% of impressions are blog
+articles (district guides and Turkish property terms lead: Zeytinburnu ar 40, Bakırköy/Ataköy ru 34,
+Emlak Konut vs TOKİ en 24, aidat en 18), projects 10%. Clicks: Fişekhane, Kat İrtifakı (ru), Lotus
+Yaşam, Emlak Konut projects (ar, fa), Kentsel Dönüşüm (ar), Ispartakule guide (fa). Mobile only
+(7/369; desktop 0/172). The «In short» summaries went live 2026-12-09, so the next file shows
+whether they help. Ask the owner for this file each month with the main Search Console file.
