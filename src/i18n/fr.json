@@ -5366,6 +5366,7 @@
     "language": "Message dans la langue du client : {language}",
     "history": "Historique du client",
     "labels": {
+      "tourOffer": "Proposer une visite vidéo gratuite",
       "welcome": "Accueil et premier contact",
       "call": "Proposer un appel",
       "info": "Envoyer infos et prix",
@@ -5374,6 +5375,7 @@
     }
   },
   "whatsappTemplates": {
+    "tourOffer": "Bonjour {name}, ici l'équipe HADARA Real Estate. Nous serions ravis d'organiser pour vous une visite privée en vidéo concernant {topic}, gratuite et sans engagement : nous vous montrons le projet en direct et répondons à vos questions. Quel jour et quelle heure vous conviennent ?",
     "welcome": "Bonjour {name}, ici l'équipe HADARA Real Estate. Merci de nous avoir contactés au sujet de {topic}. Nous serons ravis de vous aider — quel moment vous conviendrait pour en parler ?",
     "call": "Bonjour {name}, ici l'équipe HADARA Real Estate. Nous aimerions vous appeler pour parler de {topic}. Aujourd'hui ou demain vous conviendrait-il, et à quelle heure ?",
     "info": "Bonjour {name}, ici l'équipe HADARA Real Estate. Nous pouvons vous envoyer les informations et les prix actuels concernant {topic}. Préférez-vous les recevoir ici sur WhatsApp ou par e-mail ?",
@@ -5538,6 +5540,25 @@
       "error": "Enregistrement impossible. Veuillez réessayer.",
       "needs0037": "Le journal d’activité fonctionne après la mise à jour 0037 de la base de données.",
       "last": "Dernière activité : {what} · {date}"
+    },
+    "whatsappReply": {
+      "title": "Répondre sur WhatsApp",
+      "open": "Vous pouvez répondre d'ici jusqu'à {time}, heure d'Istanbul (24 heures après le dernier message du client). Le message part du numéro de l'entreprise et apparaît aussi dans l'application WhatsApp Business.",
+      "closed": "Plus de 24 heures se sont écoulées depuis le dernier message du client ({date}) ; WhatsApp ne permet plus de répondre d'ici. Écrivez-lui depuis votre téléphone avec « Réponse prête sur WhatsApp ».",
+      "placeholder": "Écrivez votre réponse au client…",
+      "send": "Envoyer sur WhatsApp",
+      "sending": "Envoi…",
+      "sent": "Message envoyé ✓",
+      "sentNotLogged": "Message envoyé, mais il n'a pas pu être enregistré dans l'historique.",
+      "empty": "Écrivez d'abord le message.",
+      "errors": {
+        "window": "La fenêtre de 24 heures est fermée ; impossible de répondre d'ici. Écrivez-lui depuis votre téléphone.",
+        "token": "L'envoi depuis le panneau n'est pas encore activé : la clé WhatsApp manque dans les réglages du site.",
+        "meta": "WhatsApp a refusé le message : {detail}",
+        "failed": "Envoi impossible, réessayez.",
+        "session": "Votre session a expiré ; reconnectez-vous.",
+        "forbidden": "Réservé aux administrateurs."
+      }
     },
     "moveTo": "Déplacer vers",
     "openRecord": "Ouvrir la fiche",
