@@ -429,8 +429,16 @@ export const blogPosts: BlogPost[] = [
     slug: "taxes-and-tapu-fees",
     priority: 6,
     published: "2026-09-23",
-    updated: "2026-10-07",
+    updated: "2026-12-12",
     relatedProjects: ["lotus-yali", "lotus-koru-2", "beylikduzu-living"],
+    sources: [
+      { title: "Harçlar Kanunu (Kanun Numarası: 492)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.492.pdf" },
+      { title: "Emlak Vergisi Kanunu (Kanun Numarası: 1319)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.1319.pdf" },
+      { title: "7566 sayılı Kanun, Resmî Gazete 19.12.2025, sayı 33112", url: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251219-1.htm" },
+      { title: "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599), Resmî Gazete 24.11.2026", url: "https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm" },
+      { title: "GİB, 2026 Değerli Konut Vergisi Rehberi", url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fbeyannamerehberi%2F2026%2F2026_Degerli_Konut_Vergisi_Rehberi.pdf" },
+      { title: "Taşınmaz Ticareti Hakkında Yönetmelikte Değişiklik, Resmî Gazete 01.10.2026", url: "https://www.resmigazete.gov.tr/eskiler/2026/10/20261001-1-1.htm" },
+    ],
     coverImage: { src: "/images/blog/taxes-and-tapu-fees.jpg", width: 1536, height: 1024 }
   },
   {
