@@ -51,6 +51,11 @@
       "source": "/tr/:path*",
       "destination": "/:path*",
       "permanent": true
+    },
+    {
+      "source": "/apple-maps",
+      "destination": "/?utm_source=apple_maps&utm_medium=organic&utm_campaign=apple-maps",
+      "permanent": false
     }
   ],
   "rewrites": [

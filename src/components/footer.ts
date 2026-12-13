@@ -1,4 +1,4 @@
-import { t, link } from "../i18n";
+import { t, link, getLocale } from "../i18n";
 import { cookieSettingsLink } from "./cookieConsent";
 import { renderBrand, BRAND_FULL } from "./brand";
 import { CONSULTANCY_SEGMENT } from "../seo/routes";
@@ -19,6 +19,15 @@ const SITE_EMAIL = "info@byhadara.com";
 const GROUP_NAME = "BYHADARA Group";
 export const GROUP_LINKEDIN = "https://www.linkedin.com/company/146747112/";
 
+// The sister company in BYHADARA Group, linked in the visitor's language where its site has it
+// (mirror of the HADARA Real Estate line in the hospitality site's footer). rel="noopener" only, so
+// the hospitality site can see where the visitor came from.
+const HOSPITALITY_URL = "https://www.hadarahospitality.com";
+const HOSPITALITY_LOCALES = ["ar", "fr", "ru"];
+export function hospitalityHref(locale: string): string {
+  return HOSPITALITY_LOCALES.includes(locale) ? `${HOSPITALITY_URL}/${locale}` : `${HOSPITALITY_URL}/`;
+}
+
 // The registered company behind the site. Kept in English in every language (owner's request, as on the hospitality site).
 const LEGAL_NAME = "HADARA INVESTMENT İNŞAAT SANAYİ VE TİCARET A.Ş.";
 
@@ -29,6 +38,7 @@ export function renderFooter(el: HTMLElement): void {
       <div class="site-footer__brand">
         ${renderBrand("footer")}
         <p class="site-footer__desc">${t("footer.description")}</p>
+        <p class="site-footer__sister">${t("footer.sisterLabel")} <bdi dir="ltr" lang="en" translate="no"><a href="${hospitalityHref(getLocale())}" target="_blank" rel="noopener">HADARA Hospitality</a></bdi></p>
         <div class="social-links" aria-label="${t("footer.followUs")}">
           ${SOCIAL_LINKS.map((s) => `<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.label}">${SOCIAL_ICONS[s.network]}</a>`).join("")}
         </div>

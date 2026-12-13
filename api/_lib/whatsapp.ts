@@ -14,6 +14,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { escapeHtml } from "./telegram.js";
 import { ISTANBUL } from "./bookingMessages.js";
 import { adCampaign } from "./whatsappAds.js";
+import { partnerLine } from "./marketerSignals.js";
 import { STAGE_AR } from "./followups.js";
 
 /** One message as the server keeps it. */
@@ -68,6 +69,12 @@ function messageText(m: RawMessage): string {
   return caption ? `[${label}] ${caption.trim()}` : `[${label}]`;
 }
 
+/**
+ * Numbers that are not customers: Meta's own WhatsApp notification number (it sent "Your WhatsApp
+ * account is successfully connected…" when the number was linked on 2026-12-12).
+ */
+export const IGNORED_SENDERS = new Set(["447710173736"]);
+
 /** The customer messages in one webhook call (statuses, echoes and other numbers are left out). */
 export function parseWebhook(body: unknown, phoneNumberId?: string): WaMessage[] {
   const out: WaMessage[] = [];
@@ -87,7 +94,7 @@ export function parseWebhook(body: unknown, phoneNumberId?: string): WaMessage[]
       if (allowed.length && !allowed.includes(value.metadata?.phone_number_id ?? "")) continue;
       const names = new Map((value.contacts ?? []).map((c) => [c.wa_id ?? "", c.profile?.name ?? ""]));
       for (const m of value.messages ?? []) {
-        if (!m.id || !m.from || !/^\d{6,20}$/.test(m.from)) continue;
+        if (!m.id || !m.from || !/^\d{6,20}$/.test(m.from) || IGNORED_SENDERS.has(m.from)) continue;
         const seconds = Number(m.timestamp);
         const referral = m.referral?.source_type === "ad" && m.referral.source_id ? m.referral : null;
         out.push({
@@ -198,6 +205,8 @@ export function newCustomerAlert(m: WaMessage, reference: string): string {
     lines.push(`📣 بدون إعلان (تواصل مباشر)`);
   }
   lines.push("", `✉️ ${escapeHtml(m.text.length > 500 ? `${m.text.slice(0, 500)}…` : m.text)}`, "");
+  const partner = partnerLine(m.name, m.text);
+  if (partner) lines.push(partner);
   lines.push(`🕒 ‎${clock(m.at)} (توقيت إسطنبول)`);
   lines.push(`🗂️ حُفظ في سجل الزبائن: <a href="https://www.hadararealestate.com/ar/admin/customers?q=${encodeURIComponent(reference)}">${escapeHtml(reference)}</a>`);
   return lines.join("\n");

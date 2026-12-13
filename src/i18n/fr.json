@@ -105,6 +105,7 @@
   },
   "footer": {
     "description": "HADARA, votre partenaire immobilier à Istanbul depuis 2014, vous accompagne du choix du bon logement ou investissement jusqu'à la remise des clés.",
+    "sisterLabel": "Également dans BYHADARA Group :",
     "quickLinks": "Liens rapides",
     "getInTouch": "Nous contacter",
     "followUs": "Suivez-nous",
@@ -3669,18 +3670,26 @@
     },
     "taxes-and-tapu-fees": {
       "category": "Taxes et frais",
-      "title": "Frais de Tapu et taxes en Turquie : le budget de l'acheteur",
-      "excerpt": "Au-delà du prix : droits de Tapu de 4 %, évaluation, traductions, taxe foncière annuelle et charges courantes à prévoir pour acheter en Turquie.",
+      "title": "Frais de Tapu et taxes en Turquie 2026 : budget de l'achat",
+      "excerpt": "Au-delà du prix en 2026 : droits de Tapu de 4 %, pénalité pour sous-déclaration, plafond de la taxe foncière, évaluation et charges en Turquie.",
+      "summary": [
+        "Les droits de Tapu représentent 4 % de la valeur déclarée : 2 % pour l'acheteur et 2 % pour le vendeur selon la loi sur les droits n° 492.",
+        "Depuis la loi n° 7566, déclarer un prix inférieur au prix réel est sanctionné par la totalité de la différence de droits impayée, au lieu de 25 %.",
+        "Les propriétaires paient une taxe foncière annuelle dont la hausse 2026 a été plafonnée ; au-delà de 17 711 000 TRY, la taxe sur les logements de valeur peut s'appliquer."
+      ],
       "body": [
         "Le prix du logement représente la plus grande part de votre budget, mais pas la seule. Acheter un bien en Turquie implique aussi des droits d'enregistrement du titre de propriété, quelques frais de documents et de services, puis des charges courantes une fois propriétaire. Rien de tout cela n'est inhabituel, mais l'acheteur qui connaît ces coûts à l'avance peut comparer les projets de façon équitable et éviter les surprises le jour du rendez-vous au cadastre. Ce guide les regroupe en trois familles : les droits réglés à l'enregistrement, les autres frais de l'achat et les coûts liés à la propriété du logement.",
         "## Les droits d'enregistrement du titre de propriété (Tapu)",
-        "Le principal coût ponctuel correspond aux droits d'enregistrement, réglés au bureau du cadastre lors de l'enregistrement de la vente. Ils s'élèvent à 4 % de la valeur déclarée du bien. Sur les pages projets du site de HADARA, les prix s'entendent TVA incluse et les frais d'enregistrement du titre de propriété (4 %) ne sont pas inclus : prévoyez-les donc comme une ligne distincte de votre budget. Avant le rendez-vous, vérifiez que votre contrat précise clairement ce que comprend le prix et la manière dont ces frais seront pris en charge.",
+        "Le principal coût ponctuel correspond aux droits d'enregistrement, réglés au bureau du cadastre lors de l'enregistrement de la vente. Ils s'élèvent à 4 % de la valeur déclarée du bien. Sur les pages projets du site de HADARA, ces frais ne sont pas inclus dans les prix, et les prix s'entendent TVA incluse sauf mention contraire sur la page : prévoyez-les donc comme une ligne distincte de votre budget. Avant le rendez-vous, vérifiez que votre contrat précise clairement ce que comprend le prix et la manière dont ces frais seront pris en charge.",
         "La valeur déclarée compte, car les droits sont calculés sur cette base, et elle doit refléter le prix réellement payé. Une valeur volontairement sous-évaluée pour réduire les droits peut poser problème plus tard, par exemple lors de la revente du bien ou lorsque sa valeur doit être prouvée pour une demande de citoyenneté ou de permis de séjour.",
         "## Les autres frais de l'achat",
         "L'acheteur étranger a besoin d'un rapport d'évaluation officiel établi par une société d'expertise agréée, dont les honoraires font partie du budget d'achat. Les documents ont généralement leur propre coût : traductions assermentées du passeport et des autres pièces, frais de notaire pour une procuration, apostille ou légalisation consulaire des documents établis à l'étranger, et traducteur assermenté au rendez-vous du cadastre si vous ne parlez pas turc. Votre banque peut aussi facturer les virements internationaux et la conversion de devises, et certains acheteurs choisissent de faire appel à un avocat, dont les honoraires doivent être convenus à l'avance.",
         "Si vous achetez en vue de la citoyenneté turque, ajoutez les frais officiels de permis de séjour, de dossier et de passeport pour chaque membre de la famille, ainsi que les honoraires des avocats qui préparent et suivent le dossier de citoyenneté. Ces postes dépendent de la taille de votre famille et des barèmes officiels en vigueur ; c'est pourquoi nous établissons une estimation pour chaque cas.",
         "## Les coûts liés à la propriété",
         "Une fois le bien enregistré à votre nom, une taxe foncière annuelle est due à la municipalité. Son taux est fixé par la loi et dépend du bien et de la municipalité : demandez donc le montant actuel pour le logement que vous choisissez. Dans une résidence, les charges mensuelles de gestion, appelées aidat, couvrent les services communs comme la sécurité, le nettoyage, les jardins et les piscines ; elles varient d'un projet à l'autre et il est utile de se renseigner avant l'achat. Vous ouvrirez aussi des abonnements d'électricité, d'eau, de gaz naturel et d'internet, qui peuvent entraîner des frais de raccordement ou des dépôts de garantie. Enfin, la Turquie impose aux logements une assurance obligatoire contre les tremblements de terre, appelée DASK, renouvelée chaque année.",
+        "## Ce qui change en 2026",
+        "Plusieurs décisions officielles comptent pour un achat en 2026. Selon la loi sur les droits n° 492, les droits de Tapu sont de 2 % pour l'acheteur et de 2 % pour le vendeur, soit 4 % de la valeur déclarée au total : le contrat de vente doit donc préciser qui paie quelle part. La loi n° 7566, publiée au Journal officiel le 19 décembre 2025, a alourdi la pénalité en cas d'enregistrement d'une vente à un prix inférieur au prix réel : elle est désormais égale à la totalité de la différence de droits impayée, au lieu de 25 %. Depuis le 1er décembre 2026, le système de paiement sécurisé du ministère du Commerce peut aussi être utilisé pour les ventes immobilières : l'argent de l'acheteur reste bloqué à la banque jusqu'au transfert du titre, son usage est facultatif dans un premier temps, et des frais d'utilisation sont déduits du montant versé au vendeur.",
+        "Pour les propriétaires, la même loi a limité la hausse 2026 de la valeur servant au calcul de la taxe foncière annuelle : elle ne peut pas dépasser trois fois la valeur de 2025. Le taux de réévaluation pour 2026, publié au Journal officiel le 24 novembre 2026, est de 27,83 % ; selon la loi sur la taxe foncière, ce taux sert à augmenter la valeur fiscale des bâtiments et des terrains, et le Président peut réduire cette hausse. Les logements dont la valeur fiscale dépasse 17 711 000 TRY en 2026 peuvent aussi être soumis à la taxe sur les logements de valeur. Ces chiffres changent chaque année : c'est pourquoi nous les confirmons à nouveau pour le logement que vous choisissez.",
         "## Planifier votre budget en toute sérénité",
         "Le plus simple est de demander une estimation écrite des coûts pour le logement précis que vous envisagez, incluant les droits d'enregistrement, le rapport d'évaluation, les frais de traduction et de notaire, ainsi que les charges courantes prévues. Si vous comptez un jour louer ou revendre le logement, interrogez un comptable qualifié sur l'imposition des revenus locatifs et de la vente. Gardez à l'esprit que les taxes, frais et taux sont fixés par la législation en vigueur et peuvent évoluer : ils doivent donc être confirmés à nouveau pour chaque achat, avant toute signature.",
         "HADARA, votre partenaire immobilier à Istanbul, prépare un détail clair des coûts pour chaque logement qui vous intéresse, afin que vous compariez les projets sur l'ensemble des dépenses et pas seulement sur le prix. Contactez-nous pour vos questions, ou réservez une visite privée en vidéo pour découvrir d'abord les logements et préparer votre séjour à Istanbul."
@@ -4867,12 +4876,14 @@
       "new": "Nouvelles",
       "active": "En cours",
       "closed": "Terminées",
+      "partners": "Commerciaux",
       "all": "Toutes"
     },
     "empty": {
       "new": "Aucune nouvelle demande.",
       "active": "Aucune demande en cours.",
       "closed": "Aucune demande terminée.",
+      "partners": "Aucun commercial ni société de commercialisation.",
       "all": "Aucune demande pour le moment."
     },
     "noResults": "Aucun résultat pour cette recherche.",
@@ -4901,6 +4912,11 @@
     "saved": "Statut enregistré.",
     "notesSaved": "Notes enregistrées.",
     "moved": "La demande de {name} est passée à « {status} ».",
+    "movedParty": "{name} est passé dans l’onglet « {tab} ».",
+    "looksPartner": {
+      "agency": "⚠️ Ce message semble venir d’une société de commercialisation immobilière. Si c’est le cas, choisissez « Société de commercialisation » comme type de contact.",
+      "marketer": "⚠️ Ce message semble venir d’un commercial ou intermédiaire immobilier. Si c’est le cas, choisissez « Commercial ou intermédiaire » comme type de contact."
+    },
     "saveError": "Impossible d'enregistrer. Réessayez.",
     "loadError": "Impossible de charger les demandes. Actualisez la page.",
     "labels": {
@@ -5303,6 +5319,8 @@
       "yandexMaps": "Yandex Maps",
       "bingPlaces": "Bing Places",
       "appleMaps": "Apple Plans (Apple Maps)",
+      "linkedin": "LinkedIn",
+      "hospitality": "Site HADARA Hospitality",
       "ownerPersonal": "Instagram personnel du propriétaire",
       "companyInstagram": "Instagram de l'entreprise (lien bio)",
       "catalog": "Catalogue PDF (lien dans le catalogue)",
@@ -5359,6 +5377,7 @@
     "language": "Message dans la langue du client : {language}",
     "history": "Historique du client",
     "labels": {
+      "tourOffer": "Proposer une visite vidéo gratuite",
       "welcome": "Accueil et premier contact",
       "call": "Proposer un appel",
       "info": "Envoyer infos et prix",
@@ -5367,6 +5386,7 @@
     }
   },
   "whatsappTemplates": {
+    "tourOffer": "Bonjour {name}, ici l'équipe HADARA Real Estate. Nous serions ravis d'organiser pour vous une visite privée en vidéo concernant {topic}, gratuite et sans engagement : nous vous montrons le projet en direct et répondons à vos questions. Quel jour et quelle heure vous conviennent ?",
     "welcome": "Bonjour {name}, ici l'équipe HADARA Real Estate. Merci de nous avoir contactés au sujet de {topic}. Nous serons ravis de vous aider — quel moment vous conviendrait pour en parler ?",
     "call": "Bonjour {name}, ici l'équipe HADARA Real Estate. Nous aimerions vous appeler pour parler de {topic}. Aujourd'hui ou demain vous conviendrait-il, et à quelle heure ?",
     "info": "Bonjour {name}, ici l'équipe HADARA Real Estate. Nous pouvons vous envoyer les informations et les prix actuels concernant {topic}. Préférez-vous les recevoir ici sur WhatsApp ou par e-mail ?",
@@ -5445,6 +5465,8 @@
         "googleBusiness": "Fiche Google (Maps)",
         "yandexMaps": "Yandex Maps",
         "bingPlaces": "Bing Places",
+        "linkedin": "LinkedIn (nos publications)",
+        "hospitality": "Site HADARA Hospitality",
         "appleMaps": "Apple Plans (Apple Maps)",
         "referral": "Recommandé par quelqu'un",
         "none": "Autre / inconnu"
@@ -5481,6 +5503,14 @@
     "budget": "Budget approximatif",
     "budgetNone": "Non défini",
     "needs0032": "Le budget et l’étape « Pas de réponse » fonctionnent après la mise à jour 0032 de la base de données.",
+    "needs0047": "Le type de contact fonctionne après l’exécution de la mise à jour 0047 de la base de données.",
+    "party": "Type de contact",
+    "parties": {
+      "customer": "Client",
+      "marketer": "Commercial ou intermédiaire",
+      "agency": "Société de commercialisation"
+    },
+    "partnersHidden": "{count} commerciaux et sociétés de commercialisation hors du pipeline",
     "lostReason": "Pourquoi perdu ?",
     "lostPlaceholder": "p. ex. Acheté ailleurs, budget",
     "followUp": "Prochaine relance",
@@ -5523,6 +5553,25 @@
       "error": "Enregistrement impossible. Veuillez réessayer.",
       "needs0037": "Le journal d’activité fonctionne après la mise à jour 0037 de la base de données.",
       "last": "Dernière activité : {what} · {date}"
+    },
+    "whatsappReply": {
+      "title": "Répondre sur WhatsApp",
+      "open": "Vous pouvez répondre d'ici jusqu'à {time}, heure d'Istanbul (24 heures après le dernier message du client). Le message part du numéro de l'entreprise et apparaît aussi dans l'application WhatsApp Business.",
+      "closed": "Plus de 24 heures se sont écoulées depuis le dernier message du client ({date}) ; WhatsApp ne permet plus de répondre d'ici. Écrivez-lui depuis votre téléphone avec « Réponse prête sur WhatsApp ».",
+      "placeholder": "Écrivez votre réponse au client…",
+      "send": "Envoyer sur WhatsApp",
+      "sending": "Envoi…",
+      "sent": "Message envoyé ✓",
+      "sentNotLogged": "Message envoyé, mais il n'a pas pu être enregistré dans l'historique.",
+      "empty": "Écrivez d'abord le message.",
+      "errors": {
+        "window": "La fenêtre de 24 heures est fermée ; impossible de répondre d'ici. Écrivez-lui depuis votre téléphone.",
+        "token": "L'envoi depuis le panneau n'est pas encore activé : la clé WhatsApp manque dans les réglages du site.",
+        "meta": "WhatsApp a refusé le message : {detail}",
+        "failed": "Envoi impossible, réessayez.",
+        "session": "Votre session a expiré ; reconnectez-vous.",
+        "forbidden": "Réservé aux administrateurs."
+      }
     },
     "moveTo": "Déplacer vers",
     "openRecord": "Ouvrir la fiche",

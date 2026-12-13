@@ -17,7 +17,7 @@ async function database() {
     await db.exec(readFileSync(new URL(file, MIGRATIONS), "utf8"));
   }
   // Re-runnable.
-  for (const file of ["0021_automated_visits.sql", "0022_clean_visit_stats.sql", "0023_clean_behavior_consent.sql", "0030_datacenter_contacts.sql", "0031_server_screen.sql", "0035_strict_us_cn.sql", "0036_tall_desktop.sql", "0044_server_desktop.sql"]) {
+  for (const file of ["0021_automated_visits.sql", "0022_clean_visit_stats.sql", "0023_clean_behavior_consent.sql", "0030_datacenter_contacts.sql", "0031_server_screen.sql", "0035_strict_us_cn.sql", "0036_tall_desktop.sql", "0044_server_desktop.sql", "0046_contact_probe.sql"]) {
     await db.exec(readFileSync(new URL(file, MIGRATIONS), "utf8"));
   }
   return db;
@@ -245,4 +245,47 @@ test("a server-like desktop needs steady human use to count (0044)", async () =>
 
 test("0044 is ASCII only", () => {
   assert.ok(/^[\x00-\x7f]*$/.test(readFileSync(new URL("0044_server_desktop.sql", MIGRATIONS), "utf8")));
+});
+
+test("a direct desktop visit to the contact page with no sign of a person is automated (0046)", async () => {
+  const db = await database();
+  const at = new Date(Date.now() - 3600 * 1000).toISOString();
+  const plus = (s) => new Date(Date.parse(at) + s * 1000).toISOString();
+  const profile = (n, screen, os, tz, device = "desktop") =>
+    Promise.all([
+      db.query("insert into public.visitor_profiles (session_id, screen, os, tz) values ($1, $2, $3, $4)", [id(n), screen, os, tz]),
+      db.query("insert into public.visitor_devices (session_id, device) values ($1, $2)", [id(n), device])
+    ]);
+  // The form-spam crawlers of 7/12-9/12: /contact straight away, one page, nothing reported.
+  await visit(db, 61, "/contact", plus(0), { city: "Bangkok", country: "TH" });
+  await profile(61, "1920x1080", "Windows", "Asia/Bangkok");
+  await visit(db, 62, "/ar/contact", plus(60), { city: "Leverkusen", country: "DE" });
+  await profile(62, "1920x1080", "Windows", "Asia/Tokyo");
+  // People: a desktop visitor who read and touched the page, one who sent the form, one who
+  // came from a search, a phone, and a direct desktop visit to another page.
+  await visit(db, 63, "/contact", plus(120), { city: "Dubai", country: "AE" });
+  await profile(63, "1920x1200", "Windows", "Asia/Dubai");
+  await db.query("insert into public.visitor_engagement (session_id, view_id, path, active_seconds, scroll_pct, interactions) values ($1, 'v', '/contact', 40, 70, 9)", [id(63)]);
+  await visit(db, 64, "/contact", plus(180), { city: "Kuwait City", country: "KW" });
+  await profile(64, "1920x1080", "Windows", "Asia/Kuwait");
+  await db.query("insert into public.visitor_actions (session_id, action, target) values ($1, 'form_sent', 'contact')", [id(64)]);
+  await visit(db, 65, "/contact", plus(240), { referrer: "google.com", city: "Riyadh", country: "SA" });
+  await profile(65, "1920x1080", "Windows", "Asia/Riyadh");
+  await db.query("insert into public.visitor_engagement (session_id, view_id, path, active_seconds, scroll_pct, interactions) values ($1, 'v', '/contact', 10, 30, 1)", [id(65)]);
+  await visit(db, 66, "/ar/contact", plus(300), { city: "Istanbul", country: "TR" });
+  await profile(66, "390x844", "iOS", "Europe/Istanbul", "mobile");
+  await db.query("insert into public.visitor_engagement (session_id, view_id, path, active_seconds, scroll_pct, interactions) values ($1, 'v', '/ar/contact', 12, 18, 1)", [id(66)]);
+  await visit(db, 67, "/projects", plus(360), { city: "Istanbul", country: "TR" });
+  await profile(67, "1440x900", "macOS", "Europe/Istanbul");
+  await db.query("insert into public.visitor_engagement (session_id, view_id, path, active_seconds, scroll_pct, interactions) values ($1, 'v', '/projects', 20, 40, 3)", [id(67)]);
+
+  const rows = (await db.query("select session_id, contacted, automated from public.visit_verdicts(now() - interval '1 day')")).rows;
+  const of = (n) => rows.find((r) => r.session_id === id(n));
+  for (const n of [61, 62]) assert.equal(of(n).automated, true, `visit ${n}`);
+  for (const n of [63, 64, 65, 66, 67]) assert.equal(of(n).automated, false, `visit ${n}`);
+  assert.equal(of(64).contacted, true);
+});
+
+test("0046 is ASCII only", () => {
+  assert.ok(/^[\x00-\x7f]*$/.test(readFileSync(new URL("0046_contact_probe.sql", MIGRATIONS), "utf8")));
 });

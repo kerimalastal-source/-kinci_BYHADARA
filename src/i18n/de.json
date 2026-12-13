@@ -105,6 +105,7 @@
   },
   "footer": {
     "description": "HADARA ist seit 2014 Ihr Immobilienpartner in Istanbul und begleitet Sie von der Wahl des passenden Zuhauses oder der richtigen Investition bis zur Schlüsselübergabe.",
+    "sisterLabel": "Ebenfalls in der BYHADARA Group:",
     "quickLinks": "Schnellzugriff",
     "getInTouch": "Kontakt aufnehmen",
     "followUs": "Folgen Sie uns",
@@ -3825,18 +3826,26 @@
     },
     "taxes-and-tapu-fees": {
       "category": "Steuern & Gebühren",
-      "title": "Tapu-Gebühren und Steuern in der Türkei: Kosten für Käufer",
-      "excerpt": "Mehr als der Kaufpreis: 4 % Tapu-Gebühr, Gutachten, Übersetzungen, jährliche Grundsteuer und laufende Kosten beim Immobilienkauf in der Türkei.",
+      "title": "Tapu-Gebühr und Grundsteuer in der Türkei 2026: Käuferkosten",
+      "excerpt": "Mehr als der Kaufpreis 2026: 4 % Tapu-Gebühr, neue Strafe bei zu niedrig erklärtem Preis, Grenze für die Grundsteuer, Gutachten und laufende Kosten.",
+      "summary": [
+        "Die Tapu-Gebühr beträgt 4 % des erklärten Werts: 2 % für den Käufer und 2 % für den Verkäufer nach dem Gebührengesetz Nr. 492.",
+        "Seit Gesetz Nr. 7566 wird ein zu niedrig erklärter Preis mit der vollen nicht gezahlten Gebührendifferenz bestraft statt mit 25 % davon.",
+        "Eigentümer zahlen eine jährliche Grundsteuer, deren Anstieg 2026 begrenzt wurde; über 17.711.000 TRY kann die Steuer auf wertvolle Wohnungen anfallen."
+      ],
       "body": [
         "Der Preis einer Wohnung ist der größte Posten Ihres Budgets, aber nicht der einzige. Zum Immobilienkauf in der Türkei gehören auch eine Tapu-Gebühr, einige Kosten für Dokumente und Dienstleistungen sowie laufende Kosten, sobald Sie Eigentümer sind. Keiner dieser Posten ist ungewöhnlich, doch wer sie im Voraus kennt, kann Projekte fair vergleichen und Überraschungen am Tag des Termins beim Grundbuchamt vermeiden. Dieser Ratgeber fasst die Kosten in drei Gruppen zusammen: die bei der Eintragung fällige Gebühr, die weiteren Kosten des Kaufs und die Kosten des Eigentums.",
         "## Die Tapu-Gebühr (Grunderwerbsgebühr)",
-        "Die größte einmalige Ausgabe ist die Tapu-Gebühr, die beim Grundbuchamt bei der Eintragung des Verkaufs bezahlt wird. Sie beträgt 4 % des erklärten Immobilienwerts. Auf den Projektseiten der HADARA-Website verstehen sich die Preise inklusive Mehrwertsteuer (KDV), die Tapu-Gebühr von 4 % ist jedoch nicht enthalten. Planen Sie sie daher als eigenen Posten in Ihrem Budget ein. Achten Sie vor dem Termin darauf, dass Ihr Vertrag klar festhält, was der Preis umfasst und wie die Gebühr geregelt wird.",
+        "Die größte einmalige Ausgabe ist die Tapu-Gebühr, die beim Grundbuchamt bei der Eintragung des Verkaufs bezahlt wird. Sie beträgt 4 % des erklärten Immobilienwerts. Auf den Projektseiten der HADARA-Website ist die Tapu-Gebühr nicht in den Preisen enthalten, und die Preise verstehen sich inklusive Mehrwertsteuer (KDV), sofern die Seite nichts anderes angibt. Planen Sie die Gebühr daher als eigenen Posten in Ihrem Budget ein. Achten Sie vor dem Termin darauf, dass Ihr Vertrag klar festhält, was der Preis umfasst und wie die Gebühr geregelt wird.",
         "Der erklärte Wert ist wichtig, weil die Gebühr auf seiner Grundlage berechnet wird, und er sollte dem tatsächlich gezahlten Preis entsprechen. Ein zu niedrig angesetzter Wert, um die Gebühr zu senken, kann später Probleme verursachen, zum Beispiel beim Verkauf der Immobilie oder wenn ihr Wert für einen Antrag auf Staatsbürgerschaft oder Aufenthaltserlaubnis nachgewiesen werden muss.",
         "## Weitere Kosten des Kaufs",
         "Ein ausländischer Käufer benötigt ein amtliches Bewertungsgutachten eines lizenzierten Gutachterunternehmens, dessen Honorar zum Kaufbudget gehört. Auch Dokumente bringen meist eigene Kosten mit sich: beeidigte Übersetzungen Ihres Reisepasses und anderer Unterlagen, Notargebühren für eine Vollmacht, eine Apostille oder konsularische Legalisation für im Ausland ausgestellte Dokumente und ein beeidigter Dolmetscher beim Termin im Grundbuchamt, falls Sie kein Türkisch sprechen. Ihre Bank kann zudem Gebühren für Auslandsüberweisungen und den Währungsumtausch berechnen, und manche Käufer arbeiten mit einem Anwalt, dessen Honorar vorab vereinbart werden sollte.",
         "Wenn Sie für die türkische Staatsbürgerschaft kaufen, kommen die amtlichen Gebühren für Aufenthaltserlaubnisse, den Antrag und die Reisepässe jedes Familienmitglieds hinzu sowie die Honorare der Anwälte, die die Staatsbürgerschaftsakte vorbereiten und begleiten. Diese Posten hängen von der Größe Ihrer Familie und den geltenden amtlichen Gebührenordnungen ab, weshalb wir für jeden Fall eine eigene Schätzung erstellen.",
         "## Die Kosten des Eigentums",
         "Sobald die Immobilie auf Ihren Namen eingetragen ist, wird an die örtliche Gemeinde eine jährliche Grundsteuer gezahlt. Ihr Satz ist gesetzlich festgelegt und hängt von der Immobilie und der Gemeinde ab; fragen Sie daher nach dem aktuellen Betrag für die Wohnung, die Sie wählen. In einer Wohnanlage deckt eine monatliche Verwaltungsgebühr für das Gebäude, die Aidat heißt, gemeinsame Leistungen wie Sicherheitsdienst, Reinigung, Gärten und Pools ab; sie unterscheidet sich von Projekt zu Projekt, und es lohnt sich, vor dem Kauf danach zu fragen. Außerdem schließen Sie Verträge für Strom, Wasser, Erdgas und Internet ab, die mit Anschlusskosten oder Kautionen verbunden sein können. Darüber hinaus gibt es in der Türkei eine Pflicht-Erdbebenversicherung für Wohnungen, DASK genannt, die jedes Jahr erneuert wird.",
+        "## Was sich 2026 geändert hat",
+        "Für einen Kauf im Jahr 2026 sind mehrere amtliche Entscheidungen wichtig. Nach dem Gebührengesetz Nr. 492 beträgt die Tapu-Gebühr 2 % für den Käufer und 2 % für den Verkäufer, insgesamt also 4 % des erklärten Werts; der Kaufvertrag sollte daher festhalten, wer welchen Teil zahlt. Das Gesetz Nr. 7566, am 19. Dezember 2025 im Amtsblatt veröffentlicht, hat die Strafe für die Eintragung eines Verkaufs unter dem tatsächlichen Preis erhöht: Sie entspricht jetzt der vollen nicht gezahlten Gebührendifferenz statt 25 % davon. Seit dem 1. Dezember 2026 kann bei Immobilienverkäufen außerdem das sichere Zahlungssystem des Handelsministeriums genutzt werden: Das Geld des Käufers bleibt bei der Bank gesperrt, bis die Eigentumsurkunde übertragen ist, die Nutzung ist in der ersten Phase freiwillig, und eine Nutzungsgebühr wird vom Betrag abgezogen, den der Verkäufer erhält.",
+        "Für Eigentümer hat dasselbe Gesetz den Anstieg des Werts, nach dem die jährliche Grundsteuer berechnet wird, für 2026 begrenzt: Er darf höchstens das Dreifache des Werts von 2025 betragen. Der Neubewertungssatz für 2026, am 24. November 2026 im Amtsblatt bekanntgegeben, liegt bei 27,83 %; nach dem Grundsteuergesetz dient er dazu, den Steuerwert von Gebäuden und Grundstücken zu erhöhen, und der Staatspräsident kann diese Erhöhung senken. Wohnungen mit einem Steuerwert über 17.711.000 TRY im Jahr 2026 können zudem der Steuer auf wertvolle Wohnungen unterliegen. Diese Zahlen ändern sich jedes Jahr, deshalb bestätigen wir sie für die Wohnung, die Sie wählen, jeweils neu.",
         "## Ihr Budget mit Zuversicht planen",
         "Am einfachsten ist es, sich für genau die Einheit, die Sie in Betracht ziehen, eine schriftliche Kostenschätzung geben zu lassen, die die Tapu-Gebühr, das Bewertungsgutachten, Übersetzungs- und Notarkosten sowie die erwarteten laufenden Kosten umfasst. Wenn Sie die Wohnung vermieten oder eines Tages verkaufen möchten, fragen Sie einen qualifizierten Steuerberater nach den Steuern auf Mieteinnahmen und auf den Verkauf. Bitte denken Sie daran, dass Steuern, Gebühren und Sätze durch die aktuelle Rechtslage festgelegt sind und sich ändern können; sie sollten daher vor jeder Unterschrift für den jeweiligen Kauf erneut bestätigt werden.",
         "HADARA, Ihr Immobilienpartner in Istanbul, erstellt für jede Wohnung, die Sie interessiert, eine klare Kostenaufstellung, damit Sie Projekte anhand des Gesamtbildes und nicht nur nach dem Preis vergleichen können. Kontaktieren Sie uns mit Ihren Fragen oder buchen Sie eine private Videobesichtigung, um die Wohnungen zuerst kennenzulernen und Ihren Besuch in Istanbul zu planen."
@@ -5031,12 +5040,14 @@
       "new": "Neu",
       "active": "In Bearbeitung",
       "closed": "Abgeschlossen",
+      "partners": "Vermarkter",
       "all": "Alle"
     },
     "empty": {
       "new": "Keine neuen Anfragen.",
       "active": "Keine Anfragen in Bearbeitung.",
       "closed": "Keine abgeschlossenen Anfragen.",
+      "partners": "Keine Vermarkter oder Vermarktungsfirmen.",
       "all": "Noch keine Anfragen."
     },
     "noResults": "Keine Treffer für Ihre Suche.",
@@ -5065,6 +5076,11 @@
     "saved": "Status gespeichert.",
     "notesSaved": "Notizen gespeichert.",
     "moved": "Anfrage von {name} verschoben nach „{status}“.",
+    "movedParty": "{name} wurde in den Tab „{tab}“ verschoben.",
+    "looksPartner": {
+      "agency": "⚠️ Diese Nachricht scheint von einer Immobilien-Vermarktungsfirma zu stammen. Wählen Sie dann „Vermarktungsfirma“ als Kontaktart.",
+      "marketer": "⚠️ Diese Nachricht scheint von einem Immobilienvermarkter oder Makler zu stammen. Wählen Sie dann „Vermarkter oder Makler“ als Kontaktart."
+    },
     "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
     "loadError": "Anfragen konnten nicht geladen werden. Seite neu laden.",
     "labels": {
@@ -5467,6 +5483,8 @@
       "yandexMaps": "Yandex Maps",
       "bingPlaces": "Bing Places",
       "appleMaps": "Apple Karten (Apple Maps)",
+      "linkedin": "LinkedIn",
+      "hospitality": "Website von HADARA Hospitality",
       "ownerPersonal": "Persönliches Instagram des Inhabers",
       "companyInstagram": "Instagram des Unternehmens (Bio-Link)",
       "catalog": "PDF-Katalog (Link im Katalog)",
@@ -5523,6 +5541,7 @@
     "language": "Nachricht in der Sprache des Kunden: {language}",
     "history": "Kundenhistorie",
     "labels": {
+      "tourOffer": "Kostenlose Videobesichtigung anbieten",
       "welcome": "Begrüßung & Erstkontakt",
       "call": "Um Anruf bitten",
       "info": "Details & Preise senden",
@@ -5531,6 +5550,7 @@
     }
   },
   "whatsappTemplates": {
+    "tourOffer": "Guten Tag {name}, hier ist das Team von HADARA Real Estate. Gern zeigen wir Ihnen in einer privaten Videobesichtigung alles zu {topic}, kostenlos und unverbindlich: Wir zeigen Ihnen das Projekt live und beantworten Ihre Fragen direkt. Welcher Tag und welche Uhrzeit passen Ihnen?",
     "welcome": "Guten Tag {name}, hier ist das Team von HADARA Real Estate. Vielen Dank für Ihre Kontaktaufnahme bezüglich {topic}. Wir helfen Ihnen gern – wann passt es Ihnen für ein Gespräch?",
     "call": "Guten Tag {name}, hier ist das Team von HADARA Real Estate. Wir würden Sie gern anrufen, um alles zu {topic} mit Ihnen zu besprechen. Passt es Ihnen heute oder morgen, und zu welcher Uhrzeit am besten?",
     "info": "Guten Tag {name}, hier ist das Team von HADARA Real Estate. Gern senden wir Ihnen die Details und aktuellen Preise zu {topic}. Möchten Sie sie hier auf WhatsApp oder per E-Mail erhalten?",
@@ -5609,6 +5629,8 @@
         "googleBusiness": "Google-Profil (Maps)",
         "yandexMaps": "Yandex Maps",
         "bingPlaces": "Bing Places",
+        "linkedin": "LinkedIn (unsere Beiträge)",
+        "hospitality": "Website von HADARA Hospitality",
         "appleMaps": "Apple Karten (Apple Maps)",
         "referral": "Von jemandem empfohlen",
         "none": "Sonstiges / unbekannt"
@@ -5645,6 +5667,14 @@
     "budget": "Ungefähres Budget",
     "budgetNone": "Nicht festgelegt",
     "needs0032": "Das Budget und die Phase „Keine Antwort“ funktionieren nach Ausführung von Datenbank-Update 0032.",
+    "needs0047": "Die Kontaktart funktioniert, sobald das Datenbank-Update 0047 ausgeführt ist.",
+    "party": "Kontaktart",
+    "parties": {
+      "customer": "Kunde",
+      "marketer": "Vermarkter oder Makler",
+      "agency": "Vermarktungsfirma"
+    },
+    "partnersHidden": "{count} Vermarkter und Vermarktungsfirmen außerhalb der Vertriebsphasen",
     "lostReason": "Warum verloren?",
     "lostPlaceholder": "z. B. anderswo gekauft, Budget",
     "followUp": "Nächste Nachfassung",
@@ -5687,6 +5717,25 @@
       "error": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
       "needs0037": "Das Aktivitätsprotokoll funktioniert nach Ausführung von Datenbank-Update 0037.",
       "last": "Zuletzt: {what} · {date}"
+    },
+    "whatsappReply": {
+      "title": "Auf WhatsApp antworten",
+      "open": "Sie können hier bis {time} Uhr Istanbuler Zeit antworten (24 Stunden nach der letzten Nachricht des Kunden). Die Nachricht wird von der Firmennummer gesendet und erscheint auch in der WhatsApp-Business-App.",
+      "closed": "Seit der letzten Nachricht des Kunden ({date}) sind mehr als 24 Stunden vergangen, danach erlaubt WhatsApp keine Antwort von hier. Schreiben Sie ihm vom Telefon mit „Fertige Antwort auf WhatsApp“.",
+      "placeholder": "Ihre Antwort an den Kunden…",
+      "send": "Auf WhatsApp senden",
+      "sending": "Wird gesendet…",
+      "sent": "Nachricht gesendet ✓",
+      "sentNotLogged": "Nachricht gesendet, konnte aber nicht im Verlauf gespeichert werden.",
+      "empty": "Bitte zuerst die Nachricht schreiben.",
+      "errors": {
+        "window": "Das 24-Stunden-Fenster ist geschlossen; eine Antwort von hier ist nicht möglich. Schreiben Sie vom Telefon.",
+        "token": "Das Senden aus dem Admin-Bereich ist noch nicht eingerichtet: Der WhatsApp-Schlüssel fehlt in den Website-Einstellungen.",
+        "meta": "WhatsApp hat die Nachricht abgelehnt: {detail}",
+        "failed": "Senden fehlgeschlagen, bitte erneut versuchen.",
+        "session": "Ihre Sitzung ist abgelaufen; bitte erneut anmelden.",
+        "forbidden": "Nur für Administratoren."
+      }
     },
     "moveTo": "Verschieben nach",
     "openRecord": "Datensatz öffnen",

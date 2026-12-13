@@ -131,3 +131,52 @@ export function catalogLink(campaign: string | null | undefined): string {
     ? "كتالوج فيلا مرمرة هيفن (PDF)"
     : "كتالوج مشاريع حضارة (PDF)";
 }
+
+// Visits from LinkedIn (owner 2026-12-13). Our weekly posts on the company page link here with
+// "utm_source=linkedin · utm_medium=social · utm_campaign=company-page"; a plain referrer of
+// linkedin.com or lnkd.in (the LinkedIn link shortener) is counted too. Free, not an ad.
+
+function isLinkedInHost(value: string | null | undefined): boolean {
+  if (!value) return false;
+  let host = value.trim().toLowerCase();
+  try {
+    if (/^https?:\/\//.test(host)) host = new URL(host).hostname;
+  } catch {
+    // Not a URL: use the text as a host name.
+  }
+  host = host.split("/")[0].replace(/^(www|m)\./, "");
+  return host === "linkedin" || host === "linkedin.com" || host.endsWith(".linkedin.com") || host === "lnkd.in";
+}
+
+/** "منشور صفحتنا على لينكدإن" for our tagged post links, "لينكدإن" for any other LinkedIn link, else "". */
+export function linkedInLink(campaign: string | null | undefined, referrer: string | null | undefined): string {
+  if (campaign && param(campaign, "utm_medium").toLowerCase() === "paid") return "";
+  if (campaign && isLinkedInHost(param(campaign, "utm_source"))) return "منشور صفحتنا على لينكدإن";
+  if (!campaign && isLinkedInHost(referrer)) return "لينكدإن";
+  return "";
+}
+
+// Visits from the sister company's website, HADARA Hospitality (hadarahospitality.com). Its
+// footer links here with rel="noopener" only, so the referrer arrives (owner 2026-12-13); a
+// "utm_source=hadarahospitality" tag counts too. Free, not an ad.
+
+export const HOSPITALITY_NAME = "موقع حضارة للضيافة (HADARA Hospitality)";
+
+function isHospitalityHost(value: string | null | undefined): boolean {
+  if (!value) return false;
+  let host = value.trim().toLowerCase();
+  try {
+    if (/^https?:\/\//.test(host)) host = new URL(host).hostname;
+  } catch {
+    // Not a URL: use the text as a host name.
+  }
+  host = host.split("/")[0].replace(/^www\./, "");
+  return host === "hadarahospitality" || host === "hadarahospitality.com" || host.endsWith(".hadarahospitality.com");
+}
+
+/** True when the visit came from the HADARA Hospitality website (its tag or its referrer). */
+export function fromHospitalitySite(campaign: string | null | undefined, referrer: string | null | undefined): boolean {
+  if (campaign && param(campaign, "utm_medium").toLowerCase() === "paid") return false;
+  if (campaign && isHospitalityHost(param(campaign, "utm_source"))) return true;
+  return !campaign && isHospitalityHost(referrer);
+}

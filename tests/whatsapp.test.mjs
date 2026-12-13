@@ -36,6 +36,16 @@ test("parseWebhook reads texts, media labels and the ad referral, and skips othe
   assert.equal(parseWebhook(statuses).length, 0);
 });
 
+test("parseWebhook skips Meta's own notification number", () => {
+  const body = webhook([
+    { id: "wamid.M", from: "447710173736", timestamp: "1765496040", type: "text", text: { body: "Your WhatsApp account is successfully connected" } },
+    { id: "wamid.N", from: "96599887766", timestamp: "1765496050", type: "text", text: { body: "hi" } }
+  ]);
+  const out = parseWebhook(body, "PN1");
+  assert.equal(out.length, 1);
+  assert.equal(out[0].waId, "96599887766");
+});
+
 test("validSignature accepts only Meta's HMAC of the exact body", () => {
   const raw = JSON.stringify(webhook([textMessage("wamid.A", 1, "hi")]));
   const sig = "sha256=" + createHmac("sha256", "APPSECRET").update(raw).digest("hex");

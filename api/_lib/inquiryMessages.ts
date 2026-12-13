@@ -1,6 +1,7 @@
 // Texts for the inquiries inbox (api/inquiry.ts): the team's Telegram alert and email
 // (Arabic), and the "we received your message" email to the visitor in their language.
 import { escapeHtml } from "./telegram.js";
+import { partnerLine } from "./marketerSignals.js";
 import { SITE_LANGUAGE_AR, TEAM_INBOX, TEAM_PHONE, fill, layout, ltrSpan, rowsHtml, type SiteLocale } from "./bookingMessages.js";
 
 export type InquiryKind = "contact" | "property_request" | "consultation";
@@ -84,6 +85,8 @@ export function teamTelegram(d: InquiryDetails): string {
     const message = d.message.length > TELEGRAM_MESSAGE_MAX ? `${d.message.slice(0, TELEGRAM_MESSAGE_MAX)}…` : d.message;
     lines.push("", `💬 ${escapeHtml(message)}`);
   }
+  const partner = partnerLine(d.name, d.subject, d.message, ...d.summaryAr.map(([, v]) => v));
+  if (partner) lines.push("", partner);
   lines.push("", `<a href="${escapeHtml(inboxUrl(d.origin))}">فتح صندوق الاستفسارات</a>`);
   return lines.join("\n");
 }

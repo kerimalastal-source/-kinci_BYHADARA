@@ -3,7 +3,7 @@ import { requireAdmin } from "../../auth/session";
 import { escapeHtml } from "../../utils/html";
 import { fetchTourBookings, type TourBooking } from "../../data/tourBookings";
 import { fetchInquiries, type Inquiry } from "../../data/inquiries";
-import { OPEN_STAGES, STAGES, budgetLabel, fetchCrmLeads, leadFor, saveCrmLead, type CrmLead, type Stage } from "../../data/crm";
+import { OPEN_STAGES, STAGES, budgetLabel, fetchCrmLeads, isPartner, leadFor, saveCrmLead, type CrmLead, type Stage } from "../../data/crm";
 import { adminHero, adminNav } from "./nav";
 import { groupCustomers, type Customer } from "./customers";
 import { followUpTag, money, projectName, stageLabel } from "./crmForm";
@@ -76,7 +76,7 @@ export function renderAdminPipeline(main: HTMLElement): void {
         ${addCustomerHtml()}
         <div class="admin-kpis" data-pipeline-kpis></div>
         <div class="pipeline-board" data-pipeline-board aria-live="polite"><p>${t("common.loading")}</p></div>
-        <p class="admin-bookings__note">${t("adminCrm.boardNote", { days: CLOSED_DAYS })}</p>
+        <p class="admin-bookings__note">${t("adminCrm.boardNote", { days: CLOSED_DAYS })} <span data-pipeline-partners></span></p>
       </div>
     </section>`;
 
@@ -89,18 +89,24 @@ export function renderAdminPipeline(main: HTMLElement): void {
 
   const paint = () => {
     const cutoff = Date.now() - CLOSED_DAYS * 86_400_000;
-    const cards: Card[] = customers
-      .map((customer) => {
-        const lead = leadFor(leads, customer.keys);
-        return { customer, lead, stage: lead?.stage ?? "new" };
-      })
+    // Marketers and marketing companies are not buyers: they stay out of the board (migration 0047).
+    const all = customers.map((customer) => {
+      const lead = leadFor(leads, customer.keys);
+      return { customer, lead, stage: lead?.stage ?? "new" } as Card;
+    });
+    const partners = all.filter((c) => isPartner(c.lead)).length;
+    const cards: Card[] = all
+      .filter((c) => !isPartner(c.lead))
       .filter((c) => OPEN_STAGES.includes(c.stage) || Date.parse(c.lead?.stage_changed_at ?? c.customer.last) >= cutoff);
+    const partnersEl = main.querySelector<HTMLElement>("[data-pipeline-partners]");
+    if (partnersEl) partnersEl.innerHTML = partners ? `<a href="${link("/admin/inquiries")}#partners">${t("adminCrm.partnersHidden", { count: partners })}</a>` : "";
+    const saleLeads = leads.filter((l) => !isPartner(l));
 
-    const open = leads.filter((l) => OPEN_STAGES.includes(l.stage) && l.stage !== "new");
+    const open = saleLeads.filter((l) => OPEN_STAGES.includes(l.stage) && l.stage !== "new");
     const monthStart = `${istanbulDay(Date.now()).slice(0, 7)}-01`;
-    const wonMonth = leads.filter((l) => l.stage === "won" && l.won_at && istanbulDay(Date.parse(l.won_at)) >= monthStart);
+    const wonMonth = saleLeads.filter((l) => l.stage === "won" && l.won_at && istanbulDay(Date.parse(l.won_at)) >= monthStart);
     const today = istanbulDay(Date.now());
-    const followToday = leads.filter((l) => OPEN_STAGES.includes(l.stage) && l.follow_up_at && istanbulDay(Date.parse(l.follow_up_at)) <= today).length;
+    const followToday = saleLeads.filter((l) => OPEN_STAGES.includes(l.stage) && l.follow_up_at && istanbulDay(Date.parse(l.follow_up_at)) <= today).length;
     const tile = (label: string, value: string, note = "", warn = false) =>
       `<div class="admin-kpi${warn ? " admin-kpi--warn" : ""}"><p class="admin-kpi__label">${label}</p><p class="admin-kpi__value" dir="ltr">${value}</p>${note ? `<p class="admin-kpi__note" dir="ltr">${note}</p>` : ""}</div>`;
     kpis.innerHTML = [
@@ -154,10 +160,10 @@ export function renderAdminPipeline(main: HTMLElement): void {
       { keys: customer.keys, name: customer.name, email: customer.emails[0] ?? null, phone: customer.phones[0] ?? null },
       { stage: select.value as Stage }
     );
-    if (!saved || saved === "needs0032") {
+    if (!saved || typeof saved === "string") {
       select.disabled = false;
       select.value = existing?.stage ?? "new";
-      window.alert(t(saved ? "adminCrm.needs0032" : "adminCrm.saveError"));
+      window.alert(t(saved ? `adminCrm.${saved}` : "adminCrm.saveError"));
       return;
     }
     leads = [saved, ...leads.filter((l) => l.id !== saved.id)];

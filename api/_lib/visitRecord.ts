@@ -127,10 +127,19 @@ export async function recordVisit(view: PageView, geo: Geo, origin: string, opti
   }
 
   // A visit that starts like a crawler (the US or China, Meta's 2000x2000 check, a tall or
-  // server-like desktop) gets no alert, no edit and no 🔥 while it looks automated:
+  // server-like desktop, a direct desktop visit to the contact page) gets no alert, no edit and no 🔥 while it looks automated:
   // refreshAlert() sends its alert once
   // the visitor's use shows a person (owner's request 2026-11-02).
-  const hold = alertHold({ country: landing.country, tz: view.tz, screen: view.screen, device: view.device || null, os: view.os ?? null });
+  const hold = alertHold({
+    country: landing.country,
+    tz: view.tz,
+    screen: view.screen,
+    device: view.device || null,
+    os: view.os ?? null,
+    referrer: landing.referrer,
+    campaign: view.campaign,
+    landingPath: landing.path
+  });
   if (hold && !messageId) {
     console.info(`track: alert held: ${hold} (${landing.city ?? "?"}, ${landing.country ?? "?"})`);
     return;

@@ -8,12 +8,13 @@ import { adminHero, adminNav, queryParam } from "./nav";
 import { whatsappReplies } from "./replies";
 import { sourceLabel } from "./stats";
 import { fetchCrmLeads, leadFor, personKeys, phoneKey, saveCrmLead, type CrmLead } from "../../data/crm";
-import { crmFormHtml, followUpTag, readCrmForm, stageTag, syncCrmForm } from "./crmForm";
+import { crmFormHtml, followUpTag, partyTag, readCrmForm, stageTag, syncCrmForm } from "./crmForm";
 import { SOURCES, countryOptions, linkCountryToPhone } from "./addCustomer";
 import { getPhoneValue, isPhoneValid, renderPhoneInput, setPhoneInvalid, setPhoneValue } from "../../components/phoneInput";
 import { toWesternDigits } from "../../utils/numbers";
 import { activitiesOf, addActivity, deleteActivity, fetchActivities, type CrmActivity } from "../../data/crmActivities";
-import { activityLogHtml, readActivityForm } from "./activityLog";
+import { activityLogHtml, readActivityForm, whatsappReplyHtml } from "./activityLog";
+import { sendWhatsAppReply } from "../../data/whatsappSend";
 
 /**
  * Customers (/admin/customers): every inquiry and video tour booking grouped by person —
@@ -220,6 +221,7 @@ function renderCustomer(c: Customer, open: boolean, lead: CrmLead | null | undef
       <span class="customer-card__counts">
         ${inquiries ? `<span class="admin-tag">${t("adminCustomers.inquiries", { count: inquiries })}</span>` : ""}
         ${tours ? `<span class="admin-tag admin-tag--confirmed">${t("adminCustomers.tours", { count: tours })}</span>` : ""}
+        ${partyTag(lead)}
         ${lead !== undefined ? stageTag(lead?.stage ?? "new") : latestInquiry ? `<span class="booking-status inquiry-status--${latestInquiry.status}">${t(`adminInquiries.status.${latestInquiry.status}`)}</span>` : ""}
         ${followUpTag(lead ?? null)}
       </span>
@@ -241,6 +243,7 @@ function renderCustomer(c: Customer, open: boolean, lead: CrmLead | null | undef
       </div>
       ${editFormHtml(c)}
       ${lead !== undefined ? crmFormHtml(c.id, lead, projects) : `<p class="admin-panel__hint">${t("adminCrm.unavailable")}</p>`}
+      ${lead && activities ? whatsappReplyHtml(lead.id, activitiesOf(activities, lead.id), c.phones[0] ?? "") : ""}
       ${lead !== undefined ? activityLogHtml(c.id, activities && activitiesOf(activities, lead?.id)) : ""}
       <h3 class="customer-card__history">${t("adminCustomers.history")}</h3>
       <ol class="customer-entries">${c.entries.map(entryHtml).join("")}</ol>
@@ -431,8 +434,8 @@ export function renderAdminCustomers(main: HTMLElement): void {
       read.changes
     );
     button.disabled = false;
-    if (!saved || saved === "needs0032") {
-      notice.textContent = t(saved ? "adminCrm.needs0032" : "adminCrm.saveError");
+    if (!saved || typeof saved === "string") {
+      notice.textContent = t(saved ? `adminCrm.${saved}` : "adminCrm.saveError");
       notice.classList.remove("booking-card__error--ok");
       return;
     }
@@ -461,7 +464,7 @@ export function renderAdminCustomers(main: HTMLElement): void {
     let lead = leadFor(leads, customer.keys);
     if (!lead) {
       const created = await saveCrmLead(null, { keys: customer.keys, name: customer.name, email: customer.emails[0] ?? null, phone: customer.phones[0] ?? null }, {});
-      if (created && created !== "needs0032") {
+      if (created && typeof created !== "string") {
         lead = created;
         leads = [created, ...leads];
       }
@@ -471,6 +474,38 @@ export function renderAdminCustomers(main: HTMLElement): void {
     if (!added || added === "needs0037") return say(added ? "adminCrm.activity.needs0037" : "adminCrm.activity.error");
     activities = (await fetchActivities().catch(() => null)) ?? [added, ...activities];
     repaint(customer, form.closest(".customer-card")!, "[data-activity-notice]", t("adminCrm.activity.added"));
+  });
+
+  // Reply on WhatsApp from the company number (within 24 hours of the customer's last message).
+  listEl.addEventListener("submit", async (e) => {
+    const form = (e.target as Element).closest<HTMLFormElement>("[data-wa-send]");
+    if (!form) return;
+    e.preventDefault();
+    const card = form.closest(".customer-card");
+    const customer = customers.find((c) => card?.querySelector(`[data-crm-form="${CSS.escape(c.id)}"]`));
+    const notice = form.querySelector<HTMLElement>("[data-wa-notice]")!;
+    const say = (message: string, ok = false) => {
+      notice.textContent = message;
+      notice.classList.toggle("booking-card__error--ok", ok);
+    };
+    const textarea = form.querySelector<HTMLTextAreaElement>("textarea")!;
+    const text = textarea.value.trim();
+    if (!text) return say(t("adminCrm.whatsappReply.empty"));
+    if (!card || !customer) return;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    button.disabled = true;
+    say(t("adminCrm.whatsappReply.sending"), true);
+    const result = await sendWhatsAppReply(form.dataset.waSend ?? "", text, form.dataset.waPhone ?? "");
+    button.disabled = false;
+    if (!result.ok) {
+      return say(
+        result.error === "meta"
+          ? t("adminCrm.whatsappReply.errors.meta", { detail: result.detail ?? "" })
+          : t(`adminCrm.whatsappReply.errors.${result.error}`)
+      );
+    }
+    if (activities) activities = (await fetchActivities().catch(() => null)) ?? activities;
+    repaint(customer, card, "[data-wa-notice]", t(result.logged ? "adminCrm.whatsappReply.sent" : "adminCrm.whatsappReply.sentNotLogged"));
   });
 
   listEl.addEventListener("click", async (e) => {
