@@ -25,6 +25,17 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "site-residential-compound-turkey",
+    priority: -44,
+    published: "2026-12-14",
+    relatedProjects: ["referans-beylikduzu", "beylikduzu-living", "lotus-yali"],
+    sources: [
+      { title: "Kat Mülkiyeti Kanunu (634)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.634.pdf" },
+      { title: "7579 sayılı Kanun · Resmî Gazete 33261 (22/5/2026)", url: "https://www.resmigazete.gov.tr/eskiler/2026/05/20260522-1.htm" },
+    ],
+    coverImage: { src: "/images/blog/site-residential-compound-turkey.jpg", width: 1500, height: 1000 }
+  },
+  {
     slug: "european-or-asian-side-istanbul",
     priority: -43,
     published: "2026-12-11",
