@@ -25,6 +25,18 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "renting-out-your-property",
+    priority: -45,
+    published: "2026-12-15",
+    relatedProjects: ["lotus-sisli", "tual-comfort", "referans-beylikduzu"],
+    sources: [
+      { title: "Türk Borçlar Kanunu (6098)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf" },
+      { title: "Gelir Vergisi Genel Tebliği (Seri No: 328) · Resmî Gazete 32695 (17/10/2024)", url: "https://www.resmigazete.gov.tr/eskiler/2024/10/20241017-5.htm" },
+      { title: "Konutların Turizm Amaçlı Kiralanması Faaliyetlerinin Düzenlenmesine İlişkin Yönetmelikte Değişiklik · Resmî Gazete 33413 (27/10/2026)", url: "https://www.resmigazete.gov.tr/eskiler/2026/10/20261027-2.htm" },
+    ],
+    coverImage: { src: "/images/blog/renting-out-your-property.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "site-residential-compound-turkey",
     priority: -44,
     published: "2026-12-14",
