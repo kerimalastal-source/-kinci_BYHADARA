@@ -25,6 +25,16 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "residence-closed-neighbourhoods",
+    priority: -46,
+    published: "2026-12-16",
+    relatedProjects: ["referans-beylikduzu", "lotus-yali", "sea-pearl-atakoy"],
+    sources: [
+      { title: "Göç İdaresi Başkanlığı · “İstanbul’da 39 İlçenin Yabancıların İkamet İzinlerine Kapatıldığı” İddialarına İlişkin Basın Açıklaması", url: "https://www.goc.gov.tr/istanbulda-39-ilcenin-yabancilarin-ikamet-izinlerine-kapatildigi-iddialarina-iliskin-basin-aciklamasi" },
+    ],
+    coverImage: { src: "/images/blog/residence-closed-neighbourhoods.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "renting-out-your-property",
     priority: -45,
     published: "2026-12-15",
