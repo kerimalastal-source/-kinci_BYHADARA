@@ -30,3 +30,10 @@ Emlak Konut vs TOKİ en 24, aidat en 18), projects 10%. Clicks: Fişekhane, Kat 
 Yaşam, Emlak Konut projects (ar, fa), Kentsel Dönüşüm (ar), Ispartakule guide (fa). Mobile only
 (7/369; desktop 0/172). The «In short» summaries went live 2026-12-09, so the next file shows
 whether they help. Ask the owner for this file each month with the main Search Console file.
+
+Second AI features reading (file of 2026-12-18, data to 2026-12-15): last 3 months **8 clicks, 648
+impressions**; last 28 days 7 / 479 vs 1 / 159. Daily impressions after the «In short» summaries
+(9–15 Dec) 12–29, about 22/day, the same as 1–8 Dec (about 22/day): no effect yet, too early (Google
+has to recrawl the articles). Pages lead as before (Zeytinburnu ar 49, Bakırköy/Ataköy ru 37,
+Fişekhane en 32 with the only page click, Emlak Konut vs TOKİ en 24, aidat en 19). Countries: Türkiye
+214, Russia 57; all 8 clicks on mobile (desktop 0/197). Next reading in January.
