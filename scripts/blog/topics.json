@@ -243,6 +243,24 @@
    "category": "Life in Turkey"
   },
   {
+   "slug": "vat-exemption-foreign-buyers",
+   "brief": "Search Console 2026-12-18: people search 'buying property in Turkey without taxes'. VAT (KDV) exemption for foreign buyers, ONLY from the official text of the VAT Law No. 3065, article 13/i (mevzuat: https://www.mevzuat.gov.tr/MevzuatMetin/1.5.3065.pdf; read it before writing): the exemption applies to the FIRST delivery of buildings built as a home or workplace, when the price is brought into Turkey as foreign currency, to foreign individuals not settled in Turkey (and Turkish citizens living abroad more than six months with a work or residence permit, and foreign companies without a base in Turkey); if the conditions turn out not to be met, the buyer is jointly liable with the seller for the unpaid tax, the penalty and interest; if the home is sold within three years (changed from one year by Law 7394), the untaxed VAT is paid with deferral interest before the title deed transfer. Explain it is not automatic: the developer and the buyer must meet the conditions, and resale homes are not a first delivery. Do NOT state any VAT rate, amount or saving; do not say every project qualifies. Prices on our site are VAT-inclusive unless the project page says otherwise. 'General information, not tax advice; conditions may change.' Source in 'sources': the law on mevzuat. Projects: buyukyali, dragos, casablu-vadi.",
+   "photo": "/images/projects/buyukyali/facade-sea.jpg",
+   "category": "Taxes & Fees"
+  },
+  {
+   "slug": "long-term-residence-permit-turkey",
+   "brief": "Search Console 2026-12-18: 'turkey permanent residency', 'turkey residency through property'. The long-term residence permit (uzun dönem ikamet izni), ONLY from the Law on Foreigners and International Protection No. 6458, articles 42-44 (mevzuat: https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6458.pdf; read them first): granted to foreigners who stayed in Turkey at least eight years without interruption on a residence permit, or meet conditions set by the ministry, with the ministry's approval, by the governorships; conditions in article 43 (eight years uninterrupted, no social assistance in the last three years, sufficient and regular income for oneself and family, valid health insurance, no threat to public order or security); rights in article 44 (most rights of Turkish citizens, except military service, voting and being elected, public office, duty-free vehicle import, with the President able to restrict them); read article 42 for the groups who cannot transfer to it and how other permit years count, and write only what it says. Link it to the property residence (short-term permit, article 31: foreigners who own property in Turkey) and to citizenship, without new figures; property residence amounts only as on the site. 'General information, not legal advice; conditions may change.' Projects: 1-3 ready homes (e.g. tual-comfort, referans-beylikduzu, lotus-yali).",
+   "photo": "/images/projects/hayat-flora/garden-homes.jpg",
+   "category": "Citizenship by Investment"
+  },
+  {
+   "slug": "istanbul-districts-for-buyers",
+   "brief": "Search Console 2026-12-18: 'районы стамбула', 'стамбул микрорайоны', 'شهرهای اطراف استانبول برای زندگی', 'best neighbourhood to live'. A short hub that helps a buyer choose between the districts we have guides for (Beylikdüzü, Büyükçekmece, Şişli, Bakırköy/Ataköy, Başakşehir, Beşiktaş, Pendik, Maltepe, Eyüpsultan/Göktürk, Küçükçekmece/Halkalı, Zeytinburnu, Ispartakule/Avcılar): European or Asian side, by the sea or by nature, central or calm, and one or two sentences per district from our own published guides ONLY, each pointing to its guide by name. Do not repeat the guides or compete with them, no rankings, no prices, no new figures. Projects: three from different districts (e.g. sea-pearl-atakoy, mesa-yenikent, dragos).",
+   "photo": "/images/projects/sea-pearl-atakoy/aerial-coast.jpg",
+   "category": "About Istanbul"
+  },
+  {
    "slug": "inheritance-property-turkey",
    "brief": "Inheritance of property in Turkey for foreign owners (miras/veraset): a general explanation only — that a title deed passes to heirs through a legal process, why families should keep documents in order and plan ahead, and that the rules depend on current law and each family's case; NO percentages, shares, taxes, fees, deadlines or article numbers; strongly advise confirming with a lawyer or notary. Keep it short and careful.",
    "photo": "/images/projects/lotus-manzara-guzelce/completed-villas.jpg",
