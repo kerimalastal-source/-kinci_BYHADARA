@@ -25,6 +25,16 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "vat-exemption-foreign-buyers",
+    priority: -48,
+    published: "2026-12-18",
+    relatedProjects: ["buyukyali", "dragos", "casablu-vadi"],
+    sources: [
+      { title: "Katma Değer Vergisi Kanunu (Kanun Numarası: 3065)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.3065.pdf" },
+    ],
+    coverImage: { src: "/images/blog/vat-exemption-foreign-buyers.jpg", width: 1125, height: 750 }
+  },
+  {
     slug: "utility-subscriptions-after-buying",
     priority: -47,
     published: "2026-12-17",
