@@ -1422,5 +1422,13 @@
     "headlineAr": "وادي بانوراما: فلل مستقلة بحدائق خاصة في باشاك شهير",
     "headlineEn": "Vadi Panorama: detached villas in Başakşehir",
     "photo": "/images/projects/vadi-panorama/villas-aerial.jpg"
+  },
+  {
+    "date": "2026-12-18",
+    "id": "maltepe-guide",
+    "topic": "مالتبه: دليل المنطقة",
+    "headlineAr": "مالتبه: الجانب الآسيوي من إسطنبول على البحر",
+    "headlineEn": "Maltepe: Istanbul's Asian side by the sea",
+    "photo": "/images/projects/dragos/aerial-islands.jpg"
   }
 ]
