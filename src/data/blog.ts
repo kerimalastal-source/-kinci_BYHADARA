@@ -25,6 +25,17 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "utility-subscriptions-after-buying",
+    priority: -47,
+    published: "2026-12-17",
+    relatedProjects: ["tual-comfort", "lotus-yali", "cadde-ispartakule"],
+    sources: [
+      { title: "İmar Kanunu (Kanun Numarası: 3194)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.3194.pdf" },
+      { title: "Afet Sigortaları Kanunu (Kanun Numarası: 6305)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6305.pdf" },
+    ],
+    coverImage: { src: "/images/blog/utility-subscriptions-after-buying.jpg", width: 1096, height: 731 }
+  },
+  {
     slug: "residence-closed-neighbourhoods",
     priority: -46,
     published: "2026-12-16",
