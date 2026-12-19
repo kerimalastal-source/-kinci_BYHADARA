@@ -2657,6 +2657,30 @@
     }
   },
   "blogData": {
+    "vat-exemption-foreign-buyers": {
+      "category": "Taxes & Fees",
+      "title": "VAT Exemption in Turkey for Foreign Property Buyers",
+      "excerpt": "VAT exemption in Turkey (KDV) for foreign buyers: who qualifies under Article 13/i, why it is not automatic, and the three-year resale rule.",
+      "summary": [
+        "Article 13/i of VAT Law No. 3065 exempts the first delivery of a newly built home or workplace from VAT when the price is brought into Turkey as foreign currency.",
+        "It covers foreign individuals not settled in Turkey, Turkish citizens living abroad for more than six months and institutions with no base in Turkey.",
+        "If the home is disposed of within three years, the uncollected VAT is paid with deferral interest before the title deed transaction."
+      ],
+      "body": [
+        "Many people who look at homes in Turkey from abroad type the same question into Google: can I buy property in Turkey without taxes? No purchase is free of every tax and fee, but Turkish law does contain one real exemption written for buyers who live abroad: an exemption from value added tax, called KDV in Turkish, on certain home purchases. It is often presented as a discount that every foreigner receives. It is not. This guide explains what the law actually says, who it covers, which homes it applies to, and which responsibilities the buyer keeps afterwards.",
+        "## What the law says: Article 13/i of the VAT Law",
+        "The exemption is found in Article 13, paragraph (i), of the Value Added Tax Law (Katma Değer Vergisi Kanunu, No. 3065). It exempts from VAT the delivery of homes and workplaces to certain buyers, on two conditions that the law states in the same sentence. First, it applies to the first delivery of buildings built as a home or a workplace. Second, the price must be brought into Turkey as foreign currency. When both conditions are met and the buyer belongs to one of the groups below, the sale is made without VAT. The title deed fee is a different charge under a different law and is not covered by this exemption; our article on tapu fees and property taxes explains it.",
+        "## Who can benefit",
+        "The law names three groups. The first is foreign individuals who are not settled in Turkey. The second is Turkish citizens who have lived abroad for more than six months with a work or residence permit, apart from an exception the law names. The third is institutions whose legal and business headquarters are not in Turkey and which do not earn income in Turkey through a workplace or a permanent representative. Notice that for a foreign individual the test is not the passport alone, but also not being settled in Turkey. If you already live in Turkey, ask a qualified accountant how this condition is assessed in your situation before you count on the exemption.",
+        "## Why the exemption is not automatic",
+        "The words first delivery matter. The exemption concerns the first sale of a newly built home by the company that sells it. A resale home bought from a previous owner is not a first delivery, so this exemption does not apply to it. The building must also have been built as a home or a workplace, and the price has to arrive in Turkey in foreign currency, so the way you transfer your payment is part of the condition and should be documented. Because the seller is the one who applies the exemption to the sale, the seller may ask you for documents showing that you meet the conditions. Not every project and not every sale qualifies, so ask the question for the exact home you are choosing.",
+        "## Two responsibilities the buyer keeps",
+        "The same paragraph of the law adds two rules that every buyer should know. If it is later found that the exemption was applied although the conditions were not met, the buyer is jointly liable with the seller for the tax that was not collected on time, for the tax loss penalty and for the late payment interest. In other words, a buyer cannot leave this matter entirely to the seller: an exemption applied without meeting the conditions can come back to the buyer.",
+        "The second rule concerns resale. If a home or workplace received under the exemption is disposed of within three years, the tax that was not collected at the time must be paid, together with deferral interest, by the person who disposes of it, before the title deed transaction. This period used to be one year; Law No. 7394 changed it to three years. A buyer who may sell within a few years should therefore include this in the plan from the start.",
+        "Before you sign, ask three questions: does this sale count as a first delivery, does the price in the offer include VAT, and which documents will the seller need from you for the exemption. On HADARA's website, prices include VAT unless the project page says otherwise. The page of CasaBlu Vadi in Beylikdüzü, for example, states that its starting prices come from the developer's price list and do not include VAT. CasaBlu Vadi, with delivery scheduled for November 2027, and Özak Dragos in Maltepe, with delivery planned for March 2027, are both under construction, while Büyükyalı on the Kazlıçeşme coast in Zeytinburnu is a seafront project whose listed prices include VAT. For each of them, whether the exemption can apply depends on the home, the seller and your own situation, so we ask the question for the exact home before you decide. This is general information, not tax advice: for your own situation, confirm with a qualified accountant. The conditions are per current law and may change.",
+        "HADARA, your real estate partner in Istanbul, explains what the price of each home includes and which taxes and fees to expect before you buy. Contact us with your questions, or book a private video tour to choose the homes that interest you, then visit Istanbul to see them in person."
+      ]
+    },
     "utility-subscriptions-after-buying": {
       "category": "Life in Turkey",
       "title": "Utilities in Turkey: Electricity, Water, Gas After Buying",
