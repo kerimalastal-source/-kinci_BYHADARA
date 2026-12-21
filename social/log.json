@@ -1446,5 +1446,13 @@
     "headlineAr": "احفظ المشاريع التي تعجبك واسأل عنها برسالة واحدة",
     "headlineEn": "Save the projects you like, ask in one message",
     "photo": "/images/projects/lotus-manzara-guzelce/completed-villas.jpg"
+  },
+  {
+    "date": "2026-12-21",
+    "id": "arsa-payi",
+    "topic": "حصة الأرض Arsa Payı",
+    "headlineAr": "حصة الأرض: ماذا تملك من أرض المبنى؟",
+    "headlineEn": "Land share: what you own of the building's land",
+    "photo": "/images/projects/referans-besiktas/aerial-courtyard.jpg"
   }
 ]
