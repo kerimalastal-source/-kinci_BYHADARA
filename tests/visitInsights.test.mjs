@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
-import { alertHold, classifyVisit, isServerDesktop, isTallDesktop, parseUserAgent, timeZoneMismatch, visitIntent } from "../.test-build/_lib/visitInsights.js";
+import { alertHold, classifyVisit, isOddScreen, isServerDesktop, isSilentDesktop, isTallDesktop, parseUserAgent, timeZoneMismatch, visitIntent } from "../.test-build/_lib/visitInsights.js";
 import { readVisits, visitReportMessage } from "../.test-build/_lib/visitReport.js";
 import { recordVisit } from "../.test-build/_lib/visitRecord.js";
 import { POST } from "../.test-build/track.js";
@@ -356,10 +356,36 @@ test("isContactProbe and classifyVisit: direct desktop visits to the contact pag
   // A person who reads or touches the page, or contacts us, is not.
   assert.notEqual(classifyVisit({ ...probe, country: "TH", tz: "Asia/Bangkok", pages: contact, engagement: [{ path: "/contact", active: 30, scroll: 60, interactions: 6 }] }).verdict, "bot");
   assert.equal(classifyVisit({ ...probe, pages: contact, actions: [{ action: "form_sent", target: "contact" }] }).verdict, "real");
-  // Other pages, phones, a referrer or a campaign are not concerned.
-  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/projects" }), null);
+  // Other pages are held as a direct desktop visit (0048); phones, a referrer or a campaign are not concerned.
+  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/projects" }), "direct desktop visit");
   assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/contact", referrer: "google.com" }), null);
   assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/contact", campaign: "utm_source=facebook" }), null);
   assert.equal(alertHold({ country: "TR", tz: "Europe/Istanbul", screen: "390x844", device: "mobile", os: "iOS", landingPath: "/ar/contact" }), null);
-  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/contact-us" }), null);
+  assert.equal(alertHold({ ...probe, country: "TH", tz: "Asia/Bangkok", landingPath: "/contact-us" }), "direct desktop visit");
+});
+
+test("isSilentDesktop, isOddScreen and classifyVisit: direct desktop visits and 480x720 screens (0048)", () => {
+  const silent = { device: "desktop", os: "Windows", country: "VN", tz: "Asia/Singapore", screen: "1920x1080", referrer: null };
+  const article = [{ path: "/blog/sisli-district-guide", at: 0 }];
+  // One page, nothing reported, nothing pressed: automated, and the alert waits.
+  assert.equal(isSilentDesktop(silent), true);
+  assert.equal(classifyVisit({ ...silent, pages: article }).verdict, "bot");
+  assert.equal(alertHold({ ...silent, landingPath: article[0].path }), "direct desktop visit");
+  // A person who reads or touches the page, opens a second page or contacts us is not.
+  assert.notEqual(classifyVisit({ ...silent, pages: article, engagement: [{ path: article[0].path, active: 40, scroll: 70, interactions: 5 }] }).verdict, "bot");
+  assert.notEqual(classifyVisit({ ...silent, country: "TR", tz: "Europe/Istanbul", pages: [{ path: "/", at: 0 }, { path: "/projects", at: 40 }] }).verdict, "bot");
+  assert.equal(classifyVisit({ ...silent, pages: article, actions: [{ action: "whatsapp", target: null }] }).verdict, "real");
+  // Phones, a referrer or a campaign are not concerned.
+  assert.equal(isSilentDesktop({ ...silent, referrer: "google.com" }), false);
+  assert.equal(isSilentDesktop({ ...silent, campaign: "utm_source=linkedin" }), false);
+  assert.equal(isSilentDesktop({ device: "mobile", os: "iOS" }), false);
+  assert.equal(alertHold({ country: "TR", tz: "Europe/Istanbul", screen: "390x844", device: "mobile", os: "iOS", landingPath: "/" }), null);
+  // 480x720: automated unless the visitor contacts us.
+  const odd = { device: "mobile", os: "iOS", country: "QA", tz: "Asia/Qatar", screen: "480x720", referrer: null };
+  const browse = [{ path: "/", at: 0 }, { path: "/projects", at: 12 }, { path: "/about", at: 30 }];
+  assert.equal(isOddScreen("480x720"), true);
+  assert.equal(isOddScreen("390x844"), false);
+  assert.equal(classifyVisit({ ...odd, pages: browse, engagement: [{ path: "/about", active: 26, scroll: 97, interactions: 3 }] }).verdict, "bot");
+  assert.equal(classifyVisit({ ...odd, pages: browse, actions: [{ action: "whatsapp", target: null }] }).verdict, "real");
+  assert.equal(alertHold({ ...odd, landingPath: "/" }), "480x720 screen");
 });

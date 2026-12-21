@@ -204,6 +204,28 @@ export function isContactProbe(f: {
 }
 
 /**
+ * A direct desktop visit to any page (owner 2026-12-21, migration 0048, extending 0046): no
+ * referrer and no campaign, on a desktop (not iOS or Android). Held from Telegram until the
+ * visitor shows a person; automated when it saw one page and reported nothing at all. In the
+ * week 14/12-20/12, 15 such visits passed the filter (mostly Windows, 1920x1080, a time zone
+ * that does not match the country, straight onto an article); since 25/9, 38, none contacted us.
+ */
+export function isSilentDesktop(f: {
+  device?: string | null;
+  os?: string | null;
+  referrer?: string | null;
+  campaign?: string | null;
+}): boolean {
+  if (f.device !== "desktop" || f.os === "iOS" || f.os === "Android") return false;
+  return !f.referrer && !f.campaign;
+}
+
+/** A 480x720 screen, the size of no real phone: the crawler from Santa Clara (migration 0048). */
+export function isOddScreen(screen?: string | null): boolean {
+  return screen === "480x720";
+}
+
+/**
  * Why a new visit's Telegram alert waits for proof of a person (owner's request
  * 2026-11-02, "no alerts for automated visits"), or null to send it at once. A 2000x2000
  * screen is Meta's check and is never released; a US or China visit is released by
@@ -225,7 +247,9 @@ export function alertHold(f: {
   if (isStrictGeo(f)) return "US or China";
   if (isTallDesktop(f.screen)) return "tall desktop screen";
   if (isServerDesktop(f)) return "server-like desktop";
-  return isContactProbe(f) ? "direct desktop visit to the contact page" : null;
+  if (isOddScreen(f.screen)) return "480x720 screen";
+  if (isContactProbe(f)) return "direct desktop visit to the contact page";
+  return isSilentDesktop(f) ? "direct desktop visit" : null;
 }
 
 /** Weighs the signals: automation, a server-like setup or robotic timing, against presses, input, reading and scrolling. */
@@ -300,6 +324,16 @@ export function classifyVisit(f: VisitFacts): VerdictResult {
   else if (isContactProbe(f) && !reported && !actions.length && pages.length === 1) {
     verdict = "bot";
     bot.push([3, "فتح صفحة التواصل مباشرة من كمبيوتر بلا أي تفاعل"]);
+  }
+  // Any other page opened the same way, with nothing reported, and a 480x720 screen
+  // (migration 0048, owner 2026-12-21).
+  else if (isSilentDesktop(f) && !reported && !actions.length && pages.length === 1) {
+    verdict = "bot";
+    bot.push([3, "فتح صفحة مباشرة من كمبيوتر بلا أي تفاعل"]);
+  }
+  else if (isOddScreen(f.screen)) {
+    verdict = "bot";
+    bot.push([3, "شاشة 480×720 لا تطابق أي جوال حقيقي"]);
   }
   else if (b >= 3 && h < 3) verdict = "bot";
   else if (h >= 2.5 && b <= 1.5) verdict = "real";
