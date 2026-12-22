@@ -25,6 +25,16 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "long-term-residence-permit-turkey",
+    priority: -49,
+    published: "2026-12-21",
+    relatedProjects: ["referans-beylikduzu", "lotus-yali", "sea-pearl-atakoy"],
+    sources: [
+      { title: "Yabancılar ve Uluslararası Koruma Kanunu (Kanun Numarası: 6458)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6458.pdf" },
+    ],
+    coverImage: { src: "/images/blog/long-term-residence-permit-turkey.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "vat-exemption-foreign-buyers",
     priority: -48,
     published: "2026-12-18",
