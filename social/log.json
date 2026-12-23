@@ -1462,5 +1462,13 @@
     "headlineAr": "ريفيرانس بشكتاش: مساكن حول حديقة مركزية بين نيشانتاشي والبوسفور",
     "headlineEn": "Referans Beşiktaş: homes around a central garden near the Bosphorus",
     "photo": "/images/projects/referans-besiktas/night-aerial-garden.jpg"
+  },
+  {
+    "date": "2026-12-23",
+    "id": "basaksehir-guide",
+    "topic": "باشاك شهير: دليل المنطقة",
+    "headlineAr": "باشاك شهير: منطقة مخطَّطة بين الحدائق في إسطنبول",
+    "headlineEn": "Başakşehir: a planned district among Istanbul's parks",
+    "photo": "/images/projects/vadi-panorama/valley-panorama.jpg"
   }
 ]
