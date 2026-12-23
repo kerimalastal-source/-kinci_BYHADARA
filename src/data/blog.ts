@@ -25,6 +25,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "istanbul-districts-for-buyers",
+    priority: -50,
+    published: "2026-12-22",
+    relatedProjects: ["sea-pearl-atakoy", "mesa-yenikent", "dragos"],
+    coverImage: { src: "/images/blog/istanbul-districts-for-buyers.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "long-term-residence-permit-turkey",
     priority: -49,
     published: "2026-12-21",

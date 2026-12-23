@@ -17,7 +17,7 @@ async function database() {
     await db.exec(readFileSync(new URL(file, MIGRATIONS), "utf8"));
   }
   // Re-runnable.
-  for (const file of ["0021_automated_visits.sql", "0022_clean_visit_stats.sql", "0023_clean_behavior_consent.sql", "0030_datacenter_contacts.sql", "0031_server_screen.sql", "0035_strict_us_cn.sql", "0036_tall_desktop.sql", "0044_server_desktop.sql", "0046_contact_probe.sql"]) {
+  for (const file of ["0021_automated_visits.sql", "0022_clean_visit_stats.sql", "0023_clean_behavior_consent.sql", "0030_datacenter_contacts.sql", "0031_server_screen.sql", "0035_strict_us_cn.sql", "0036_tall_desktop.sql", "0044_server_desktop.sql", "0046_contact_probe.sql", "0048_silent_desktop.sql"]) {
     await db.exec(readFileSync(new URL(file, MIGRATIONS), "utf8"));
   }
   return db;
@@ -288,4 +288,56 @@ test("a direct desktop visit to the contact page with no sign of a person is aut
 
 test("0046 is ASCII only", () => {
   assert.ok(/^[\x00-\x7f]*$/.test(readFileSync(new URL("0046_contact_probe.sql", MIGRATIONS), "utf8")));
+});
+
+test("a direct desktop visit with no sign of a person, and a 480x720 screen, are automated (0048)", async () => {
+  const db = await database();
+  const at = new Date(Date.now() - 3600 * 1000).toISOString();
+  const plus = (s) => new Date(Date.parse(at) + s * 1000).toISOString();
+  const profile = (n, screen, os, tz, device = "desktop") =>
+    Promise.all([
+      db.query("insert into public.visitor_profiles (session_id, screen, os, tz) values ($1, $2, $3, $4)", [id(n), screen, os, tz]),
+      db.query("insert into public.visitor_devices (session_id, device) values ($1, $2)", [id(n), device])
+    ]);
+  const engaged = (n, path, active, scroll, inter) =>
+    db.query("insert into public.visitor_engagement (session_id, view_id, path, active_seconds, scroll_pct, interactions) values ($1, 'v', $2, $3, $4, $5)", [id(n), path, active, scroll, inter]);
+  // The crawlers of 14/12-20/12: an article straight away, one page, nothing reported.
+  await visit(db, 71, "/blog/sisli-district-guide", plus(0), { city: "Di An", country: "VN" });
+  await profile(71, "1920x1080", "Windows", "Asia/Seoul");
+  await visit(db, 72, "/editorial-policy", plus(60), { city: "Saint John", country: "CA" });
+  await profile(72, "1920x1080", "Windows", "America/New_York");
+  // The 480x720 crawler: a few pages, some scrolling, no contact.
+  await visit(db, 73, "/", plus(120), { city: "Santa Clara", country: "QA" });
+  await visit(db, 73, "/projects", plus(135), { city: "Santa Clara", country: "QA" });
+  await profile(73, "480x720", "iOS", "America/Los_Angeles", "mobile");
+  await engaged(73, "/projects", 26, 97, 3);
+  // People: a desktop reader, a desktop visitor with two pages, one who pressed WhatsApp,
+  // one from a search, a phone with nothing reported, and a 480x720 visit that contacted us.
+  await visit(db, 74, "/blog/sisli-district-guide", plus(180), { city: "Istanbul", country: "TR" });
+  await profile(74, "1920x1080", "Windows", "Europe/Istanbul");
+  await engaged(74, "/blog/sisli-district-guide", 52, 100, 47);
+  await visit(db, 75, "/", plus(240), { city: "Ankara", country: "TR" });
+  await visit(db, 75, "/projects", plus(300), { city: "Ankara", country: "TR" });
+  await profile(75, "1440x900", "macOS", "Europe/Istanbul");
+  await visit(db, 76, "/projects/dragos", plus(360), { city: "Doha", country: "QA" });
+  await profile(76, "1920x1080", "Windows", "Asia/Qatar");
+  await db.query("insert into public.visitor_actions (session_id, action, target) values ($1, 'whatsapp', 'dragos')", [id(76)]);
+  await visit(db, 77, "/blog/sisli-district-guide", plus(420), { referrer: "google.com", city: "Riyadh", country: "SA" });
+  await profile(77, "1920x1080", "Windows", "Asia/Riyadh");
+  await visit(db, 78, "/de", plus(480), { city: "Frankfurt am Main", country: "DE" });
+  await profile(78, "375x667", "iOS", "Europe/Berlin", "mobile");
+  await visit(db, 79, "/", plus(540), { city: "Kuwait City", country: "KW" });
+  await profile(79, "480x720", "iOS", "Asia/Kuwait", "mobile");
+  await db.query("insert into public.visitor_actions (session_id, action, target) values ($1, 'whatsapp', null)", [id(79)]);
+
+  const rows = (await db.query("select session_id, contacted, automated from public.visit_verdicts(now() - interval '1 day')")).rows;
+  const of = (n) => rows.find((r) => r.session_id === id(n));
+  for (const n of [71, 72, 73]) assert.equal(of(n).automated, true, `visit ${n}`);
+  for (const n of [74, 75, 76, 77, 78, 79]) assert.equal(of(n).automated, false, `visit ${n}`);
+  assert.equal(of(76).contacted, true);
+  assert.equal(of(79).contacted, true);
+});
+
+test("0048 is ASCII only", () => {
+  assert.ok(/^[\x00-\x7f]*$/.test(readFileSync(new URL("0048_silent_desktop.sql", MIGRATIONS), "utf8")));
 });
