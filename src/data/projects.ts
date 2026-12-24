@@ -1137,14 +1137,15 @@ export const projects: Project[] = [
   },
   {
     slug: "dragos",
-    updated: "2026-11-10",
+    updated: "2026-12-24",
     district: "Maltepe",
     city: "Istanbul",
     status: "ongoing",
     // Owner, 2026-11-10: add Özak Dragos from the Drive folder «DRAGOS»; under construction, delivery March 2027 (owner,
     // same day), eligible for citizenship. Prices, areas and the payment plan from «OZAK DRAGOS OCT2026» (price list:
     // 10% VAT included, may be updated).
-    paymentPlan: { downPercent: 50, months: 24 },
+    // Owner, 2026-12-24: the sales office now offers 50% down and the rest over 12 months (delivery is near).
+    paymentPlan: { downPercent: 50, months: 12 },
     lifestyle: ["sea", "city"],
     unitsAvailable: true,
     priority: 1.994,
