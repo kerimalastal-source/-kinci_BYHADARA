@@ -25,6 +25,17 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "inheritance-property-turkey",
+    priority: -51,
+    published: "2026-12-23",
+    relatedProjects: ["tual-comfort", "marmara-haven-villa", "referans-beylikduzu"],
+    sources: [
+      { title: "Türk Medeni Kanunu (Kanun Numarası: 4721)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4721.pdf" },
+      { title: "Milletlerarası Özel Hukuk ve Usul Hukuku Hakkında Kanun (Kanun Numarası: 5718)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5718.pdf" },
+    ],
+    coverImage: { src: "/images/blog/inheritance-property-turkey.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "istanbul-districts-for-buyers",
     priority: -50,
     published: "2026-12-22",
