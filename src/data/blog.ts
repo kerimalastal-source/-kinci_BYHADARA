@@ -25,6 +25,17 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "buying-trip-checklist",
+    priority: -52,
+    published: "2026-12-24",
+    relatedProjects: ["tual-comfort", "referans-beylikduzu", "sea-pearl-atakoy"],
+    sources: [
+      { title: "Yabancıya Konut Satışında Değerleme Zorunluluğu", url: "https://www.tkgm.gov.tr/tr/icerik/yabanciya-konut-satisinda-degerleme-zorunlulugu" },
+      { title: "Yabancıların Gayrimenkul Alımında Döviz Bozdurma Zorunluluğu ile ilgili Sıkça Sorulan Sorular", url: "https://www.tkgm.gov.tr/yabancilarin-gayrimenkul-aliminda-doviz-bozdurma-zorunlulugu-ile-ilgili-sikca-sorulan-sorular" },
+    ],
+    coverImage: { src: "/images/blog/buying-trip-checklist.jpg", width: 1500, height: 1000 }
+  },
+  {
     slug: "inheritance-property-turkey",
     priority: -51,
     published: "2026-12-23",
