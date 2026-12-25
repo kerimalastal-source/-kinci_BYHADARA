@@ -25,6 +25,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "choosing-floor-and-view",
+    priority: -53,
+    published: "2026-12-25",
+    relatedProjects: ["lotus-yali", "sea-pearl-atakoy", "diamond-marin"],
+    coverImage: { src: "/images/blog/choosing-floor-and-view.jpg", width: 1536, height: 1024 }
+  },
+  {
     slug: "buying-trip-checklist",
     priority: -52,
     published: "2026-12-24",
